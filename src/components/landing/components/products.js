@@ -19,7 +19,7 @@
     shortDescription:
       "حقيبة كروس عصرية وأنيقة للاستخدام اليومي.",
 
-    brand: "AMAROC",
+    brand: "SBOY",
 
     category: {
       id: "category-crossbody",
@@ -195,7 +195,7 @@
     ],
 
     seo: {
-      title: "حقيبة كروس أنيقة - خصم 20% | AMAROC",
+      title: "حقيبة كروس أنيقة - خصم 20% | SBOY",
       description:
         "حقيبة كروس أنيقة وعصرية مع خصم 20% لفترة محدودة.",
       keywords: [
@@ -231,7 +231,7 @@
     shortDescription:
       "محفظة جلدية أنيقة وعملية للاستخدام اليومي.",
 
-    brand: "AMAROC",
+    brand: "SBOY",
 
     category: {
       id: "category-wallets",
@@ -395,7 +395,7 @@
     ],
 
     seo: {
-      title: "محفظة جلدية جديدة | AMAROC",
+      title: "محفظة جلدية جديدة | SBOY",
       description:
         "محفظة جلدية أنيقة وعملية مع تصميم مدمج ومساحات متعددة.",
       keywords: [
@@ -431,7 +431,7 @@
     shortDescription:
       "نظارات شمسية عصرية وخفيفة للاستخدام اليومي.",
 
-    brand: "AMAROC",
+    brand: "SBOY",
 
     category: {
       id: "category-accessories",
@@ -595,7 +595,7 @@
     ],
 
     seo: {
-      title: "نظارات شمسية عصرية | AMAROC",
+      title: "نظارات شمسية عصرية | SBOY",
       description:
         "نظارات شمسية عصرية وخفيفة مناسبة للاستخدام اليومي.",
       keywords: [
@@ -631,7 +631,7 @@
     shortDescription:
       "حزام جلدي كلاسيكي مناسب للعمل والمناسبات.",
 
-    brand: "AMAROC",
+    brand: "SBOY",
 
     category: {
       id: "category-accessories",
@@ -803,7 +803,7 @@
     ],
 
     seo: {
-      title: "حزام جلدي رجالي | AMAROC",
+      title: "حزام جلدي رجالي | SBOY",
       description:
         "حزام جلدي كلاسيكي أنيق مناسب للعمل والمناسبات والاستخدام اليومي.",
       keywords: [
@@ -839,7 +839,7 @@
     shortDescription:
       "تيشيرت أوفرسايز مريح بإطلالة عصرية وكاجوال.",
 
-    brand: "AMAROC",
+    brand: "SBOY",
 
     category: {
       id: "category-clothing",
@@ -1023,7 +1023,7 @@
     ],
 
     seo: {
-      title: "تيشيرت أوفرسايز كاجوال | AMAROC",
+      title: "تيشيرت أوفرسايز كاجوال | SBOY",
       description:
         "تيشيرت أوفرسايز مريح وعصري مناسب للإطلالات اليومية.",
       keywords: [
@@ -1059,7 +1059,7 @@
     shortDescription:
       "منتج مؤرشف للاختبار.",
 
-    brand: "AMAROC",
+    brand: "SBOY",
 
     category: {
       id: "category-travel-bags",
@@ -1191,7 +1191,7 @@
     careInstructions: [],
 
     seo: {
-      title: "حقيبة سفر قديمة | AMAROC",
+      title: "حقيبة سفر قديمة | SBOY",
       description: "منتج مؤرشف للاختبار.",
       keywords: [
         "حقيبة سفر",
@@ -1221,7 +1221,7 @@
   shortDescription:
     "عطر Eau de Parfum بطابع خشبي دافئ وأنيق.",
 
-  brand: "AMAROC",
+  brand: "SBOY",
 
   category: {
     id: "perfumes",

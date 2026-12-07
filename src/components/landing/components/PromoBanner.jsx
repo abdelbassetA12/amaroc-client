@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 export default function PromoBanner() {
 
     return (
@@ -10,16 +12,14 @@ export default function PromoBanner() {
                 <div className="promo-content">
 
                     <span>
-                        خصم خاص لأول طلب
+                        Up to 50% SALE
                     </span>
 
                     <p>
-                        احصل على خصم 10% على طلبك الأول
+                        on Selected Items
                     </p>
 
-                    <button>
-                        استخدم الكود: AMAROC10
-                    </button>
+                    <Link to="/offers" className="promo-cta">Shop the Sale →</Link>
 
                 </div>
 
@@ -27,7 +27,7 @@ export default function PromoBanner() {
                 <div className="promo-percent">
 
                     <strong>
-                        10
+                        50
                     </strong>
 
                     <span>
@@ -35,7 +35,7 @@ export default function PromoBanner() {
                     </span>
 
                     <small>
-                        OFF
+                        SALE
                     </small>
 
                 </div>
@@ -143,7 +143,7 @@ export default function PromoBanner() {
 }
 
 
-.promo-content button {
+.promo-content button, .promo-cta {
     height: 34px;
 
     padding: 0 24px;
@@ -152,11 +152,11 @@ export default function PromoBanner() {
 
     border-radius: 4px;
 
-    background: #d6ad5c;
+    background: linear-gradient(100deg,#5925dc,#7c4dff);
 
-    color: #171717;
+    color: #fff;
 
-    font-size: 10px;
+    font-size: 12px;
 
     font-weight: 900;
 
@@ -264,15 +264,15 @@ export default function PromoBanner() {
     }
 
     .promo-content p {
-        font-size: 8px;
+        font-size: 9px;
     }
 
-    .promo-content button {
+    .promo-content button, .promo-cta {
         height: 30px;
 
         padding: 0 13px;
 
-        font-size: 8px;
+        font-size: 9px;
     }
 
     .promo-percent {
@@ -296,7 +296,7 @@ export default function PromoBanner() {
 
         bottom: 38px;
 
-        font-size: 8px;
+        font-size: 9px;
     }
 }
 

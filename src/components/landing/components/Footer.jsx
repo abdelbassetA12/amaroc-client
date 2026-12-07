@@ -1,3 +1,4 @@
+import { useI18n } from "../../../i18n/I18nProvider";
 
 import {
     FiInstagram,
@@ -8,30 +9,31 @@ import {
 } from "react-icons/fi";
 
 export default function Footer() {
+  const { t, isRTL } = useI18n();
     return (
-        <footer className="footer">
+        <footer dir={isRTL ? "rtl" : "ltr"} className="footer">
             <div className="footer-container">
 
                 {/* Brand */}
                 <div className="footer-brand">
                     <div className="footer-logo">
-                        <span>M</span>
-                        <strong>AMAROC</strong>
+                        <img src="/sboy-logo.svg" alt="SBOY" />
+                        <strong>SBOY</strong>
                     </div>
 
                     <p>
-                        أسلوبك في كل تفاصيلك.
+                        {t("footer.tagline")}
                     </p>
 
                     <p>
-                        جودة، ثقة، تميز.
+                        {t("footer.description")}
                     </p>
                 </div>
 
                 {/* Contact */}
                 <div className="footer-column">
                     <h3>
-                        تواصل معنا
+                        {t("footer.care")}
                     </h3>
 
                     <div>
@@ -53,34 +55,34 @@ export default function Footer() {
                 {/* Links */}
                 <div className="footer-column">
                     <h3>
-                        روابط سريعة
+                        {t("footer.quick")}
                     </h3>
 
                     <a href="/about">
-                        من نحن
+                        About
                     </a>
 
                     <a href="/shipping">
-                        سياسة الشحن
+                        {t("footer.shipping")}
                     </a>
 
                     <a href="/returns">
-                        سياسة الإرجاع
+                        {t("footer.returns")}
                     </a>
 
                     <a href="/privacy">
-                        سياسة الخصوصية
+                        {t("footer.privacy")}
                     </a>
                 </div>
 
                 {/* App */}
                 <div className="footer-column app-column">
                     <h3>
-                        حمل التطبيق
+                        {t("footer.connected")}
                     </h3>
 
                     <p>
-                        تسوق بسهولة من تطبيقنا
+                        {t("footer.app")}
                     </p>
 
                     <div className="app-buttons">
@@ -99,7 +101,7 @@ export default function Footer() {
             <div className="footer-bottom">
 
                 <span>
-                    © 2026 AMAROC. جميع الحقوق محفوظة.
+                    © 2026 SBOY. {t("footer.rights")}
                 </span>
 
                 <div className="social-icons">

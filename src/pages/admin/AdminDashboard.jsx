@@ -17,8 +17,10 @@ import { useAdminAuth } from "../../context/AdminAuthContext";
 
 import AdminHeader from "../../components/admin/AdminHeader";
 import AdminSidebar from "../../components/admin/AdminSidebar";
+import { useI18n } from "../../i18n/I18nProvider";
 
 export default function AdminDashboard() {
+  const { t, isRTL } = useI18n();
   const [sidebarOpen, setSidebarOpen] =
     useState(false);
 
@@ -34,28 +36,28 @@ export default function AdminDashboard() {
 
   const stats = [
     {
-      title: "Total Revenue",
+      title: t("admin.totalRevenue"),
       value: "$24,580",
       change: "+12.8%",
       positive: true,
       icon: FiDollarSign,
     },
     {
-      title: "Total Orders",
+      title: t("admin.totalOrders"),
       value: "1,248",
       change: "+8.4%",
       positive: true,
       icon: FiShoppingBag,
     },
     {
-      title: "Products",
+      title: t("admin.products"),
       value: "386",
       change: "+5.2%",
       positive: true,
       icon: FiPackage,
     },
     {
-      title: "Customers",
+      title: t("admin.customers"),
       value: "8,642",
       change: "+14.6%",
       positive: true,
@@ -104,7 +106,7 @@ export default function AdminDashboard() {
 
 
   return (
-    <div className="admin-dashboard">
+    <div className="admin-dashboard" dir={isRTL ? "rtl" : "ltr"}>
 
 
       {/* ==================================================
@@ -153,16 +155,15 @@ export default function AdminDashboard() {
             <div>
 
               <div className="admin-dashboard__welcome-label">
-                OVERVIEW
+                {t("admin.overview")}
               </div>
 
               <h2>
-                Good afternoon, {firstName}.
+                {t("admin.goodAfternoon")}, {firstName}.
               </h2>
 
               <p>
-                Here is what's happening
-                with your store today.
+                {t("admin.storeToday")}
               </p>
 
             </div>
@@ -234,7 +235,7 @@ export default function AdminDashboard() {
                     </span>
 
                     <small>
-                      vs last month
+                      {t("admin.vsLastMonth")}
                     </small>
 
                   </div>
@@ -254,7 +255,7 @@ export default function AdminDashboard() {
 
 
             {/* ===============================================
-                SALES OVERVIEW
+                SALES {t("admin.overview")}
             =============================================== */}
 
             <article className="admin-dashboard__card admin-dashboard__sales-card">
@@ -264,11 +265,11 @@ export default function AdminDashboard() {
                 <div>
 
                   <span className="admin-dashboard__card-eyebrow">
-                    PERFORMANCE
+                    {t("admin.performance")}
                   </span>
 
                   <h3>
-                    Sales overview
+                    {t("admin.salesOverview")}
                   </h3>
 
                 </div>
@@ -277,19 +278,19 @@ export default function AdminDashboard() {
                 <select
                   className="admin-dashboard__select"
                   defaultValue="7"
-                  aria-label="Sales period"
+                  aria-label={t("admin.salesPeriod")}
                 >
 
                   <option value="7">
-                    Last 7 days
+                    {t("admin.last7Days")}
                   </option>
 
                   <option value="30">
-                    Last 30 days
+                    {t("admin.last30Days")}
                   </option>
 
                   <option value="90">
-                    Last 90 days
+                    {t("admin.last90Days")}
                   </option>
 
                 </select>
@@ -398,7 +399,7 @@ export default function AdminDashboard() {
 
 
             {/* ===============================================
-                STORE ACTIVITY
+                STORE {t("admin.activity")}
             =============================================== */}
 
             <article className="admin-dashboard__card admin-dashboard__activity-card">
@@ -408,11 +409,11 @@ export default function AdminDashboard() {
                 <div>
 
                   <span className="admin-dashboard__card-eyebrow">
-                    ACTIVITY
+                    {t("admin.activity")}
                   </span>
 
                   <h3>
-                    Store activity
+                    {t("admin.storeActivity")}
                   </h3>
 
                 </div>
@@ -435,11 +436,11 @@ export default function AdminDashboard() {
                   <div>
 
                     <strong>
-                      24 new orders
+                      24 {t("admin.newOrdersToday")}
                     </strong>
 
                     <span>
-                      Received today
+                      {t("admin.receivedToday")}
                     </span>
 
                   </div>
@@ -458,11 +459,11 @@ export default function AdminDashboard() {
                   <div>
 
                     <strong>
-                      18 products sold
+                      18 {t("admin.productsSold")}
                     </strong>
 
                     <span>
-                      In the last 24 hours
+                      {t("admin.last24Hours")}
                     </span>
 
                   </div>
@@ -481,11 +482,11 @@ export default function AdminDashboard() {
                   <div>
 
                     <strong>
-                      7 pending orders
+                      7 {t("admin.pendingOrders")}
                     </strong>
 
                     <span>
-                      Need your attention
+                      {t("admin.needAttention")}
                     </span>
 
                   </div>
@@ -504,11 +505,11 @@ export default function AdminDashboard() {
                   <div>
 
                     <strong>
-                      42 new customers
+                      42 {t("admin.newCustomers")}
                     </strong>
 
                     <span>
-                      This week
+                      {t("admin.thisWeek")}
                     </span>
 
                   </div>
@@ -528,7 +529,7 @@ export default function AdminDashboard() {
 
 
           {/* =================================================
-              RECENT ORDERS
+              RECENT {t("admin.orders")}
           ================================================= */}
 
           <section className="admin-dashboard__card admin-dashboard__orders-card">
@@ -539,11 +540,11 @@ export default function AdminDashboard() {
               <div>
 
                 <span className="admin-dashboard__card-eyebrow">
-                  ORDERS
+                  {t("admin.orders")}
                 </span>
 
                 <h3>
-                  Recent orders
+                  {t("admin.recentOrders")}
                 </h3>
 
               </div>
@@ -568,25 +569,15 @@ export default function AdminDashboard() {
 
                   <tr>
 
-                    <th>
-                      Order
-                    </th>
+                    <th>{t("admin.order")}</th>
 
-                    <th>
-                      Customer
-                    </th>
+                    <th>{t("admin.customer")}</th>
 
-                    <th>
-                      Product
-                    </th>
+                    <th>{t("admin.product")}</th>
 
-                    <th>
-                      Amount
-                    </th>
+                    <th>{t("admin.amount")}</th>
 
-                    <th>
-                      Status
-                    </th>
+                    <th>{t("admin.status")}</th>
 
                   </tr>
 
@@ -643,7 +634,7 @@ export default function AdminDashboard() {
 
                             <span />
 
-                            {order.status}
+                            {order.status === "Completed" ? t("admin.completed") : order.status === "Processing" ? t("admin.processing") : order.status === "Pending" ? t("admin.pending") : order.status}
 
                           </span>
 
@@ -1165,7 +1156,7 @@ export default function AdminDashboard() {
 
 
 /* =========================================================
-   ACTIVITY
+   {t("admin.activity")}
 ========================================================= */
 
 .admin-dashboard__activity-icon {
@@ -1267,7 +1258,7 @@ export default function AdminDashboard() {
 
 
 /* =========================================================
-   ORDERS
+   {t("admin.orders")}
 ========================================================= */
 
 .admin-dashboard__orders-card {

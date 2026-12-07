@@ -397,7 +397,7 @@ export default function Checkout() {
           </div>
 
           <span className="success-eyebrow">
-            AMAROC
+            SBOY
           </span>
 
           <h1>
@@ -572,7 +572,7 @@ export default function Checkout() {
           </div>
 
           <span>
-            AMAROC
+            SBOY
           </span>
 
           <h1>
@@ -681,7 +681,7 @@ export default function Checkout() {
         <div className="checkout-top">
           <div>
             <span>
-              AMAROC
+              SBOY
             </span>
 
             <h1>

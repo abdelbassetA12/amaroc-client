@@ -1,0 +1,21 @@
+{
+  "intro": "Tout ce que vous devez savoir sur les options d’expédition, les délais de livraison et le coût d’envoi de votre commande.",
+  "standard": "Livraison standard",
+  "standardTime": "2 à 5 jours ouvrés",
+  "standardText": "Une option adaptée aux commandes classiques dans les zones desservies.",
+  "express": "Livraison express",
+  "expressTime": "1 à 2 jours ouvrés",
+  "expressText": "Une option plus rapide pour les commandes qui doivent arriver plus tôt.",
+  "preparationText": "Après confirmation, nous préparons votre commande pour l’expédition. Le délai de préparation peut varier selon la disponibilité des produits et la taille de la commande. Le délai de livraison commence lorsque le colis est remis au transporteur.",
+  "areasText": "Nous livrons dans les villes et zones couvertes par notre réseau. Les délais peuvent varier selon la ville et le lieu de livraison.",
+  "freeText": "Les commandes d’un montant de 500 MAD ou plus bénéficient de la livraison standard gratuite.",
+  "delaysText": "Des retards exceptionnels peuvent survenir en raison des conditions de transport ou de circonstances indépendantes de notre volonté. Dans ce cas, nous suivons votre commande et vous aidons à la recevoir au plus vite.",
+  "breadcrumb": "SBOY / Livraison",
+  "title": "Politique de livraison",
+  "preparation": "Quand la commande est-elle préparée ?",
+  "areas": "Zones de livraison",
+  "free": "Livraison gratuite",
+  "delays": "Retards de livraison",
+  "cta": "Prêt à commencer vos achats ?",
+  "discover": "Découvrir les produits"
+}

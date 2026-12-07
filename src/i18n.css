@@ -1,0 +1,68 @@
+/* Shared direction-aware internationalization primitives */
+.sboy-language-switcher{display:inline-flex;align-items:center;gap:7px;font:inherit}
+.sboy-language-switcher__label{font-size:12px;color:inherit}
+.sboy-language-switcher select{font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:8px;padding:7px 9px;max-width:125px;cursor:pointer}
+.sboy-language-switcher select option{color:#172033;background:#fff}
+html[dir="rtl"] body{ text-align:start }
+html[dir="rtl"] input,html[dir="rtl"] textarea,html[dir="rtl"] select{ text-align:start }
+[dir="ltr"] .sboy-ltr,[dir="rtl"] .sboy-ltr{direction:ltr;unicode-bidi:isolate}
+
+/* Layout primitives used by the current store and admin shells */
+html[dir="rtl"] .main-navbar .navbar-container { direction: rtl; }
+html[dir="rtl"] .main-navbar .navbar-actions { direction: rtl; }
+html[dir="rtl"] .main-nav { direction: rtl; }
+html[dir="rtl"] .admin-dashboard__header,
+html[dir="rtl"] .admin-dashboard__header-left,
+html[dir="rtl"] .admin-dashboard__header-right { direction: rtl; }
+html[dir="rtl"] .admin-sidebar { direction: rtl; }
+html[dir="rtl"] .cart-drawer,
+html[dir="rtl"] .cart-drawer__content { direction: rtl; }
+html[dir="rtl"] .product-layout,
+html[dir="rtl"] .product-grid { direction: rtl; }
+html[dir="rtl"] .admin-dashboard__header-user-info { text-align: start; }
+html[dir="rtl"] .admin-sidebar__brand-info { text-align: start; }
+html[dir="rtl"] .sboy-language-switcher select { direction: rtl; }
+
+/* Direction override for legacy screens that still declare Arabic direction. */
+html[dir="ltr"] [dir="rtl"],
+html[dir="ltr"] [style*="direction: rtl"],
+html[dir="ltr"] [style*="direction:rtl"] {
+  direction: ltr !important;
+}
+html[dir="ltr"] input,
+html[dir="ltr"] textarea,
+html[dir="ltr"] select { text-align: start; }
+html[dir="ltr"] .about-page,
+html[dir="ltr"] .search-page,
+html[dir="ltr"] .track-order-page,
+html[dir="ltr"] .add-product-page,
+html[dir="ltr"] .admin-layout,
+html[dir="ltr"] .cart-drawer { direction: ltr !important; }
+html[dir="ltr"] .about-page,
+html[dir="ltr"] .search-page,
+html[dir="ltr"] .track-order-page,
+html[dir="ltr"] .add-product-page { text-align: start; }
+html[dir="ltr"] .about-page [style*="text-align: right"],
+html[dir="ltr"] .search-page [style*="text-align: right"],
+html[dir="ltr"] .track-order-page [style*="text-align: right"] { text-align: start !important; }
+
+/* Language-aware layout defaults: prefer logical alignment and preserve technical values. */
+html[dir="rtl"] .sboy-account-page,
+html[dir="rtl"] .sboy-listing-page,
+html[dir="rtl"] .sboy-newsletter,
+html[dir="rtl"] .footer,
+html[dir="rtl"] .top-bar { direction: rtl; }
+html[dir="ltr"] .sboy-account-page,
+html[dir="ltr"] .sboy-listing-page,
+html[dir="ltr"] .sboy-newsletter,
+html[dir="ltr"] .footer,
+html[dir="ltr"] .top-bar { direction: ltr; }
+.sboy-language-switcher select { min-height: 34px; }
+.sboy-account-page input,
+.sboy-account-page textarea,
+.sboy-account-page select { text-align: start; }
+.sboy-ltr { direction: ltr; unicode-bidi: isolate; }
+@media (max-width: 760px) {
+  .admin-store-language-setting > span { display: none; }
+  .admin-store-language-setting select { max-width: 76px; }
+}

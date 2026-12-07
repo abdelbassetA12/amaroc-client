@@ -22,12 +22,14 @@ import AdminHeader from "../../components/admin/AdminHeader";
 import AdminSidebar from "../../components/admin/AdminSidebar";
 import Loading from "../../components/common/Loading";
 import API_BASE from "../../config/api";
+import { useI18n } from "../../i18n/I18nProvider";
  
 
 const EMPTY_METHOD = {
   name: "",
   code: "",
   description: "",
+  translations: { name: { ar: "", en: "", fr: "" }, description: { ar: "", en: "", fr: "" } },
   price: 0,
   currency: "MAD",
   delivery: {
@@ -50,6 +52,7 @@ const EMPTY_SETTINGS = {
 };
 
 export default function Shipping() {
+  const { t, isRTL } = useI18n();
    const [sidebarOpen, setSidebarOpen] =
     useState(false);
   /* ============================================================
@@ -296,6 +299,16 @@ export default function Shipping() {
     }));
   };
 
+  const updateShippingTranslation = (field, language, value) => {
+    setForm((previous) => ({
+      ...previous,
+      translations: {
+        ...previous.translations,
+        [field]: { ...previous.translations?.[field], [language]: value },
+      },
+    }));
+  };
+
   /* ============================================================
      OPEN CREATE
   ============================================================ */
@@ -323,6 +336,10 @@ export default function Shipping() {
       name: method.name || "",
       code: method.code || "",
       description: method.description || "",
+      translations: {
+        name: { ar: method.translations?.name?.ar || "", en: method.translations?.name?.en || "", fr: method.translations?.name?.fr || "" },
+        description: { ar: method.translations?.description?.ar || "", en: method.translations?.description?.en || "", fr: method.translations?.description?.fr || "" },
+      },
       price: Number(method.price || 0),
       currency: method.currency || "MAD",
 
@@ -423,6 +440,7 @@ export default function Shipping() {
         code: form.code.trim().toLowerCase(),
 
         description: form.description.trim(),
+        translations: form.translations,
 
         price: Number(form.price),
 
@@ -773,7 +791,7 @@ export default function Shipping() {
                     }
                   />
 
-    <div className="shipping-page">
+    <div className="shipping-page" dir={isRTL ? "rtl" : "ltr"}>
        <AdminHeader
                         onMenuClick={() =>
                           setSidebarOpen(true)
@@ -825,7 +843,7 @@ export default function Shipping() {
             </div>
 
             <div>
-              <h1>إدارة الشحن</h1>
+              <h1>{t("admin.shippingManagement")}</h1>
 
               <p>
                 إدارة طرق الشحن وإعدادات التوصيل والشحن المجاني
@@ -839,7 +857,7 @@ export default function Shipping() {
             onClick={openCreateModal}
           >
             <FiPlus />
-            <span>إضافة طريقة شحن</span>
+            <span>{t("admin.addShippingMethod")}</span>
           </button>
         </div>
       </div>
@@ -855,7 +873,7 @@ export default function Shipping() {
           </div>
 
           <div>
-            <h2>إعدادات الشحن العامة</h2>
+            <h2>{t("admin.generalShippingSettings")}</h2>
 
             <p>
               التحكم في نظام الشحن والشحن المجاني للمتجر
@@ -873,7 +891,7 @@ export default function Shipping() {
         {settingsLoading ? (
           <div className="shipping-settings-loading">
             <div className="shipping-spinner" />
-            <span>جاري تحميل الإعدادات...</span>
+            <span>{t("admin.loadingSettings")}</span>
           </div>
         ) : (
           <>
@@ -887,7 +905,7 @@ export default function Shipping() {
                   </div>
 
                   <div>
-                    <strong>نظام الشحن</strong>
+                    <strong>{t("admin.shippingSystem")}</strong>
 
                     <span>
                       تفعيل أو تعطيل الشحن في المتجر
@@ -920,7 +938,7 @@ export default function Shipping() {
                   </div>
 
                   <div>
-                    <strong>الشحن المجاني</strong>
+                    <strong>{t("admin.freeShipping")}</strong>
 
                     <span>
                       تفعيل الشحن المجاني عند بلوغ الحد الأدنى
@@ -978,7 +996,7 @@ export default function Shipping() {
               {/* CURRENCY */}
 
               <div className="shipping-setting-field">
-                <label>العملة</label>
+                <label>{t("admin.currency")}</label>
 
                 <input
                   type="text"
@@ -1057,7 +1075,7 @@ export default function Shipping() {
           </div>
 
           <div>
-            <span>إجمالي الطرق</span>
+            <span>{t("admin.totalMethods")}</span>
             <strong>{stats.total}</strong>
           </div>
         </div>
@@ -1068,7 +1086,7 @@ export default function Shipping() {
           </div>
 
           <div>
-            <span>الطرق المفعلة</span>
+            <span>{t("admin.enabledMethods")}</span>
             <strong>{stats.active}</strong>
           </div>
         </div>
@@ -1079,7 +1097,7 @@ export default function Shipping() {
           </div>
 
           <div>
-            <span>تدعم الشحن المجاني</span>
+            <span>{t("admin.freeShippingEligible")}</span>
             <strong>{stats.freeEligible}</strong>
           </div>
         </div>
@@ -1090,7 +1108,7 @@ export default function Shipping() {
           </div>
 
           <div>
-            <span>المحذوفة</span>
+            <span>{t("admin.deletedMethods")}</span>
             <strong>{stats.deleted}</strong>
           </div>
         </div>
@@ -1103,7 +1121,7 @@ export default function Shipping() {
       <section className="shipping-methods-card">
         <div className="shipping-methods-header">
           <div>
-            <h2>طرق الشحن</h2>
+            <h2>{t("admin.shippingMethods")}</h2>
 
             <p>
               إدارة طرق التوصيل المتاحة للعملاء
@@ -1128,7 +1146,7 @@ export default function Shipping() {
 
             <input
               type="search"
-              placeholder="ابحث بالاسم أو الكود أو الوصف..."
+              placeholder={t("admin.searchShippingPlaceholder")}
               value={search}
               onChange={(event) =>
                 setSearch(event.target.value)
@@ -1191,7 +1209,7 @@ export default function Shipping() {
             <FiAlertCircle />
 
             <div>
-              <strong>تعذر تحميل البيانات</strong>
+              <strong>{t("admin.loadDataError")}</strong>
 
               <span>{error}</span>
             </div>
@@ -1250,13 +1268,13 @@ export default function Shipping() {
             <table className="shipping-table">
               <thead>
                 <tr>
-                  <th>طريقة الشحن</th>
-                  <th>السعر</th>
-                  <th>مدة التوصيل</th>
-                  <th>الشحن المجاني</th>
-                  <th>الحالة</th>
-                  <th>الترتيب</th>
-                  <th>الإجراءات</th>
+                  <th>{t("admin.shippingMethod")}</th>
+                  <th>{t("admin.price")}</th>
+                  <th>{t("admin.deliveryTime")}</th>
+                  <th>{t("admin.freeShipping")}</th>
+                  <th>{t("admin.status")}</th>
+                  <th>{t("admin.displayOrder")}</th>
+                  <th>{t("admin.actions")}</th>
                 </tr>
               </thead>
 
@@ -1358,7 +1376,7 @@ export default function Shipping() {
                             <button
                               type="button"
                               className="shipping-action-btn shipping-action-edit"
-                              title="تعديل"
+                              title={t("admin.edit")}
                               onClick={() =>
                                 openEditModal(method)
                               }
@@ -1398,7 +1416,7 @@ export default function Shipping() {
                             <button
                               type="button"
                               className="shipping-action-btn shipping-action-delete"
-                              title="حذف"
+                              title={t("common.delete")}
                               onClick={() =>
                                 handleDelete(method)
                               }
@@ -1413,7 +1431,7 @@ export default function Shipping() {
                           <button
                             type="button"
                             className="shipping-action-btn shipping-action-restore"
-                            title="استعادة"
+                            title={t("admin.restore")}
                             onClick={() =>
                               handleRestore(method)
                             }
@@ -1554,7 +1572,7 @@ export default function Shipping() {
 
               <div className="shipping-form-section">
                 <div className="shipping-form-section-title">
-                  <span>المعلومات الأساسية</span>
+                  <span>{t("admin.basicInformation")}</span>
                 </div>
 
                 <div className="shipping-form-grid">
@@ -1567,7 +1585,7 @@ export default function Shipping() {
                     <input
                       type="text"
                       value={form.name}
-                      placeholder="مثال: التوصيل العادي"
+                      placeholder={t("admin.exampleStandardDelivery")}
                       onChange={(event) =>
                         updateForm(
                           "name",
@@ -1605,11 +1623,11 @@ export default function Shipping() {
                   </div>
 
                   <div className="shipping-form-group shipping-form-full">
-                    <label>الوصف</label>
+                    <label>{t("admin.description")}</label>
 
                     <textarea
                       value={form.description}
-                      placeholder="وصف مختصر لطريقة الشحن..."
+                      placeholder={t("admin.shortShippingDescription")}
                       onChange={(event) =>
                         updateForm(
                           "description",
@@ -1623,11 +1641,30 @@ export default function Shipping() {
                 </div>
               </div>
 
+              <div className="shipping-form-section">
+                <div className="shipping-form-section-title">
+                  <span>{t("admin.languageVersions")}</span>
+                </div>
+                <p>{t("admin.shippingTranslationHint")}</p>
+                {[["ar", t("admin.arabic")], ["en", t("admin.english")], ["fr", t("admin.french")]].map(([language, label]) => (
+                  <div className="shipping-form-grid" key={language}>
+                    <div className="shipping-form-group">
+                      <label>{label} — {t("admin.shippingMethod")}</label>
+                      <input type="text" value={form.translations?.name?.[language] || ""} onChange={(event) => updateShippingTranslation("name", language, event.target.value)} maxLength={100} />
+                    </div>
+                    <div className="shipping-form-group shipping-form-full">
+                      <label>{label} — {t("admin.description")}</label>
+                      <textarea value={form.translations?.description?.[language] || ""} onChange={(event) => updateShippingTranslation("description", language, event.target.value)} maxLength={500} rows={2} />
+                    </div>
+                  </div>
+                ))}
+              </div>
+
               {/* PRICE */}
 
               <div className="shipping-form-section">
                 <div className="shipping-form-section-title">
-                  <span>السعر والتوصيل</span>
+                  <span>{t("admin.priceAndDelivery")}</span>
                 </div>
 
                 <div className="shipping-form-grid">
@@ -1658,7 +1695,7 @@ export default function Shipping() {
                   </div>
 
                   <div className="shipping-form-group">
-                    <label>العملة</label>
+                    <label>{t("admin.currency")}</label>
 
                     <input
                       type="text"
@@ -1712,7 +1749,7 @@ export default function Shipping() {
                   </div>
 
                   <div className="shipping-form-group">
-                    <label>وحدة الوقت</label>
+                    <label>{t("admin.timeUnit")}</label>
 
                     <select
                       value={form.delivery.unit}
@@ -1738,7 +1775,7 @@ export default function Shipping() {
                   </div>
 
                   <div className="shipping-form-group">
-                    <label>ترتيب الظهور</label>
+                    <label>{t("admin.displayOrder")}</label>
 
                     <input
                       type="number"
@@ -1759,7 +1796,7 @@ export default function Shipping() {
 
               <div className="shipping-form-section">
                 <div className="shipping-form-section-title">
-                  <span>الخيارات</span>
+                  <span>{t("admin.options")}</span>
                 </div>
 
                 <div className="shipping-options">

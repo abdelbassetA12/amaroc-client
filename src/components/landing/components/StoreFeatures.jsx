@@ -2,33 +2,39 @@ import {
     FiRotateCcw,
     FiTruck,
     FiShield,
-    FiHeadphones
+    FiHeadphones,
+    FiGift
 } from "react-icons/fi";
 
 const features = [
 
     {
         icon: <FiRotateCcw />,
-        title: "إرجاع سهل",
-        text: "إرجاع مجاني خلال 7 أيام"
+        title: "Easy Returns",
+        text: "Within 30 Days"
     },
 
     {
         icon: <FiTruck />,
-        title: "شحن سريع وآمن",
-        text: "توصيل مجاني للطلبات +300 درهم"
+        title: "Free Shipping",
+        text: "On orders over $60"
     },
 
     {
         icon: <FiShield />,
-        title: "ضمان الجودة",
-        text: "منتجات أصلية 100%"
+        title: "Secure Payments",
+        text: "100% Secure"
     },
 
     {
         icon: <FiHeadphones />,
-        title: "خدمة عملاء 24/7",
-        text: "نحن هنا لمساعدتك دائماً"
+        title: "24/7 Support",
+        text: "We're here to help"
+    },
+    {
+        icon: <FiGift />,
+        title: "Best Quality",
+        text: "Premium Products"
     }
 
 ];

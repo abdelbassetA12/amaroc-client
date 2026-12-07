@@ -12,21 +12,16 @@ import {
 import { useProducts } from "../../context/ProductContext";
 //import products from "../../components/landing/components/products";
 import ProductCard from "../../components/landing/components/ProductCard";
+import { useI18n } from "../../i18n/I18nProvider";
 
 export default function Offers() {
+    const { t, isRTL } = useI18n();
     const {
       products,
       loading,
       error,
     } = useProducts();
-     if (loading) {
-      return <div>جاري تحميل المنتجات...</div>;
-    }
-  
-    if (error) {
-      return <div>{error}</div>;
-    }
-  const [sort, setSort] = useState("discount");
+const [sort, setSort] = useState("discount");
 
   // =========================================================
   // PRODUCTS WITH ACTIVE OFFERS
@@ -59,7 +54,7 @@ export default function Offers() {
         !product?.status?.archived
       );
     });
-  }, []);
+  }, [products]);
 
   // =========================================================
   // SORT OFFERS
@@ -151,8 +146,11 @@ export default function Offers() {
     );
   }, [offerProducts]);
 
+  if (loading) return <div className="sboy-state">{t("storePages.loadingProducts")}</div>;
+  if (error) return <div className="sboy-state" role="alert">{error}</div>;
+
   return (
-    <main className="offers-page">
+    <main className="offers-page" dir={isRTL ? "rtl" : "ltr"}>
 
       {/* =====================================================
           HERO
@@ -166,18 +164,13 @@ export default function Offers() {
 
           <div className="offers-hero-badge">
             <FiZap size={15} />
-            <span>عروض خاصة</span>
+            <span>{t("storePages.offersBadge")}</span>
           </div>
 
-          <h1>
-            عروض لا
-            <br />
-            <span>تُفوّت</span>
-          </h1>
+          <h1>{t("storePages.offersTitle")}</h1>
 
           <p>
-            اغتنم الفرصة واستفد من عروضنا الحالية
-            على مجموعة مختارة من المنتجات.
+            {t("storePages.offersDescription")}
           </p>
 
           <div className="offers-hero-actions">
@@ -186,7 +179,7 @@ export default function Offers() {
               href="#offers-products"
               className="offers-primary-button"
             >
-              اكتشف العروض
+              {t("storePages.discoverOffers")}
               <FiArrowLeft size={17} />
             </a>
 
@@ -194,7 +187,7 @@ export default function Offers() {
               to="/products"
               className="offers-secondary-button"
             >
-              جميع المنتجات
+              {t("storePages.viewAllProducts")}
             </Link>
 
           </div>
@@ -205,7 +198,7 @@ export default function Offers() {
           <div className="offers-offer-circle">
 
             <span>
-              خصم حتى
+              {t("storePages.discount")}
             </span>
 
             <strong>
@@ -232,11 +225,11 @@ export default function Offers() {
 
           <div>
             <strong>
-              خصومات مميزة
+              {t("storePages.specialDiscounts")}
             </strong>
 
             <span>
-              على منتجات مختارة
+              {t("storePages.selectedProducts")}
             </span>
           </div>
         </div>
@@ -250,11 +243,11 @@ export default function Offers() {
 
           <div>
             <strong>
-              أسعار أقل
+              {t("storePages.lowerPrices")}
             </strong>
 
             <span>
-              استفد من السعر الجديد
+              {t("storePages.newPrice")}
             </span>
           </div>
         </div>
@@ -268,11 +261,11 @@ export default function Offers() {
 
           <div>
             <strong>
-              لفترة محدودة
+              {t("storePages.limitedTime")}
             </strong>
 
             <span>
-              لا تفوّت العرض
+              {t("storePages.dontMissOffer")}
             </span>
           </div>
         </div>
@@ -287,17 +280,16 @@ export default function Offers() {
         <div>
 
           <span className="offers-section-label">
-            AMAROC / OFFERS
+            SBOY / OFFERS
           </span>
 
           <h2>
-            اختياراتنا
-            <span> المخفّضة</span>
+            {t("storePages.ourOffers")}
+            <span></span>
           </h2>
 
           <p>
-            أفضل الأسعار الحالية على المنتجات
-            التي اخترناها لك بعناية.
+            {t("storePages.bestPrices")}
           </p>
 
         </div>
@@ -310,7 +302,7 @@ export default function Offers() {
             </strong>
 
             <span>
-              عرض متاح
+              {t("storePages.availableOffer")}
             </span>
           </div>
 
@@ -320,7 +312,7 @@ export default function Offers() {
             </strong>
 
             <span>
-              أكبر خصم
+              {t("storePages.biggestDiscount")}
             </span>
           </div>
 
@@ -330,7 +322,7 @@ export default function Offers() {
             </strong>
 
             <span>
-              MAD توفير
+              {t("storePages.savings")} · MAD
             </span>
           </div>
 
@@ -350,14 +342,14 @@ export default function Offers() {
           <FiTag size={16} />
 
           <span>
-            {visibleProducts.length} عروض
+            {visibleProducts.length} {t("storePages.offersCount")}
           </span>
         </div>
 
         <div className="offers-sort">
 
           <label htmlFor="offers-sort">
-            ترتيب العروض
+            {t("storePages.sortOffers")}
           </label>
 
           <select
@@ -369,23 +361,23 @@ export default function Offers() {
           >
 
             <option value="discount">
-              أعلى خصم
+              {t("storePages.highestDiscount")}
             </option>
 
             <option value="best-selling">
-              الأكثر مبيعًا
+              {t("storePages.bestSelling")}
             </option>
 
             <option value="rating">
-              الأعلى تقييمًا
+              {t("storePages.topRated")}
             </option>
 
             <option value="price-low">
-              السعر: من الأقل للأعلى
+              {t("storePages.priceLowHigh")}
             </option>
 
             <option value="price-high">
-              السعر: من الأعلى للأقل
+              {t("storePages.priceHighLow")}
             </option>
 
           </select>
@@ -413,7 +405,7 @@ export default function Offers() {
                 <div className="offer-discount-badge">
 
                   <span>
-                    خصم
+                    {t("storePages.discount")}
                   </span>
 
                   <strong>
@@ -424,7 +416,7 @@ export default function Offers() {
 
                 {/* SAVING */}
                 <div className="offer-saving">
-                  وفر{" "}
+                  {t("storePages.save")}{" "}
                   {getSaving(product)} MAD
                 </div>
 
@@ -449,19 +441,18 @@ export default function Offers() {
             </div>
 
             <h3>
-              لا توجد عروض حاليًا
+              {t("storePages.noOffers")}
             </h3>
 
             <p>
-              لا توجد منتجات مخفّضة في الوقت الحالي،
-              لكننا نضيف عروضًا جديدة باستمرار.
+              {t("storePages.noDiscountedProducts")}
             </p>
 
             <Link
               to="/products"
               className="offers-empty-button"
             >
-              اكتشف المنتجات
+              {t("storePages.discoverProducts")}
               <FiArrowLeft size={16} />
             </Link>
 
@@ -482,25 +473,24 @@ export default function Offers() {
         <div className="offers-final-content">
 
           <span>
-            LIMITED OFFERS
+            {t("storePages.limitedOffers")}
           </span>
 
           <h2>
-            السعر الحالي
+            {t("storePages.currentPrice")}
             <br />
-            قد لا يستمر طويلًا.
+            
           </h2>
 
           <p>
-            استفد من الأسعار المخفضة قبل انتهاء
-            العروض.
+            {t("storePages.useDiscounts")}
           </p>
 
           <a
             href="#offers-products"
             className="offers-final-button"
           >
-            تسوق العروض
+            {t("storePages.shopOffers")}
             <FiArrowLeft size={17} />
           </a>
 
@@ -516,7 +506,7 @@ export default function Offers() {
         .offers-page {
           width: 100%;
           min-height: 100vh;
-          direction: rtl;
+          direction: inherit;
           background: #fff;
           color: #171717;
         }

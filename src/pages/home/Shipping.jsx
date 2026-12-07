@@ -1,3 +1,4 @@
+import { useI18n } from "../../i18n/I18nProvider";
 import { Link } from "react-router-dom";
 import {
 FiArrowLeft,
@@ -8,26 +9,14 @@ FiTruck,
 } from "react-icons/fi";
 
 export default function Shipping() {
+const { t, isRTL } = useI18n();
 const shippingMethods = [
-{
-icon: FiTruck,
-title: "الشحن العادي",
-time: "2 - 5 أيام عمل",
-price: "25 MAD",
-text: "خيار مناسب للطلبات العادية داخل مناطق التوصيل المتاحة.",
-},
-{
-icon: FiClock,
-title: "الشحن السريع",
-time: "1 - 2 يوم عمل",
-price: "45 MAD",
-text: "خيار أسرع للطلبات التي تحتاج إلى وصول في وقت أقصر.",
-},
+{ icon: FiTruck, title: t("shipping.standard"), time: t("shipping.standardTime"), price: "25 MAD", text: t("shipping.standardText") },
+{ icon: FiClock, title: t("shipping.express"), time: t("shipping.expressTime"), price: "45 MAD", text: t("shipping.expressText") },
 ];
 
-return ( <main className="policy-page"> <section className="policy-hero"> <div className="policy-container"> <span>AMAROC / الشحن</span> <h1>سياسة الشحن</h1> <p>
-كل ما تحتاج إلى معرفته حول خيارات الشحن، مدة التوصيل وتكلفة
-إرسال طلبك. </p> </div> </section>
+return ( <main className="policy-page" dir={isRTL ? "rtl" : "ltr"}> <section className="policy-hero"> <div className="policy-container"> <span>{t("shipping.breadcrumb")}</span> <h1>{t("shipping.title")}</h1> <p>
+{t("shipping.intro")} </p> </div> </section>
  
   <section className="policy-content">
     <div className="policy-container">
@@ -58,52 +47,46 @@ return ( <main className="policy-page"> <section className="policy-hero"> <div c
       <article className="policy-section">
         <div className="policy-title">
           <FiPackage />
-          <h2>متى يتم تجهيز الطلب؟</h2>
+          <h2>{t("shipping.preparation")}</h2>
         </div>
 
         <p>
-          بعد تأكيد الطلب، نقوم بتجهيزه للشحن. قد تختلف مدة التجهيز حسب
-          توفر المنتج وحجم الطلب، ويتم احتساب مدة التوصيل بعد إرسال
-          الطلب مع شركة الشحن.
+          {t("shipping.preparationText")}
         </p>
       </article>
 
       <article className="policy-section">
         <div className="policy-title">
           <FiMapPin />
-          <h2>مناطق التوصيل</h2>
+          <h2>{t("shipping.areas")}</h2>
         </div>
 
         <p>
-          نوفر التوصيل إلى المدن والمناطق المتاحة ضمن شبكة الشحن الخاصة
-          بنا. قد تختلف مدة الوصول حسب المدينة وموقع التسليم.
+          {t("shipping.areasText")}
         </p>
       </article>
 
       <article className="policy-section">
-        <h2>الشحن المجاني</h2>
+        <h2>{t("shipping.free")}</h2>
 
         <p>
-          الطلبات التي تصل قيمتها إلى 500 MAD أو أكثر تستفيد من الشحن
-          المجاني وفقاً لخيار الشحن العادي.
+          {t("shipping.freeText")}
         </p>
       </article>
 
       <article className="policy-section">
-        <h2>تأخر الطلبات</h2>
+        <h2>{t("shipping.delays")}</h2>
 
         <p>
-          قد تحدث بعض التأخيرات الاستثنائية بسبب ظروف النقل أو العوامل
-          الخارجة عن سيطرتنا. في هذه الحالة نعمل على متابعة الطلب
-          ومساعدتك في الحصول عليه في أقرب وقت ممكن.
+          {t("shipping.delaysText")}
         </p>
       </article>
 
       <div className="policy-bottom">
-        <p>هل تريد البدء بالتسوق؟</p>
+        <p>{t("shipping.cta")}</p>
 
         <Link to="/products">
-          اكتشف المنتجات
+          {t("shipping.discover")}
           <FiArrowLeft />
         </Link>
       </div>
@@ -112,7 +95,7 @@ return ( <main className="policy-page"> <section className="policy-hero"> <div c
 
   <style>{`
     .policy-page {
-      direction: rtl;
+      direction: inherit;
       background: #ffffff;
       color: #171717;
       font-family: inherit;

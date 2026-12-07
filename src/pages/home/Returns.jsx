@@ -1,3 +1,4 @@
+import { useI18n } from "../../i18n/I18nProvider";
 import { Link } from "react-router-dom";
 import {
 FiArrowLeft,
@@ -8,32 +9,13 @@ FiShield,
 } from "react-icons/fi";
 
 export default function Returns() {
-const steps = [
-{
-number: "01",
-title: "تواصل معنا",
-text: "أرسل لنا طلب الإرجاع مع رقم الطلب وسبب الإرجاع.",
-},
-{
-number: "02",
-title: "مراجعة الطلب",
-text: "نراجع الطلب ونتأكد من توافق المنتج مع شروط الإرجاع.",
-},
-{
-number: "03",
-title: "إرجاع المنتج",
-text: "بعد الموافقة، يتم توجيهك إلى خطوات إعادة المنتج.",
-},
-{
-number: "04",
-title: "معالجة الإرجاع",
-text: "بعد استلام المنتج وفحصه، تتم معالجة الإرجاع وفقاً للسياسة.",
-},
-];
+const { t, isRTL } = useI18n();
+const steps = t("returns.steps").map((step, index) => ({ ...step, number: String(index + 1).padStart(2, "0") }));
+/* legacy step definitions removed */
 
-return ( <main className="returns-page"> <section className="returns-hero"> <div className="returns-container"> <span>AMAROC / الإرجاع</span> <h1>سياسة الإرجاع</h1> <p>
-نريد أن تكون عملية الشراء واضحة ومريحة، لذلك وضعنا سياسة إرجاع
-بسيطة ومنظمة. </p> </div> </section>
+
+return ( <main className="returns-page" dir={isRTL ? "rtl" : "ltr"}> <section className="returns-hero"> <div className="returns-container"> <span>{t("returns.breadcrumb")}</span> <h1>{t("returns.title")}</h1> <p>
+{t("returns.intro")} </p> </div> </section>
 
  
   <section className="returns-main">
@@ -44,18 +26,17 @@ return ( <main className="returns-page"> <section className="returns-hero"> <div
         </div>
 
         <div>
-          <h2>الإرجاع خلال 7 أيام</h2>
+          <h2>{t("returns.period")}</h2>
           <p>
-            يمكنك طلب إرجاع المنتج خلال 7 أيام من تاريخ استلامه، بشرط
-            استيفاء شروط الإرجاع الموضحة أدناه.
+            {t("returns.periodText")}
           </p>
         </div>
       </div>
 
       <section className="returns-section">
         <div className="returns-heading">
-          <span>كيف تتم العملية؟</span>
-          <h2>خطوات الإرجاع</h2>
+          <span>{t("returns.process")}</span>
+          <h2>{t("returns.stepsTitle")}</h2>
         </div>
 
         <div className="returns-steps">
@@ -73,29 +54,29 @@ return ( <main className="returns-page"> <section className="returns-hero"> <div
 
       <section className="returns-section">
         <div className="returns-heading">
-          <span>الشروط</span>
-          <h2>متى يمكن إرجاع المنتج؟</h2>
+          <span>{t("returns.conditions")}</span>
+          <h2>{t("returns.when")}</h2>
         </div>
 
         <div className="returns-rules">
           <div>
             <FiCheckCircle />
-            <p>يجب أن يكون المنتج في حالته الأصلية وغير مستخدم.</p>
+            <p>{t("returns.condition1")}</p>
           </div>
 
           <div>
             <FiCheckCircle />
-            <p>يجب الاحتفاظ بالتغليف والملحقات الأصلية إن وجدت.</p>
+            <p>{t("returns.condition2")}</p>
           </div>
 
           <div>
             <FiCheckCircle />
-            <p>يجب تقديم رقم الطلب عند التواصل معنا.</p>
+            <p>{t("returns.condition3")}</p>
           </div>
 
           <div>
             <FiCheckCircle />
-            <p>قد لا تقبل بعض المنتجات للإرجاع لأسباب تتعلق بطبيعتها.</p>
+            <p>{t("returns.condition4")}</p>
           </div>
         </div>
       </section>
@@ -103,30 +84,29 @@ return ( <main className="returns-page"> <section className="returns-hero"> <div
       <section className="returns-info-grid">
         <article>
           <FiShield />
-          <h3>المنتجات التالفة</h3>
+          <h3>{t("returns.damaged")}</h3>
           <p>
-            إذا وصل المنتج إليك تالفاً أو مختلفاً عن طلبك، تواصل معنا في
-            أقرب وقت ممكن مع توضيح المشكلة.
+            {t("returns.damagedText")}
           </p>
         </article>
 
         <article>
           <FiClock />
-          <h3>مدة المعالجة</h3>
+          <h3>{t("returns.processing")}</h3>
           <p>
-            تتم مراجعة طلبات الإرجاع بعد استلام المنتج والتحقق من حالته.
+            {t("returns.processingText")}
           </p>
         </article>
       </section>
 
       <div className="returns-footer">
         <div>
-          <strong>هل تريد تصفح المنتجات؟</strong>
-          <p>ارجع إلى المتجر واكتشف تشكيلتنا.</p>
+          <strong>{t("returns.cta")}</strong>
+          <p>{t("returns.ctaText")}</p>
         </div>
 
         <Link to="/products">
-          العودة للمتجر
+          {t("returns.back")}
           <FiArrowLeft />
         </Link>
       </div>
@@ -135,7 +115,7 @@ return ( <main className="returns-page"> <section className="returns-hero"> <div
 
   <style>{`
     .returns-page {
-      direction: rtl;
+      direction: inherit;
       background: #ffffff;
       color: #171717;
       font-family: inherit;

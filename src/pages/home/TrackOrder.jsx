@@ -13,22 +13,14 @@ import {
   FiPhone,
 } from "react-icons/fi";
 import { toast } from "react-hot-toast";
+import { useI18n } from "../../i18n/I18nProvider";
 import "./TrackOrder.css";
 
 const API_BASE = (
   import.meta.env.VITE_API_URL || "http://localhost:5000/api"
 ).replace(/\/$/, "");
 
-const STATUS_LABELS = {
-  pending: "في انتظار التأكيد",
-  confirmed: "تم تأكيد الطلب",
-  processing: "جاري تجهيز الطلب",
-  shipped: "تم شحن الطلب",
-  out_for_delivery: "خرج للتوصيل",
-  delivered: "تم التسليم",
-  cancelled: "تم إلغاء الطلب",
-  returned: "تم إرجاع الطلب",
-};
+const STATUS_KEYS = { pending: "pending", confirmed: "confirmed", processing: "processing", shipped: "shipped", out_for_delivery: "outForDelivery", delivered: "delivered", cancelled: "cancelled", returned: "returned" };
 
 const STATUS_ICONS = {
   pending: FiClock,
@@ -54,17 +46,17 @@ function formatMoney(value, currency = "MAD") {
   return `${Number(value || 0).toFixed(2)} ${currency}`;
 }
 
-function formatDate(value) {
+function formatDate(value, language) {
   if (!value) return "—";
 
-  return new Intl.DateTimeFormat("ar-MA", {
+  return new Intl.DateTimeFormat(language === "ar" ? "ar-MA" : language === "fr" ? "fr-FR" : "en-GB", {
     dateStyle: "medium",
     timeStyle: "short",
   }).format(new Date(value));
 }
 
-function getStatusLabel(status) {
-  return STATUS_LABELS[status] || status || "غير معروف";
+function getStatusLabel(status, t) {
+  return STATUS_KEYS[status] ? t(`storePages.${STATUS_KEYS[status]}`) : status || t("storePages.unknown");
 }
 
 function getStatusIcon(status) {
@@ -80,6 +72,7 @@ function isStatusCompleted(currentStatus, status) {
 }
 
 export default function TrackOrder() {
+  const { t, language, isRTL } = useI18n();
   const [formData, setFormData] = useState({
     orderNumber: "",
     phone: "",
@@ -104,7 +97,7 @@ export default function TrackOrder() {
     const phone = formData.phone.trim();
 
     if (!orderNumber || !phone) {
-      setError("أدخل رقم الطلب ورقم الهاتف.");
+      setError(t("storePages.enterOrderPhone"));
       return;
     }
 
@@ -130,7 +123,7 @@ export default function TrackOrder() {
     } catch (requestError) {
       const message =
         requestError.response?.data?.message ||
-        "تعذر العثور على الطلب. تأكد من رقم الطلب ورقم الهاتف.";
+        t("storePages.trackingNotFound");
 
       setError(message);
       toast.error(message);
@@ -148,39 +141,38 @@ export default function TrackOrder() {
     : [];
 
   return (
-    <main className="track-order-page" dir="rtl">
+    <main className="track-order-page" dir={isRTL ? "rtl" : "ltr"}>
       <div className="track-order-container">
         <header className="track-order-header">
           <Link to="/" className="track-back-link">
             <FiArrowRight />
-            العودة إلى المتجر
+            {t("storePages.trackBack")}
           </Link>
 
-          <span className="track-eyebrow">AMAROC</span>
-          <h1>تتبع طلبك</h1>
+          <span className="track-eyebrow">SBOY</span>
+          <h1>{t("storePages.trackTitle")}</h1>
           <p>
-            أدخل رقم الطلب ورقم الهاتف المستخدم عند الشراء لمعرفة آخر تحديثات
-            طلبك.
+            {t("storePages.trackDescription")}
           </p>
         </header>
 
         <section className="track-search-card">
           <form onSubmit={handleSubmit} className="track-search-form">
             <div className="track-field">
-              <label htmlFor="orderNumber">رقم الطلب</label>
+              <label htmlFor="orderNumber">{t("storePages.orderNumber")}</label>
               <input
                 id="orderNumber"
                 name="orderNumber"
                 type="text"
                 value={formData.orderNumber}
                 onChange={handleChange}
-                placeholder="مثال: AM-20260921-123456"
+                placeholder={t("storePages.orderNumberExample")}
                 autoComplete="off"
               />
             </div>
 
             <div className="track-field">
-              <label htmlFor="phone">رقم الهاتف</label>
+              <label htmlFor="phone">{t("storePages.phone")}</label>
               <input
                 id="phone"
                 name="phone"
@@ -197,7 +189,7 @@ export default function TrackOrder() {
 
             <button type="submit" className="track-submit" disabled={loading}>
               <FiSearch />
-              {loading ? "جاري البحث..." : "تتبع الطلب"}
+              {loading ? t("storePages.searching") : t("storePages.trackOrder")}
             </button>
           </form>
         </section>
@@ -206,36 +198,36 @@ export default function TrackOrder() {
           <section className="track-result" aria-live="polite">
             <div className="track-result-heading">
               <div>
-                <span className="track-result-label">رقم الطلب</span>
+                <span className="track-result-label">{t("storePages.orderNumber")}</span>
                 <h2>{order.orderNumber}</h2>
               </div>
               <span className={`track-status-badge status-${currentStatus}`}>
-                {getStatusLabel(currentStatus)}
+                {getStatusLabel(currentStatus, t)}
               </span>
             </div>
 
             <div className="track-summary-grid">
               <div className="track-summary-item">
                 <FiClock />
-                <span>تاريخ الطلب</span>
-                <strong>{formatDate(order.createdAt)}</strong>
+                <span>{t("storePages.orderDate")}</span>
+                <strong>{formatDate(order.createdAt, language)}</strong>
               </div>
 
               <div className="track-summary-item">
                 <FiPackage />
-                <span>عدد المنتجات</span>
+                <span>{t("storePages.itemsCount")}</span>
                 <strong>{order.itemsCount || order.items?.length || 0}</strong>
               </div>
 
               <div className="track-summary-item">
                 <FiTruck />
-                <span>طريقة الشحن</span>
+                <span>{t("storePages.shippingMethod")}</span>
                 <strong>{order.shipping?.name || "—"}</strong>
               </div>
 
               <div className="track-summary-item">
                 <FiMapPin />
-                <span>التكلفة الإجمالية</span>
+                <span>{t("storePages.totalCost")}</span>
                 <strong>
                   {formatMoney(order.pricing?.total, order.pricing?.currency)}
                 </strong>
@@ -245,12 +237,12 @@ export default function TrackOrder() {
             <div className="track-section">
               <div className="track-section-title">
                 <FiTruck />
-                <h3>مراحل الطلب</h3>
+                <h3>{t("storePages.orderStages")}</h3>
               </div>
 
               {isClosed ? (
                 <div className={`track-closed-message closed-${currentStatus}`}>
-                  {getStatusLabel(currentStatus)}
+                  {getStatusLabel(currentStatus, t)}
                 </div>
               ) : (
                 <div className="track-timeline">
@@ -270,8 +262,8 @@ export default function TrackOrder() {
                           <Icon />
                         </div>
                         <div className="track-step-content">
-                          <strong>{getStatusLabel(status)}</strong>
-                          {active && <span>الحالة الحالية لطلبك</span>}
+                          <strong>{getStatusLabel(status, t)}</strong>
+                          {active && <span>{t("storePages.currentStatus")}</span>}
                         </div>
                       </div>
                     );
@@ -283,20 +275,20 @@ export default function TrackOrder() {
             <div className="track-section">
               <div className="track-section-title">
                 <FiClock />
-                <h3>سجل التحديثات</h3>
+                <h3>{t("storePages.updateHistory")}</h3>
               </div>
 
               {history.length === 0 ? (
-                <p className="track-empty-history">لا توجد تحديثات إضافية.</p>
+                <p className="track-empty-history">{t("storePages.noUpdates")}</p>
               ) : (
                 <div className="track-history">
                   {history.map((entry, index) => (
                     <div className="track-history-item" key={`${entry.status}-${entry.createdAt}-${index}`}>
                       <span className="track-history-dot" />
                       <div>
-                        <strong>{getStatusLabel(entry.status)}</strong>
-                        <p>{entry.note || "تم تحديث حالة الطلب."}</p>
-                        <time>{formatDate(entry.createdAt)}</time>
+                        <strong>{getStatusLabel(entry.status, t)}</strong>
+                        <p>{entry.note || t("storePages.orderUpdated")}</p>
+                        <time>{formatDate(entry.createdAt, language)}</time>
                       </div>
                     </div>
                   ))}
@@ -307,7 +299,7 @@ export default function TrackOrder() {
             <div className="track-section">
               <div className="track-section-title">
                 <FiPackage />
-                <h3>المنتجات</h3>
+                <h3>{t("storePages.orderProducts")}</h3>
               </div>
 
               <div className="track-items">
@@ -315,12 +307,12 @@ export default function TrackOrder() {
                   <div className="track-item" key={`${item.productId}-${index}`}>
                     <div className="track-item-info">
                       <strong>{item.name}</strong>
-                      <span>الكمية: {item.quantity}</span>
-                      {item.color && <span>اللون: {item.color}</span>}
-                      {item.size && <span>المقاس: {item.size}</span>}
+                      <span>{t("storePages.quantity")}: {item.quantity}</span>
+                      {item.color && <span>{t("storePages.color")}: {item.color}</span>}
+                      {item.size && <span>{t("storePages.size")}: {item.size}</span>}
                       {item.volume && (
                         <span>
-                          الحجم: {item.volume} {item.volumeUnit || ""}
+                          {t("storePages.volume")}: {item.volume} {item.volumeUnit || ""}
                         </span>
                       )}
                     </div>
@@ -334,19 +326,19 @@ export default function TrackOrder() {
 
             <div className="track-section track-total-section">
               <div>
-                <span>المجموع الفرعي</span>
+                <span>{t("storePages.subtotal")}</span>
                 <strong>
                   {formatMoney(order.pricing?.subtotal, order.pricing?.currency)}
                 </strong>
               </div>
               <div>
-                <span>الشحن</span>
+                <span>{t("storePages.shipping")}</span>
                 <strong>
                   {formatMoney(order.pricing?.shipping, order.pricing?.currency)}
                 </strong>
               </div>
               <div className="track-total-row">
-                <span>الإجمالي</span>
+                <span>{t("storePages.total")}</span>
                 <strong>
                   {formatMoney(order.pricing?.total, order.pricing?.currency)}
                 </strong>
@@ -355,7 +347,7 @@ export default function TrackOrder() {
 
             <div className="track-contact-note">
               <FiPhone />
-              <span>إذا احتجت إلى مساعدة بخصوص طلبك، تواصل مع خدمة العملاء.</span>
+              <span>{t("storePages.needHelp")}</span>
             </div>
           </section>
         )}

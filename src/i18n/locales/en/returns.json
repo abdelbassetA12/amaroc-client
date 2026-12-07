@@ -1,0 +1,51 @@
+{
+  "intro": "We want purchasing to be clear and comfortable, so we have established a simple, organized return policy.",
+  "periodText": "You may request a return within 7 days of receiving the product, provided the conditions below are met.",
+  "step1": "Contact us",
+  "step1Text": "Send us your return request with your order number and reason for return.",
+  "step2": "Request review",
+  "step2Text": "We review the request and check that the product meets the return conditions.",
+  "step3": "Return the product",
+  "step3Text": "Once approved, we will guide you through the product return steps.",
+  "step4": "Return processing",
+  "step4Text": "After receiving and inspecting the product, we process the return according to the policy.",
+  "damagedText": "If your product arrives damaged or differs from your order, contact us as soon as possible and explain the issue.",
+  "footerQuestion": "Have a question?",
+  "footerText": "You can return to the store and continue shopping.",
+  "home": "Back to home",
+  "steps": [
+    {
+      "title": "Contact us",
+      "text": "Send your return request with your order number and reason for return."
+    },
+    {
+      "title": "Request review",
+      "text": "We review the request and check that the product meets the return conditions."
+    },
+    {
+      "title": "Return the product",
+      "text": "Once approved, we will guide you through the product return steps."
+    },
+    {
+      "title": "Return processing",
+      "text": "After receiving and inspecting the product, we process the return according to the policy."
+    }
+  ],
+  "breadcrumb": "SBOY / Returns",
+  "title": "Return policy",
+  "period": "Returns within 7 days",
+  "process": "How does it work?",
+  "stepsTitle": "Return steps",
+  "conditions": "Conditions",
+  "when": "When can a product be returned?",
+  "condition1": "The product must be unused and in its original condition.",
+  "condition2": "Keep the original packaging and accessories, if any.",
+  "condition3": "Please provide your order number when contacting us.",
+  "condition4": "Some products may be excluded from returns due to their nature.",
+  "damaged": "Damaged products",
+  "processing": "Processing time",
+  "processingText": "Return requests are reviewed after the product is received and inspected.",
+  "cta": "Would you like to browse products?",
+  "ctaText": "Return to the store and discover our collection.",
+  "back": "Back to store"
+}

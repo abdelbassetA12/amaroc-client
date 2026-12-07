@@ -7,10 +7,13 @@ import {
 } from "react-icons/fi";
 import toast from "react-hot-toast";
 import { useCart } from "../../../context/CartContext";
+import { useWishlist } from "../../../context/WishlistContext";
 
 export default function ProductCard({ product }) {
   const navigate = useNavigate();
   const { addToCart } = useCart();
+  const { toggleWishlist, isWishlisted } = useWishlist();
+  const favorite = isWishlisted(product?._id);
 
   // ============================================================
   // SAFETY
@@ -48,17 +51,22 @@ export default function ProductCard({ product }) {
   // INVENTORY
   // ============================================================
 
-  const inventoryQuantity = Number(
-    product?.inventory?.quantity || 0
-  );
+  const productVariants = Array.isArray(product?.variants) ? product.variants : [];
+  const variantStock = productVariants.length
+    ? productVariants.reduce((total, variant) => total + Math.max(0, Number(variant?.quantity || 0)), 0)
+    : null;
+  const inventoryQuantity = variantStock !== null
+    ? variantStock
+    : Number(product?.inventory?.quantity || 0);
 
-  const isOutOfStock =
-    product?.inventory?.status === "out_of_stock" ||
-    inventoryQuantity <= 0;
+  const isOutOfStock = productVariants.length
+    ? variantStock <= 0
+    : product?.inventory?.status === "out_of_stock" || inventoryQuantity <= 0;
 
   const isLowStock =
-    product?.inventory?.status === "low_stock" &&
-    inventoryQuantity > 0;
+    !isOutOfStock &&
+    (product?.inventory?.status === "low_stock" ||
+      inventoryQuantity <= Number(product?.inventory?.lowStockThreshold || 0));
 
   // ============================================================
   // PRODUCT TYPE
@@ -384,13 +392,15 @@ export default function ProductCard({ product }) {
 
           <button
             type="button"
-            className="wishlist"
-            onClick={(event) =>
-              event.stopPropagation()
-            }
-            aria-label={`إضافة ${product?.name} إلى المفضلة`}
+            onClick={(event) => {
+              event.stopPropagation();
+              toggleWishlist(product._id);
+            }}
+            aria-label={favorite ? "Remove from wishlist" : "Add to wishlist"}
+            aria-pressed={favorite}
+            className={favorite ? "wishlist is-active" : "wishlist"}
           >
-            <FiHeart />
+            <FiHeart fill={favorite ? "currentColor" : "none"} />
           </button>
 
           {/* ==================================================

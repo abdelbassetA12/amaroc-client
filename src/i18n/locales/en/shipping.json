@@ -1,0 +1,21 @@
+{
+  "intro": "Everything you need to know about shipping options, delivery times and the cost of sending your order.",
+  "standard": "Standard shipping",
+  "standardTime": "2–5 business days",
+  "standardText": "A suitable option for regular orders in our available delivery areas.",
+  "express": "Express shipping",
+  "expressTime": "1–2 business days",
+  "expressText": "A faster option for orders that need to arrive sooner.",
+  "preparationText": "After your order is confirmed, we prepare it for shipment. Preparation time may vary depending on product availability and order size. Delivery time is counted after the parcel is handed to the carrier.",
+  "areasText": "We deliver to cities and areas covered by our shipping network. Arrival times may vary by city and delivery location.",
+  "freeText": "Orders of 500 MAD or more qualify for free standard shipping.",
+  "delaysText": "Exceptional delays may occur due to transport conditions or circumstances beyond our control. In such cases, we will follow up on your order and help you receive it as soon as possible.",
+  "breadcrumb": "SBOY / Shipping",
+  "title": "Shipping policy",
+  "preparation": "When is an order prepared?",
+  "areas": "Delivery areas",
+  "free": "Free shipping",
+  "delays": "Delayed orders",
+  "cta": "Ready to start shopping?",
+  "discover": "Discover products"
+}

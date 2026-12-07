@@ -12,6 +12,7 @@ import {
  import { useProducts } from "../../context/ProductContext";
 
 import ProductCard from "../../components/landing/components/ProductCard";
+import { useI18n } from "../../i18n/I18nProvider";
  //import products from "../../components/landing/components/products";
 
  
@@ -45,6 +46,9 @@ const getProductPrice = (product) => {
 const hasDiscount = (product) => {
   const regular = Number(product?.pricing?.regularPrice || 0);
   const sale = Number(product?.pricing?.salePrice || 0);
+
+  if (loading) return <div className="sboy-state">{t("storePages.loadingProducts")}</div>;
+  if (error) return <div className="sboy-state" role="alert">{error}</div>;
 
   return (
     product?.pricing?.discount?.enabled &&
@@ -120,21 +124,14 @@ const calculateRelevance = (product, query) => {
 };
 
 export default function Products() {
+  const { t, isRTL } = useI18n();
     
   const {
     products,
     loading,
     error,
   } = useProducts();
-   if (loading) {
-    return <div>جاري تحميل المنتجات...</div>;
-  }
-
-  if (error) {
-    return <div>{error}</div>;
-  }
-  
-  const [searchParams, setSearchParams] = useSearchParams();
+const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
 
   const initialQuery = searchParams.get("q") || "";
@@ -168,27 +165,18 @@ export default function Products() {
 
   const categories = useMemo(() => {
     const map = new Map();
-/*
     products.forEach((product) => {
-      if (product?.category?.slug) {
-        map.set(
-          product.category.slug,
-          product.category.slug
-        );
+      const item = product?.category;
+      if (!item?.slug) return;
+      if (!map.has(item.slug)) {
+        map.set(item.slug, {
+          slug: item.slug,
+          name: item.name || item.slug,
+        });
       }
-    });*/
-   
-    products.forEach((product) => {
-      if (product?.category?.name) {
-        map.set(
-          product.category.name,
-          product.category.name
-        );
-      }
-    }); 
-
-    return Array.from(map.values());
-  }, []);
+    });
+    return Array.from(map.values()).sort((a, b) => a.name.localeCompare(b.name));
+  }, [products]);
 
   const filteredProducts = useMemo(() => {
     const normalizedQuery = normalizeArabic(query);
@@ -212,16 +200,10 @@ export default function Products() {
 
           if (!matches) return false;
         }
-       /*
         if (
           category !== "all" &&
-          product?.category?.slug !== category
-        ) {
-          return false;
-        }*/
-         
-        if (
-          category !== "all" &&
+          product?.category?.slug !== category &&
+          product?.category?.id !== category &&
           product?.category?.name !== category
         ) {
           return false;
@@ -340,6 +322,7 @@ export default function Products() {
     sort,
     minPrice,
     maxPrice,
+    products,
   ]);
 
   const suggestions = useMemo(() => {
@@ -358,7 +341,7 @@ export default function Products() {
           calculateRelevance(a, query)
       )
       .slice(0, 5);
-  }, [query]);
+  }, [query, products]);
 
   const updateUrl = (newQuery = query) => {
     const params = new URLSearchParams();
@@ -411,14 +394,14 @@ export default function Products() {
   };
 
   return (
-    <main className="search-page" dir="rtl">
+    <main className="search-page" dir={isRTL ? "rtl" : "ltr"}>
       <div className="search-container">
         <div className="search-heading">
-          <span>البحث</span>
+          <span>{t("storePages.search")}</span>
           <h1>
             {query.trim()
-              ? `نتائج البحث عن "${query}"`
-              : "اكتشف منتجات AMAROC"}
+              ? `${t("storePages.searchResultsFor")} "${query}"`
+              : t("storePages.discoverSboy")}
           </h1>
         </div>
 
@@ -431,7 +414,7 @@ export default function Products() {
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="ابحث عن حقيبة، محفظة، إكسسوارات..."
+            placeholder={t("storePages.searchPlaceholder")}
             autoComplete="off"
           />
 
@@ -443,14 +426,14 @@ export default function Products() {
                 setQuery("");
                 navigate("/search");
               }}
-              aria-label="مسح البحث"
+              aria-label={t("storePages.clearSearch")}
             >
               <FiX />
             </button>
           )}
 
           <button type="submit" className="search-submit">
-            بحث
+            {t("storePages.search")}
           </button>
         </form>
 
@@ -489,15 +472,15 @@ export default function Products() {
             onClick={() => setFiltersOpen(!filtersOpen)}
           >
             <FiSliders />
-            الفلاتر
+            {t("storePages.filters")}
           </button>
 
           <div className="results-count">
-            {filteredProducts.length} منتج
+            {filteredProducts.length} {t("storePages.product")}
           </div>
 
           <div className="sort-box">
-            <label htmlFor="sort">ترتيب:</label>
+            <label htmlFor="sort">{t("storePages.sort")}</label>
 
             <select
               id="sort"
@@ -507,20 +490,20 @@ export default function Products() {
                 setTimeout(updateUrl, 0);
               }}
             >
-              <option value="relevance">الأكثر صلة</option>
-              <option value="newest">الأحدث</option>
+              <option value="relevance">{t("storePages.relevance")}</option>
+              <option value="newest">{t("storePages.newest")}</option>
               <option value="best-selling">
-                الأكثر مبيعاً
+                {t("storePages.bestSelling")}
               </option>
-              <option value="rating">الأعلى تقييماً</option>
+              <option value="rating">{t("storePages.topRated")}</option>
               <option value="price-low">
-                السعر: من الأقل للأعلى
+                {t("storePages.priceLowHigh")}
               </option>
               <option value="price-high">
-                السعر: من الأعلى للأقل
+                {t("storePages.priceHighLow")}
               </option>
               <option value="discount">
-                أكبر تخفيض
+                {t("storePages.biggestSale")}
               </option>
             </select>
           </div>
@@ -533,18 +516,18 @@ export default function Products() {
         >
           <aside className="search-filters">
             <div className="filters-header">
-              <h2>تصفية النتائج</h2>
+              <h2>{t("storePages.filterResults")}</h2>
 
               <button
                 type="button"
                 onClick={clearFilters}
               >
-                مسح الكل
+                {t("storePages.clearAll")}
               </button>
             </div>
 
             <div className="filter-group">
-              <label>الفئة</label>
+              <label>{t("storePages.category")}</label>
 
               <select
                 value={category}
@@ -553,18 +536,18 @@ export default function Products() {
                   setTimeout(updateUrl, 0);
                 }}
               >
-                <option value="all">كل الفئات</option>
+                <option value="all">{t("storePages.allCategories")}</option>
 
                 {categories.map((item) => (
-                  <option key={item} value={item}>
-                    {item}
+                  <option key={item.slug} value={item.slug}>
+                    {item.name}
                   </option>
                 ))}
               </select>
             </div>
 
             <div className="filter-group">
-              <label>الجنس</label>
+              <label>{t("storePages.gender")}</label>
 
               <select
                 value={gender}
@@ -573,15 +556,15 @@ export default function Products() {
                   setTimeout(updateUrl, 0);
                 }}
               >
-                <option value="all">الكل</option>
-                <option value="men">رجالي</option>
-                <option value="women">نسائي</option>
-                <option value="unisex">للجميع</option>
+                <option value="all">{t("storePages.all")}</option>
+                <option value="men">{t("storePages.men")}</option>
+                <option value="women">{t("storePages.women")}</option>
+                <option value="unisex">{t("storePages.unisex")}</option>
               </select>
             </div>
 
             <div className="filter-group">
-              <label>التوفر</label>
+              <label>{t("storePages.availability")}</label>
 
               <select
                 value={availability}
@@ -590,14 +573,14 @@ export default function Products() {
                   setTimeout(updateUrl, 0);
                 }}
               >
-                <option value="all">الكل</option>
-                <option value="available">متوفر</option>
-                <option value="out">غير متوفر</option>
+                <option value="all">{t("storePages.all")}</option>
+                <option value="available">{t("storePages.available")}</option>
+                <option value="out">{t("storePages.unavailable")}</option>
               </select>
             </div>
 
             <div className="filter-group">
-              <label>العروض</label>
+              <label>{t("storePages.offers")}</label>
 
               <select
                 value={offers}
@@ -606,13 +589,13 @@ export default function Products() {
                   setTimeout(updateUrl, 0);
                 }}
               >
-                <option value="all">كل المنتجات</option>
-                <option value="sale">المنتجات المخفضة</option>
+                <option value="all">{t("storePages.allProducts")}</option>
+                <option value="sale">{t("storePages.discountedProducts")}</option>
               </select>
             </div>
 
             <div className="filter-group">
-              <label>التقييم</label>
+              <label>{t("storePages.rating")}</label>
 
               <select
                 value={rating}
@@ -621,14 +604,14 @@ export default function Products() {
                   setTimeout(updateUrl, 0);
                 }}
               >
-                <option value="all">كل التقييمات</option>
-                <option value="4">4 نجوم فأكثر</option>
-                <option value="4.5">4.5 نجوم فأكثر</option>
+                <option value="all">{t("storePages.allRatings")}</option>
+                <option value="4">{t("storePages.fourStarsUp")}</option>
+                <option value="4.5">{t("storePages.fourHalfStarsUp")}</option>
               </select>
             </div>
 
             <div className="filter-group">
-              <label>السعر</label>
+              <label>{t("storePages.price")}</label>
 
               <div className="price-inputs">
                 <input
@@ -638,7 +621,7 @@ export default function Products() {
                   onChange={(event) =>
                     setMinPrice(event.target.value)
                   }
-                  placeholder="من"
+                  placeholder={t("storePages.from")}
                 />
 
                 <span>-</span>
@@ -650,7 +633,7 @@ export default function Products() {
                   onChange={(event) =>
                     setMaxPrice(event.target.value)
                   }
-                  placeholder="إلى"
+                  placeholder={t("storePages.to")}
                 />
               </div>
 
@@ -659,7 +642,7 @@ export default function Products() {
                 className="apply-price"
                 onClick={updateUrl}
               >
-                تطبيق
+                {t("storePages.apply")}
               </button>
             </div>
           </aside>
@@ -680,11 +663,10 @@ export default function Products() {
                   <FiShoppingBag />
                 </div>
 
-                <h2>لم نجد ما تبحث عنه</h2>
+                <h2>{t("storePages.noSearchResults")}</h2>
 
                 <p>
-                  جرب كلمة أخرى أو قم بإزالة بعض الفلاتر
-                  للحصول على نتائج أكثر.
+                  {t("storePages.tryDifferentSearch")}
                 </p>
 
                 <button
@@ -694,7 +676,7 @@ export default function Products() {
                     clearFilters();
                   }}
                 >
-                  عرض جميع المنتجات
+                  {t("storePages.viewAllProducts")}
                 </button>
               </div>
             )}

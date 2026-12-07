@@ -32,6 +32,7 @@ import {
 import AdminHeader from "../../components/admin/AdminHeader";
 import AdminSidebar from "../../components/admin/AdminSidebar";
 import Loading from "../../components/common/Loading";
+import { useI18n } from "../../i18n/I18nProvider";
 
  
 
@@ -124,56 +125,58 @@ const getInventoryStatus = (product) => {
   return "in_stock";
 };
 
-const inventoryLabel = {
-  in_stock: "متوفر",
-  low_stock: "مخزون منخفض",
-  out_of_stock: "نفد المخزون",
-};
+const inventoryLabel = (t) => ({
+  in_stock: t("admin.inStock"),
+  low_stock: t("admin.lowStock"),
+  out_of_stock: t("admin.outOfStock"),
+});
 
-const getCategoryName = (product) => {
+const getCategoryName = (product, t, language = "ar") => {
   return (
+    product?.translations?.categoryName?.[language] ||
+    product?.category?.translations?.categoryName?.[language] ||
     product?.category?.name ||
     product?.category?.id ||
-    "بدون فئة"
+    t("admin.noCategory")
   );
 };
 
-const getProductStatus = (product) => {
+const getProductStatus = (product, t) => {
   if (product?.isDeleted) {
     return {
-      label: "محذوف",
+      label: t("admin.deleted"),
       type: "deleted",
     };
   }
 
   if (product?.status?.archived) {
     return {
-      label: "مؤرشف",
+      label: t("admin.archived"),
       type: "archived",
     };
   }
 
   if (!product?.status?.active) {
     return {
-      label: "غير نشط",
+      label: t("admin.inactive"),
       type: "inactive",
     };
   }
 
   if (!product?.status?.published) {
     return {
-      label: "مسودة",
+      label: t("admin.draft"),
       type: "draft",
     };
   }
 
   return {
-    label: "منشور",
+    label: t("admin.published"),
     type: "published",
   };
 };
 
-const getBadgeLabel = (product) => {
+const getBadgeLabel = (product, t) => {
   if (!product?.badge?.enabled) {
     return null;
   }
@@ -183,16 +186,17 @@ const getBadgeLabel = (product) => {
   }
 
   const labels = {
-    new: "جديد",
-    sale: "تخفيض",
-    bestseller: "الأكثر مبيعاً",
-    out_of_stock: "نفد المخزون",
+    new: t("admin.new"),
+    sale: t("admin.sale"),
+    bestseller: t("admin.bestseller"),
+    out_of_stock: t("admin.outOfStock"),
   };
 
   return labels[product?.badge?.type] || null;
 };
 
 export default function Products() {
+  const { t, isRTL, language } = useI18n();
    const [sidebarOpen, setSidebarOpen] =
       useState(false);
   const navigate = useNavigate();
@@ -346,7 +350,7 @@ export default function Products() {
       const name =
         product?.category?.name ||
         product?.category?.id ||
-        "بدون فئة";
+        t("admin.noCategory");
 
       if (id) {
         map.set(id, name);
@@ -408,7 +412,7 @@ export default function Products() {
     if (statusFilter !== "all") {
       result = result.filter(
         (product) =>
-          getProductStatus(product).type ===
+          getProductStatus(product, t).type ===
           statusFilter
       );
     }
@@ -726,23 +730,15 @@ export default function Products() {
 
   const handleView = (product) => {
     setOpenMenu(null);
-
-    /*
-     * Public product page.
-     * Change this path later if your storefront uses
-     * another product URL.
-     */
-    if (product?.slug) {
-      window.open(
-        `/products/${product.slug}`,
-        "_blank",
-        "noopener,noreferrer"
-      );
+    if (!product?._id) {
+      showNotice("error", "تعذر فتح معاينة المنتج: معرّف المنتج غير موجود.");
       return;
     }
 
+    // Opens the authenticated preview endpoint, so drafts and unpublished
+    // products can be reviewed without making them public.
     window.open(
-      `/products/${product?._id}`,
+      `/product-preview/${encodeURIComponent(product._id)}`,
       "_blank",
       "noopener,noreferrer"
     );
@@ -785,7 +781,7 @@ export default function Products() {
         <div className="products-loading">
           <div className="products-loading-spinner" />
 
-          <h3>جاري تحميل المنتجات</h3>
+          <h3>{t("admin.loadingProducts")}</h3>
 
           <p>
             نجهز قائمة المنتجات الخاصة بك...
@@ -827,14 +823,13 @@ export default function Products() {
           <div className="products-title-area">
             <div className="products-eyebrow">
               <FiPackage />
-              PRODUCT MANAGEMENT
+              {t("admin.productManagement")}
             </div>
 
-            <h1>المنتجات</h1>
+            <h1>{t("admin.productList")}</h1>
 
             <p>
-              إدارة المنتجات والأسعار والمخزون والحالة
-              من مكان واحد.
+              {t("admin.manageProductsDesc")}
             </p>
           </div>
 
@@ -854,8 +849,8 @@ export default function Products() {
               />
 
               {refreshing
-                ? "جاري التحديث..."
-                : "تحديث"}
+                ? t("admin.refreshing")
+                : t("admin.refresh")}
             </button>
 
             <button
@@ -913,7 +908,7 @@ export default function Products() {
           </div>
 
           <div>
-            <strong>حدث خطأ</strong>
+            <strong>{t("admin.errorTitle")}</strong>
             <p>{error}</p>
           </div>
 
@@ -942,9 +937,9 @@ export default function Products() {
             </div>
 
             <div className="product-stat-content">
-              <span>إجمالي المنتجات</span>
+              <span>{t("admin.totalProducts")}</span>
               <strong>{stats.total}</strong>
-              <small>منتج نشط في النظام</small>
+              <small>{t("admin.activeProductsInSystem")}</small>
             </div>
           </div>
 
@@ -954,9 +949,9 @@ export default function Products() {
             </div>
 
             <div className="product-stat-content">
-              <span>المنتجات المنشورة</span>
+              <span>{t("admin.publishedProducts")}</span>
               <strong>{stats.published}</strong>
-              <small>متاحة في المتجر</small>
+              <small>{t("admin.availableInStore")}</small>
             </div>
           </div>
 
@@ -966,7 +961,7 @@ export default function Products() {
             </div>
 
             <div className="product-stat-content">
-              <span>مخزون منخفض</span>
+              <span>{t("admin.lowStock")}</span>
               <strong>{stats.lowStock}</strong>
               <small>
                 تحتاج إلى المتابعة
@@ -980,7 +975,7 @@ export default function Products() {
             </div>
 
             <div className="product-stat-content">
-              <span>نفد المخزون</span>
+              <span>{t("admin.outOfStock")}</span>
               <strong>{stats.outOfStock}</strong>
               <small>
                 منتجات غير متوفرة
@@ -994,7 +989,7 @@ export default function Products() {
             </div>
 
             <div className="product-stat-content">
-              <span>الوحدات المباعة</span>
+              <span>{t("admin.unitsSold")}</span>
               <strong>
                 {stats.totalUnitsSold}
               </strong>
@@ -1016,7 +1011,7 @@ export default function Products() {
 
               <input
                 type="text"
-                placeholder="ابحث باسم المنتج، SKU، العلامة التجارية..."
+                placeholder={t("admin.searchProductsPlaceholder")}
                 value={search}
                 onChange={(event) =>
                   setSearch(event.target.value)
@@ -1036,7 +1031,7 @@ export default function Products() {
 
             <div className="products-toolbar-title">
               <FiFilter />
-              <span>الفلاتر</span>
+              <span>{t("admin.filters")}</span>
             </div>
           </div>
 
@@ -1044,7 +1039,7 @@ export default function Products() {
             {/* CATEGORY */}
 
             <div className="products-filter">
-              <label>الفئة</label>
+              <label>{t("admin.category")}</label>
 
               <div className="products-select-wrap">
                 <select
@@ -1078,7 +1073,7 @@ export default function Products() {
             {/* INVENTORY */}
 
             <div className="products-filter">
-              <label>المخزون</label>
+              <label>{t("admin.inventory")}</label>
 
               <div className="products-select-wrap">
                 <select
@@ -1113,7 +1108,7 @@ export default function Products() {
             {/* STATUS */}
 
             <div className="products-filter">
-              <label>حالة المنتج</label>
+              <label>{t("admin.productStatus")}</label>
 
               <div className="products-select-wrap">
                 <select
@@ -1156,7 +1151,7 @@ export default function Products() {
             {/* SORT */}
 
             <div className="products-filter">
-              <label>ترتيب حسب</label>
+              <label>{t("admin.sortBy")}</label>
 
               <div className="products-select-wrap">
                 <select
@@ -1328,17 +1323,17 @@ export default function Products() {
                         المنتج
                       </th>
 
-                      <th>SKU</th>
+                      <th>{t("admin.sku")}</th>
 
-                      <th>الفئة</th>
+                      <th>{t("admin.category")}</th>
 
-                      <th>السعر</th>
+                      <th>{t("admin.price")}</th>
 
-                      <th>المخزون</th>
+                      <th>{t("admin.inventory")}</th>
 
-                      <th>المبيعات</th>
+                      <th>{t("admin.sales")}</th>
 
-                      <th>الحالة</th>
+                      <th>{t("admin.status")}</th>
 
                       <th className="actions-column">
                         الإجراءات
@@ -1375,12 +1370,12 @@ export default function Products() {
 
                         const productStatus =
                           getProductStatus(
-                            product
+                            product, t
                           );
 
                         const badge =
                           getBadgeLabel(
-                            product
+                            product, t
                           );
 
                         const quantity =
@@ -1433,9 +1428,7 @@ export default function Products() {
                                         image
                                       }
                                       alt={
-                                        product
-                                          ?.name ||
-                                        "Product"
+                                        product?.translations?.name?.[language] || product?.name || "Product"
                                       }
                                       onError={(
                                         event
@@ -1457,22 +1450,18 @@ export default function Products() {
 
                                 <div className="product-table-info">
                                   <strong>
-                                    {
-                                      product?.name
-                                    }
+                                    {product?.translations?.name?.[language] || product?.name}
                                   </strong>
 
                                   <span>
-                                    {product?.brand ||
-                                      "بدون علامة تجارية"}
+                                    {product?.translations?.brand?.[language] || product?.brand ||
+                                      "—"}
                                   </span>
 
                                   {product
                                     ?.shortDescription && (
                                     <small>
-                                      {
-                                        product.shortDescription
-                                      }
+                                      {product?.translations?.shortDescription?.[language] || product.shortDescription}
                                     </small>
                                   )}
                                 </div>
@@ -1495,7 +1484,7 @@ export default function Products() {
                                 <span>
                                   {
                                     getCategoryName(
-                                      product
+                                      product, t, language
                                     )
                                   }
                                 </span>
@@ -1561,7 +1550,7 @@ export default function Products() {
                                   className={`stock-status ${inventoryStatus}`}
                                 >
                                   {
-                                    inventoryLabel[
+                                    inventoryLabel(t)[
                                       inventoryStatus
                                     ]
                                   }
@@ -1664,7 +1653,7 @@ export default function Products() {
                                           : product._id
                                       );
                                     }}
-                                    title="المزيد"
+                                    title={t("admin.more")}
                                   >
                                     <FiMoreVertical />
                                   </button>
@@ -1929,7 +1918,7 @@ export default function Products() {
               <FiTrash2 />
             </div>
 
-            <h2>حذف المنتج؟</h2>
+            <h2>{t("admin.deleteProductTitle")}</h2>
 
             <p>
               هل أنت متأكد من حذف{" "}
@@ -2007,7 +1996,7 @@ export default function Products() {
               <FiRotateCcw />
             </div>
 
-            <h2>استعادة المنتج؟</h2>
+            <h2>{t("admin.restoreProductTitle")}</h2>
 
             <p>
               هل تريد استعادة{" "}

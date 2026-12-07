@@ -1,0 +1,37 @@
+{
+  "welcome": "Bienvenue chez SBOY, votre boutique en ligne qui associe simplicité, qualité et style moderne pour une expérience shopping distinctive.",
+  "values": [
+    {
+      "title": "Votre expérience compte",
+      "text": "La satisfaction de nos clients est notre priorité. Nous souhaitons rendre chaque achat simple et agréable, de la découverte à la livraison."
+    },
+    {
+      "title": "Confiance et sécurité",
+      "text": "Nous fournissons des informations claires sur les produits, les prix, les commandes, la livraison et les retours."
+    },
+    {
+      "title": "Qualité sélectionnée",
+      "text": "Nous sélectionnons soigneusement nos produits pour proposer une gamme pratique et élégante au quotidien."
+    },
+    {
+      "title": "Livraison fiable",
+      "text": "Nous cherchons à proposer des options de livraison adaptées et rapides, avec un suivi jusqu’à la réception."
+    }
+  ],
+  "story1": "SBOY a été créé pour offrir une expérience d’achat en ligne simple et professionnelle, permettant aux clients de découvrir les produits, de consulter leurs détails et de choisir facilement.",
+  "story2": "Une bonne boutique ne repose pas uniquement sur ses produits, mais aussi sur chaque détail de l’expérience client, de la présentation des articles à la livraison et au service après-vente.",
+  "valuesIntro": "Notre expérience repose sur des principes qui nous aident à offrir un meilleur service à nos clients.",
+  "valuesTitle": "Les valeurs qui nous guident",
+  "title": "À propos",
+  "introTitle": "Une expérience shopping pensée pour vous",
+  "intro": "Nous rendons les achats en ligne plus clairs, faciles et agréables.",
+  "story": "Notre histoire",
+  "storyTitle": "Bien plus qu’une boutique en ligne",
+  "why": "Pourquoi SBOY ?",
+  "start": "Commencer",
+  "collection": "Découvrez notre collection",
+  "collectionText": "Parcourez les produits SBOY et trouvez ce qui vous convient.",
+  "shop": "Acheter maintenant",
+  "browse": "Parcourir les catégories",
+  "discover": "Découvrir nos produits"
+}

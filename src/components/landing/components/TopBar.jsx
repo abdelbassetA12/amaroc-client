@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useI18n } from "../../../i18n/I18nProvider";
 
 import {
     FiTruck,
@@ -8,6 +9,7 @@ import {
 
 
 export default function TopBar() {
+    const { t, isRTL } = useI18n();
 
     const [showTopBar, setShowTopBar] = useState(true);
 
@@ -57,6 +59,7 @@ export default function TopBar() {
 
     return (
         <div
+            dir={isRTL ? "rtl" : "ltr"}
             className={`top-bar ${
                 showTopBar
                     ? "top-bar-visible"
@@ -69,7 +72,7 @@ export default function TopBar() {
                 <FiTruck />
 
                 <span>
-                    توصيل مجاني لجميع الطلبات
+                    {t("topbar.shipping")}
                 </span>
 
             </div>
@@ -80,7 +83,7 @@ export default function TopBar() {
                 <FiPercent />
 
                 <span>
-                    خصومات تصل إلى 30% على مجموعة مختارة
+                    {t("topbar.returns")}
                 </span>
 
             </div>
@@ -91,7 +94,7 @@ export default function TopBar() {
                 <FiCreditCard />
 
                 <span>
-                    الدفع عند الاستلام متاح
+                    {t("topbar.support")}
                 </span>
 
             </div>

@@ -4,6 +4,7 @@ import AdminHeader from "../../components/admin/AdminHeader";
 import AdminSidebar from "../../components/admin/AdminSidebar";
 import Loading from "../../components/common/Loading";
 import API_BASE from "../../config/api";
+import { useI18n } from "../../i18n/I18nProvider";
 /* ============================================================
    API CONFIG
    ============================================================ */
@@ -272,12 +273,14 @@ function getInitials(customer) {
   return `${first}${last}`.toUpperCase() || "C";
 }
 
-function getStatusLabel(status) {
-  return STATUS_LABELS[status] || status || "—";
+function getStatusLabel(status, t) {
+  const keys = { pending: "pending", confirmed: "confirmed", processing: "processing", shipped: "shipped", out_for_delivery: "outForDelivery", delivered: "delivered", cancelled: "cancelled", returned: "returned" };
+  return keys[status] ? t(`admin.${keys[status]}`) : status || "—";
 }
 
-function getPaymentLabel(status) {
-  return PAYMENT_LABELS[status] || status || "—";
+function getPaymentLabel(status, t) {
+  const keys = { pending: "pending", paid: "paid", failed: "failed", refunded: "refunded" };
+  return keys[status] ? t(`admin.${keys[status]}`) : status || "—";
 }
 
 function getStatusClass(status) {
@@ -329,6 +332,7 @@ async function apiRequest(url, options = {}) {
    ============================================================ */
 
 function StatusBadge({ status }) {
+  const { t } = useI18n();
   return (
     <span
       className={`orders-status-badge ${getStatusClass(
@@ -336,19 +340,20 @@ function StatusBadge({ status }) {
       )}`}
     >
       <span className="orders-status-dot" />
-      {getStatusLabel(status)}
+      {getStatusLabel(status, t)}
     </span>
   );
 }
 
 function PaymentBadge({ status }) {
+  const { t } = useI18n();
   return (
     <span
       className={`orders-payment-badge ${getPaymentClass(
         status
       )}`}
     >
-      {getPaymentLabel(status)}
+      {getPaymentLabel(status, t)}
     </span>
   );
 }
@@ -364,6 +369,8 @@ function OrderDetails({
   onPaymentUpdated,
   onCancelled,
 }) {
+  const { t, isRTL } = useI18n();
+    
   const [selectedStatus, setSelectedStatus] = useState(
     order?.status || "pending"
   );
@@ -570,26 +577,26 @@ function OrderDetails({
           <section className="orders-detail-section">
             <div className="orders-section-title">
               <Icon name="user" size={18} />
-              <span>بيانات العميل</span>
+              <span>{t("admin.customerData")}</span>
             </div>
 
             <div className="orders-info-grid">
               <div className="orders-info-item">
-                <span>الاسم</span>
+                <span>{t("admin.name")}</span>
                 <strong>
                   {getCustomerName(order.customer)}
                 </strong>
               </div>
 
               <div className="orders-info-item">
-                <span>الهاتف</span>
+                <span>{t("admin.phone")}</span>
                 <strong>
                   {order.customer?.phone || "—"}
                 </strong>
               </div>
 
               <div className="orders-info-item">
-                <span>البريد الإلكتروني</span>
+                <span>{t("admin.emailAddress")}</span>
                 <strong>
                   {order.customer?.email || "غير متوفر"}
                 </strong>
@@ -604,7 +611,7 @@ function OrderDetails({
           <section className="orders-detail-section">
             <div className="orders-section-title">
               <Icon name="map" size={18} />
-              <span>عنوان التوصيل</span>
+              <span>{t("admin.deliveryAddress")}</span>
             </div>
 
             <div className="orders-address-card">
@@ -715,7 +722,7 @@ function OrderDetails({
           <section className="orders-detail-section">
             <div className="orders-section-title">
               <Icon name="truck" size={18} />
-              <span>الشحن</span>
+              <span>{t("admin.shipping")}</span>
             </div>
 
             <div className="orders-shipping-card">
@@ -781,12 +788,12 @@ function OrderDetails({
           <section className="orders-detail-section">
             <div className="orders-section-title">
               <Icon name="creditCard" size={18} />
-              <span>ملخص المبلغ</span>
+              <span>{t("admin.amountSummary")}</span>
             </div>
 
             <div className="orders-pricing-card">
               <div>
-                <span>المجموع الفرعي</span>
+                <span>{t("admin.subtotal")}</span>
                 <strong>
                   {formatMoney(
                     order.pricing?.subtotal,
@@ -796,7 +803,7 @@ function OrderDetails({
               </div>
 
               <div>
-                <span>الشحن</span>
+                <span>{t("admin.shipping")}</span>
                 <strong>
                   {formatMoney(
                     order.pricing?.shipping,
@@ -806,7 +813,7 @@ function OrderDetails({
               </div>
 
               <div>
-                <span>الخصم</span>
+                <span>{t("admin.discount")}</span>
                 <strong>
                   {formatMoney(
                     order.pricing?.discount,
@@ -816,7 +823,7 @@ function OrderDetails({
               </div>
 
               <div className="orders-total-row">
-                <span>الإجمالي</span>
+                <span>{t("admin.total")}</span>
                 <strong>
                   {formatMoney(
                     order.pricing?.total,
@@ -834,12 +841,12 @@ function OrderDetails({
           <section className="orders-detail-section">
             <div className="orders-section-title">
               <Icon name="creditCard" size={18} />
-              <span>الدفع</span>
+              <span>{t("admin.payment")}</span>
             </div>
 
             <div className="orders-payment-row">
               <div>
-                <span>طريقة الدفع</span>
+                <span>{t("admin.paymentMethod")}</span>
                 <strong>
                   {order.payment?.method === "cod"
                     ? "الدفع عند الاستلام"
@@ -867,7 +874,7 @@ function OrderDetails({
                     value={status}
                     key={status}
                   >
-                    {getPaymentLabel(status)}
+                    {getPaymentLabel(status, t)}
                   </option>
                 ))}
               </select>
@@ -895,7 +902,7 @@ function OrderDetails({
           <section className="orders-detail-section">
             <div className="orders-section-title">
               <Icon name="refresh" size={18} />
-              <span>إدارة الحالة</span>
+              <span>{t("admin.statusManagement")}</span>
             </div>
 
             {closed ? (
@@ -922,7 +929,7 @@ function OrderDetails({
                           value={status}
                           key={status}
                         >
-                          {getStatusLabel(status)}
+                          {getStatusLabel(status, t)}
                         </option>
                       )
                     )}
@@ -945,7 +952,7 @@ function OrderDetails({
 
                 <textarea
                   className="orders-note-input"
-                  placeholder="ملاحظة اختيارية لسجل الطلب..."
+                  placeholder={t("admin.optionalOrderNote")}
                   value={statusNote}
                   onChange={(event) =>
                     setStatusNote(
@@ -966,7 +973,7 @@ function OrderDetails({
             <section className="orders-detail-section orders-danger-section">
               <div className="orders-section-title danger">
                 <Icon name="alert" size={18} />
-                <span>إلغاء الطلب</span>
+                <span>{t("admin.cancelOrder")}</span>
               </div>
 
               <p>
@@ -976,7 +983,7 @@ function OrderDetails({
 
               <textarea
                 className="orders-note-input"
-                placeholder="سبب الإلغاء..."
+                placeholder={t("admin.cancelReason")}
                 value={cancelReason}
                 onChange={(event) =>
                   setCancelReason(
@@ -1005,7 +1012,7 @@ function OrderDetails({
           <section className="orders-detail-section">
             <div className="orders-section-title">
               <Icon name="calendar" size={18} />
-              <span>سجل الطلب</span>
+              <span>{t("admin.orderHistory")}</span>
             </div>
 
             <div className="orders-timeline">
@@ -1025,7 +1032,7 @@ function OrderDetails({
                       <div>
                         <strong>
                           {getStatusLabel(
-                            history.status
+                            history.status, t
                           )}
                         </strong>
 
@@ -1057,21 +1064,21 @@ function OrderDetails({
 
           <section className="orders-detail-meta">
             <div>
-              <span>تاريخ الإنشاء</span>
+              <span>{t("admin.createdAt")}</span>
               <strong>
                 {formatDate(order.createdAt)}
               </strong>
             </div>
 
             <div>
-              <span>آخر تحديث</span>
+              <span>{t("admin.updatedAt")}</span>
               <strong>
                 {formatDate(order.updatedAt)}
               </strong>
             </div>
 
             <div>
-              <span>أنشئ بواسطة</span>
+              <span>{t("admin.createdBy")}</span>
               <strong>
                 {order.createdBy || "customer"}
               </strong>
@@ -1090,6 +1097,7 @@ function OrderDetails({
 export default function Orders() {
    const [sidebarOpen, setSidebarOpen] =
       useState(false);
+        const { t, isRTL, language } = useI18n();
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] =
@@ -1269,7 +1277,7 @@ export default function Orders() {
 
 
     if (loading) {
-  return <Loading text="جاري تحميل الطلبات" />;
+  return <Loading text={t("admin.loadingOrders")} />;
 }
 
   /* ==========================================================
@@ -1305,7 +1313,7 @@ export default function Orders() {
               إدارة المتجر
             </div>
 
-            <h1>الطلبات</h1>
+            <h1>{t("admin.orders")}</h1>
 
             <p>
               إدارة ومتابعة جميع الطلبات الواردة
@@ -1350,7 +1358,7 @@ export default function Orders() {
                   event.target.value
                 )
               }
-              placeholder="ابحث برقم الطلب، اسم العميل، الهاتف أو البريد..."
+              placeholder={t("admin.searchOrdersPlaceholder")}
             />
 
             {searchInput && (
@@ -1402,7 +1410,7 @@ export default function Orders() {
         {showFilters && (
           <section className="orders-filters">
             <div className="orders-filter-group">
-              <label>حالة الطلب</label>
+              <label>{t("admin.orderStatus")}</label>
 
               <select
                 value={status}
@@ -1423,7 +1431,7 @@ export default function Orders() {
                       key={orderStatus}
                     >
                       {getStatusLabel(
-                        orderStatus
+                        orderStatus, t
                       )}
                     </option>
                   )
@@ -1494,7 +1502,7 @@ export default function Orders() {
               <span className="orders-active-filter">
                 الحالة:{" "}
                 <strong>
-                  {getStatusLabel(status)}
+                  {getStatusLabel(status, t)}
                 </strong>
               </span>
             )}
@@ -1524,13 +1532,13 @@ export default function Orders() {
                 <table className="orders-table">
                   <thead>
                     <tr>
-                      <th>الطلب</th>
-                      <th>العميل</th>
-                      <th>المنتجات</th>
-                      <th>الإجمالي</th>
-                      <th>الدفع</th>
-                      <th>الحالة</th>
-                      <th>التاريخ</th>
+                      <th>{t("admin.order")}</th>
+                      <th>{t("admin.customer")}</th>
+                      <th>{t("admin.products")}</th>
+                      <th>{t("admin.total")}</th>
+                      <th>{t("admin.payment")}</th>
+                      <th>{t("admin.status")}</th>
+                      <th>{t("admin.date")}</th>
                       <th />
                     </tr>
                   </thead>

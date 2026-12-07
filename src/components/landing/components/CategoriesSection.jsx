@@ -1,390 +1,138 @@
- 
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
-import { FiArrowLeft, FiPackage } from "react-icons/fi";
-import products from "./products";
- import { useProducts } from "../../../context/ProductContext";
+import {
+  FiArrowRight,
+  FiArrowUpRight,
+  FiGrid,
+  FiPackage,
+  FiShoppingBag,
+  FiTag,
+} from "react-icons/fi";
+import { useProducts } from "../../../context/ProductContext";
+
+const getCategoryImage = (product) =>
+  product?.images?.find((image) => image?.isPrimary && image?.url)?.url ||
+  product?.images?.find((image) => image?.url)?.url ||
+  product?.thumbnail ||
+  "";
+
+const getCategoryIcon = (name = "") => {
+  const value = name.toLowerCase();
+  if (/cloth|shirt|jacket|hood|jean|ملابس|قميص|سترة/.test(value)) return FiShoppingBag;
+  if (/access|bag|watch|wallet|حقيبة|إكسسوار|اكسسوار|ساعة/.test(value)) return FiTag;
+  return FiGrid;
+};
 
 export default function CategoriesSection() {
- const {
-    products,
-    loading,
-    error,
-  } = useProducts();
-   if (loading) {
-    return <div>جاري تحميل المنتجات...</div>;
-  }
+  const { products = [], loading, error } = useProducts();
 
-  if (error) {
-    return <div>{error}</div>;
-  }
-    /* ============================================================
-       استخراج الفئات من المنتجات
-       نفس منطق صفحة Categories.jsx
-       ============================================================ */
+  const categories = useMemo(() => {
+    const categoryMap = new Map();
 
-    const categories = useMemo(() => {
+    products.forEach((product) => {
+      const status = product?.status || {};
+      if (
+        product?.isDeleted === true ||
+        status.active === false ||
+        status.published === false ||
+        status.archived === true
+      ) return;
 
-        const map = new Map();
+      const category = product?.category;
+      const slug = String(category?.slug || "").trim();
+      if (!slug) return;
 
-        products.forEach((product) => {
-
-            if (
-                !product?.status?.active ||
-                !product?.status?.published ||
-                product?.status?.archived
-            ) {
-                return;
-            }
-
-            const category = product?.category;
-
-            if (!category?.slug) {
-                return;
-            }
-
-            if (!map.has(category.slug)) {
-
-                map.set(category.slug, {
-                    ...category,
-                    products: [],
-                });
-
-            }
-
-            map
-                .get(category.slug)
-                .products
-                .push(product);
-
+      if (!categoryMap.has(slug)) {
+        categoryMap.set(slug, {
+          id: category?.id || slug,
+          slug,
+          name: category?.name || "Collection",
+          image: "",
+          productCount: 0,
         });
-
-        return Array.from(map.values()).map((category) => {
-
-            /* ========================================================
-               البحث عن المنتج الأساسي للفئة
-               ======================================================== */
-
-            const featuredProduct =
-                category.products.find((product) =>
-                    product?.images?.some(
-                        (image) => image?.isPrimary
-                    )
-                ) || category.products[0];
-
-            const primaryImage =
-                featuredProduct?.images?.find(
-                    (image) => image?.isPrimary
-                )?.url ||
-                featuredProduct?.images?.[0]?.url ||
-                featuredProduct?.thumbnail ||
-                "";
-
-            return {
-                id: category.id,
-                name: category.name,
-                slug: category.slug,
-                image: primaryImage,
-            };
-
-        });
-
-    }, []);
-
-
-    return (
-
-        <section className="categories-section">
-
-            <div className="categories-container">
-
-                {categories.map((category, index) => (
-
-                    <Link
-                        key={category.slug || index}
-                        to={`/product?category=${category.name}`}
-                        className="category-card"
-                    >
-
-                        <div className="category-image">
-
-                            {category.image ? (
-
-                                <img
-                                    src={category.image}
-                                    alt={category.name}
-                                />
-
-                            ) : (
-
-                                <FiPackage />
-
-                            )}
-
-                        </div>
-
-                        <h3>
-                            {category.name}
-                        </h3>
-
-                        <span>
-                            تسوق الآن
-                            <FiArrowLeft />
-                        </span>
-
-                    </Link>
-
-                ))}
-
-            </div>
-
-
-            <style>{`
-
-                /* =========================================================
-                   CATEGORIES
-                ========================================================= */
-
-                .categories-section {
-
-                    width: 100%;
-
-                    padding: 30px 0 22px;
-
-                    background: #fff;
-
-                    border-bottom: 1px solid #ebe7e1;
-
-                    font-family:
-                        "Cairo",
-                        "Tajawal",
-                        Arial,
-                        sans-serif;
-                }
-
-
-
-                .categories-container {
-
-                    width: min(
-                        calc(100% - 64px),
-                        1380px
-                    );
-
-                    margin: 0 auto;
-
-                    display: grid;
-
-                    grid-template-columns:
-                        repeat(6, minmax(0, 1fr));
-
-                    gap: 18px;
-                }
-
-
-
-                /* =========================================================
-                   CARD
-                ========================================================= */
-
-                .category-card {
-
-                    min-width: 0;
-
-                    min-height: 158px;
-
-                    padding: 12px 10px 14px;
-
-                    border-radius: 10px;
-
-                    background: #f7f3ed;
-
-                    display: flex;
-
-                    flex-direction: column;
-
-                    align-items: center;
-
-                    justify-content: flex-end;
-
-                    overflow: hidden;
-
-                    color: #171717;
-
-                    text-decoration: none;
-
-                    transition:
-                        transform 0.25s ease,
-
-                        box-shadow 0.25s ease;
-                }
-
-
-
-                .category-card:hover {
-
-                    transform: translateY(-4px);
-
-                    box-shadow:
-                        0 12px 30px rgba(0, 0, 0, 0.07);
-                }
-
-
-
-                /* =========================================================
-                   IMAGE
-                ========================================================= */
-
-                .category-image {
-
-                    width: 100%;
-
-                    height: 94px;
-
-                    display: flex;
-
-                    align-items: center;
-
-                    justify-content: center;
-                }
-
-
-
-                .category-image img {
-
-                    width: 100%;
-
-                    height: 100%;
-
-                    object-fit: contain;
-
-                    mix-blend-mode: multiply;
-                }
-
-
-
-                .category-image > svg {
-
-                    width: 38px;
-
-                    height: 38px;
-
-                    color: #aaa;
-                }
-
-
-
-                .category-card h3 {
-
-                    margin: 7px 0 2px;
-
-                    font-size: 12px;
-
-                    line-height: 1.5;
-
-                    font-weight: 800;
-                }
-
-
-
-                .category-card span {
-
-                    display: flex;
-
-                    align-items: center;
-
-                    gap: 5px;
-
-                    color: #333;
-
-                    font-size: 9px;
-                }
-
-
-
-                .category-card span svg {
-
-                    width: 11px;
-
-                    height: 11px;
-                }
-
-
-
-                /* =========================================================
-                   LAPTOP
-                ========================================================= */
-
-                @media (max-width: 1200px) {
-
-                    .categories-container {
-
-                        width: calc(100% - 52px);
-
-                        gap: 13px;
-                    }
-
-                }
-
-
-
-                /* =========================================================
-                   TABLET
-                ========================================================= */
-
-                @media (max-width: 900px) {
-
-                    .categories-container {
-
-                        width: calc(100% - 40px);
-
-                        grid-template-columns:
-                            repeat(3, minmax(0, 1fr));
-
-                        gap: 13px;
-                    }
-
-                }
-
-
-
-                /* =========================================================
-                   MOBILE
-                ========================================================= */
-
-                @media (max-width: 600px) {
-
-                    .categories-section {
-
-                        padding: 22px 0;
-                    }
-
-                    .categories-container {
-
-                        width: calc(100% - 30px);
-
-                        grid-template-columns:
-                            repeat(2, minmax(0, 1fr));
-
-                        gap: 10px;
-                    }
-
-                    .category-card {
-
-                        min-height: 140px;
-                    }
-
-                    .category-image {
-
-                        height: 82px;
-                    }
-
-                }
-
-            `}</style>
-
-        </section>
-
-    );
+      }
+
+      const item = categoryMap.get(slug);
+      item.productCount += 1;
+      if (!item.image) item.image = getCategoryImage(product);
+    });
+
+    return [...categoryMap.values()]
+      .sort((a, b) => b.productCount - a.productCount || a.name.localeCompare(b.name))
+      .slice(0, 4);
+  }, [products]);
+
+  return (
+    <section className="categories-section sboy-section sboy-home-categories" aria-labelledby="sboy-category-title">
+      <div className="sboy-category-heading-row">
+        <div className="sboy-section-heading sboy-category-heading">
+          <span aria-hidden="true" />
+          <div>
+            <h2 id="sboy-category-title">Shop by Category</h2>
+            <p>Find the pieces that fit your style</p>
+          </div>
+          <span aria-hidden="true" />
+        </div>
+        <Link to="/categories" className="sboy-category-view-all">View all <FiArrowRight /></Link>
+      </div>
+
+      {loading ? (
+        <div className="sboy-category-state" role="status">Discovering our collections…</div>
+      ) : error ? (
+        <div className="sboy-category-state" role="alert">{error}</div>
+      ) : categories.length ? (
+        <div className="sboy-home-categories-grid">
+          {categories.map((category, index) => {
+            const CategoryIcon = getCategoryIcon(category.name);
+            return (
+              <Link
+                key={category.slug}
+                to={`/products?category=${encodeURIComponent(category.slug)}`}
+                className="sboy-home-category-card"
+                aria-label={`Explore ${category.name}, ${category.productCount} products`}
+              >
+                <div className="sboy-home-category-media">
+                  {category.image ? (
+                    <img
+                      src={category.image}
+                      alt=""
+                      loading="lazy"
+                      onError={(event) => {
+                        event.currentTarget.style.display = "none";
+                        event.currentTarget.nextElementSibling?.classList.add("is-visible");
+                      }}
+                    />
+                  ) : null}
+                  <div className={`sboy-home-category-fallback${category.image ? "" : " is-visible"}`}><FiPackage /></div>
+                  <div className="sboy-home-category-overlay" />
+                </div>
+
+                <span className="sboy-home-category-index">0{index + 1}</span>
+                <span className="sboy-home-category-icon"><CategoryIcon /></span>
+
+                <div className="sboy-home-category-content">
+                  <div>
+                    <h3>{category.name}</h3>
+                    <p>{category.productCount} {category.productCount === 1 ? "product" : "products"}</p>
+                  </div>
+                  <span className="sboy-home-category-action" aria-hidden="true">
+                    <FiArrowUpRight />
+                  </span>
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+      ) : (
+        <div className="sboy-category-empty">
+          <FiPackage />
+          <div>
+            <strong>Collections are coming soon</strong>
+            <p>New products will appear here as soon as they are published.</p>
+          </div>
+          <Link to="/products">Browse the store <FiArrowRight /></Link>
+        </div>
+      )}
+    </section>
+  );
 }
- 

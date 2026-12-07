@@ -16,23 +16,20 @@ import { useProducts } from "../../context/ProductContext";
 //import products from "../../components/landing/components/products";
 import ProductCard from "../../components/landing/components/ProductCard";
 import { useCart } from "../../context/CartContext";
+import { useWishlist } from "../../context/WishlistContext";
 import { toast } from "react-hot-toast";
+import { useI18n } from "../../i18n/I18nProvider";
 
 export default function ProductDetails() {
+ const { t, isRTL } = useI18n();
  const {
     products,
     loading,
     error,
   } = useProducts();
-   if (loading) {
-    return <div>جاري تحميل المنتجات...</div>;
-  }
-
-  if (error) {
-    return <div>{error}</div>;
-  }
-  const { slug } = useParams();
+const { slug } = useParams();
   const { addToCart, openCart } = useCart();
+  const { toggleWishlist, isWishlisted } = useWishlist();
 
 
   // ============================================================
@@ -49,7 +46,7 @@ export default function ProductDetails() {
           !item?.status?.archived &&
           !item?.isDeleted
       ),
-    [slug]
+    [products, slug]
   );
 
   // ============================================================
@@ -61,7 +58,7 @@ export default function ProductDetails() {
   const [selectedSize, setSelectedSize] = useState(null);
   const [selectedVolume, setSelectedVolume] = useState(null);
   const [quantity, setQuantity] = useState(1);
-  const [isFavorite, setIsFavorite] = useState(false);
+  const isFavorite = isWishlisted(product?._id);
 
   // ============================================================
   // PRODUCT NOT FOUND
@@ -69,19 +66,18 @@ export default function ProductDetails() {
 
   if (!product) {
     return (
-      <main className="product-not-found">
+      <main className="product-not-found" dir={isRTL ? "rtl" : "ltr"}>
         <div>
-          <span>AMAROC</span>
+          <span>SBOY</span>
 
-          <h1>المنتج غير موجود</h1>
+          <h1>{t("storePages.productNotFound")}</h1>
 
           <p>
-            عذراً، هذا المنتج غير متوفر أو لم يعد
-            منشوراً في المتجر.
+            {t("storePages.productUnavailable")}
           </p>
 
           <Link to="/products">
-            العودة إلى المنتجات
+            {t("storePages.backToProducts")}
           </Link>
         </div>
 
@@ -91,7 +87,7 @@ export default function ProductDetails() {
             display: flex;
             align-items: center;
             justify-content: center;
-            direction: rtl;
+            direction: inherit;
             text-align: center;
             padding: 60px 24px;
           }
@@ -714,7 +710,7 @@ export default function ProductDetails() {
         !effectiveVolume
       ) {
         toast.error(
-          "يرجى اختيار الحجم."
+          t("storePages.chooseSize")
         );
         return;
       }
@@ -724,14 +720,14 @@ export default function ProductDetails() {
         !effectiveVariant
       ) {
         toast.error(
-          "الحجم المختار غير متوفر."
+          t("storePages.selectedSizeUnavailable")
         );
         return;
       }
 
       if (stockQuantity <= 0) {
         toast.error(
-          "هذا الحجم غير متوفر حالياً."
+          t("storePages.sizeUnavailable")
         );
         return;
       }
@@ -759,7 +755,7 @@ export default function ProductDetails() {
       } else {
         toast.error(
           result?.message ||
-            "تعذر إضافة المنتج إلى السلة."
+            t("storePages.addCartFailed")
         );
       }
 
@@ -776,7 +772,7 @@ export default function ProductDetails() {
       !selectedColor
     ) {
       toast.error(
-        "يرجى اختيار اللون."
+        t("storePages.chooseColor")
       );
       return;
     }
@@ -788,7 +784,7 @@ export default function ProductDetails() {
       !selectedSize
     ) {
       toast.error(
-        "يرجى اختيار المقاس."
+        t("storePages.chooseSizeOption")
       );
       return;
     }
@@ -798,14 +794,14 @@ export default function ProductDetails() {
       !effectiveVariant
     ) {
       toast.error(
-        "التركيبة المختارة غير متوفرة."
+        t("storePages.combinationUnavailable")
       );
       return;
     }
 
     if (stockQuantity <= 0) {
       toast.error(
-        "هذا الخيار غير متوفر حالياً."
+        t("storePages.optionUnavailable")
       );
       return;
     }
@@ -833,7 +829,7 @@ export default function ProductDetails() {
     } else {
       toast.error(
         result?.message ||
-          "تعذر إضافة المنتج إلى السلة."
+          t("storePages.addCartFailed")
       );
     }
   };
@@ -914,25 +910,25 @@ export default function ProductDetails() {
       : "";
 
   const genderLabel = {
-    men: "رجالي",
-    women: "نسائي",
-    unisex: "للجميع",
+    men: t("storePages.men"),
+    women: t("storePages.women"),
+    unisex: t("storePages.unisex"),
   };
 
   const styleLabel = {
-    sport: "رياضي",
-    classic: "كلاسيكي",
-    elegant: "أنيق",
-    casual: "كاجوال",
-    travel: "سفر",
+    sport: t("storePages.sport"),
+    classic: t("storePages.classic"),
+    elegant: t("storePages.elegant"),
+    casual: t("storePages.casual"),
+    travel: t("storePages.travel"),
   };
 
   const seasonLabel = {
-    summer: "الصيف",
-    winter: "الشتاء",
-    autumn: "الخريف",
-    spring: "الربيع",
-    all: "جميع المواسم",
+    summer: t("storePages.summer"),
+    winter: t("storePages.winter"),
+    autumn: t("storePages.autumn"),
+    spring: t("storePages.spring"),
+    all: t("storePages.allSeasons"),
   };
 
   const concentrationLabel = {
@@ -943,42 +939,45 @@ export default function ProductDetails() {
   };
 
   const fragranceFamilyLabel = {
-    woody: "خشبية",
-    floral: "زهرية",
-    citrus: "حمضية",
-    oriental: "شرقية",
-    fresh: "منعشة",
-    aromatic: "عطرية",
-    fruity: "فاكهية",
-    gourmand: "غورماند",
+    woody: t("storePages.woody"),
+    floral: t("storePages.floral"),
+    citrus: t("storePages.citrus"),
+    oriental: t("storePages.oriental"),
+    fresh: t("storePages.fresh"),
+    aromatic: t("storePages.aromatic"),
+    fruity: t("storePages.fruity"),
+    gourmand: t("storePages.gourmand"),
   };
 
   const sillageLabel = {
-    light: "خفيف",
-    moderate: "متوسط",
-    strong: "قوي",
-    heavy: "قوي جداً",
+    light: t("storePages.light"),
+    moderate: t("storePages.moderate"),
+    strong: t("storePages.strong"),
+    heavy: t("storePages.veryStrong"),
   };
 
   // ============================================================
   // RENDER
   // ============================================================
 
+  if (loading) return <div className="sboy-state">Loading products…</div>;
+  if (error) return <div className="sboy-state" role="alert">{error}</div>;
+
   return (
-    <main className="product-details-page">
+    <main className="product-details-page" dir={isRTL ? "rtl" : "ltr"}>
       {/* =====================================================
           BREADCRUMB
       ===================================================== */}
 
       <div className="product-breadcrumb">
         <Link to="/">
-          الرئيسية
+          {t("storePages.home")}
         </Link>
 
         <span>/</span>
 
         <Link to="/products">
-          المنتجات
+          {t("storePages.allProductsTitle")}
         </Link>
 
         <span>/</span>
@@ -1051,7 +1050,7 @@ export default function ProductDetails() {
                 "new" && (
                 <span className="details-new-badge">
                   {product?.badge?.text ||
-                    "جديد"}
+                    t("storePages.new")}
                 </span>
               )}
 
@@ -1060,13 +1059,13 @@ export default function ProductDetails() {
                 "bestseller" && (
                 <span className="details-bestseller-badge">
                   {product?.badge?.text ||
-                    "الأكثر مبيعاً"}
+                    t("storePages.bestseller")}
                 </span>
               )}
 
             {isOutOfStock && (
               <span className="details-out-badge">
-                نفد المخزون
+                {t("storePages.outOfStock")}
               </span>
             )}
 
@@ -1079,14 +1078,11 @@ export default function ProductDetails() {
                   ? "details-wishlist active"
                   : "details-wishlist"
               }
-              onClick={() =>
-                setIsFavorite(
-                  (value) => !value
-                )
-              }
-              aria-label="إضافة إلى المفضلة"
+              onClick={() => toggleWishlist(product._id)}
+              aria-pressed={isFavorite}
+              aria-label={t("storePages.addFavorite")}
             >
-              <FiHeart />
+              <FiHeart fill={isFavorite ? "currentColor" : "none"} />
             </button>
 
             {/* ================= IMAGE ================= */}
@@ -1104,7 +1100,7 @@ export default function ProductDetails() {
 
             {isOutOfStock && (
               <div className="details-stock-overlay">
-                نفد المخزون
+                {t("storePages.outOfStock")}
               </div>
             )}
           </div>
@@ -1157,7 +1153,7 @@ export default function ProductDetails() {
               (
               {product?.rating?.count ||
                 0}{" "}
-              تقييم)
+              {t("storePages.reviews")})
             </span>
           </div>
 
@@ -1207,7 +1203,7 @@ export default function ProductDetails() {
               <div className="option-section">
                 <div className="option-heading">
                   <strong>
-                    الحجم
+                    {t("storePages.volume")}
                   </strong>
 
                   {effectiveVolume && (
@@ -1290,7 +1286,7 @@ export default function ProductDetails() {
               <div className="option-section">
                 <div className="option-heading">
                   <strong>
-                    اللون
+                    {t("storePages.color")}
                   </strong>
 
                   {selectedColor && (
@@ -1329,7 +1325,7 @@ export default function ProductDetails() {
                           title={
                             colorHasStock
                               ? color?.name
-                              : `${color?.name} - غير متوفر`
+                              : `${color?.name} - ${t("storePages.unavailable")}`
                           }
                           onClick={() =>
                             handleColorSelect(
@@ -1370,7 +1366,7 @@ export default function ProductDetails() {
               <div className="option-section">
                 <div className="option-heading">
                   <strong>
-                    المقاس
+                    {t("storePages.size")}
                   </strong>
 
                   {selectedSize && (
@@ -1445,16 +1441,16 @@ export default function ProductDetails() {
               <div className="option-section">
                 <div className="option-heading">
                   <strong>
-                    المقاس
+                    {t("storePages.size")}
                   </strong>
 
                   <span>
-                    موحد
+                    {t("storePages.oneSize")}
                   </span>
                 </div>
 
                 <div className="one-size-label">
-                  مقاس موحد
+                  {t("storePages.oneSizeLabel")}
                 </div>
               </div>
             )}
@@ -1536,7 +1532,7 @@ export default function ProductDetails() {
                 {product.perfume
                   ?.longevity && (
                   <span>
-                    ثبات{" "}
+                    {t("storePages.sillage")}{" "}
                     {
                       product.perfume
                         .longevity
@@ -1554,21 +1550,21 @@ export default function ProductDetails() {
             {isVariantSelectionRequired ? (
               <span className="select-option-stock">
                 <FiCheck />
-                اختر الخيارات لمعرفة التوفر
+                {t("storePages.chooseOptionsAvailability")}
               </span>
             ) : isOutOfStock ? (
               <span className="out-stock">
-                غير متوفر حالياً
+                {t("storePages.unavailableNow")}
               </span>
             ) : isLowStock ? (
               <span className="low-stock">
-                متبقي{" "}
+                {t("storePages.onlyRemaining")}{" "}
                 {stockQuantity} فقط
               </span>
             ) : (
               <span className="in-stock">
                 <FiCheck />
-                متوفر في المخزون
+                {t("storePages.inStock")}
               </span>
             )}
           </div>
@@ -1585,7 +1581,7 @@ export default function ProductDetails() {
                   onClick={
                     decreaseQuantity
                   }
-                  aria-label="تقليل الكمية"
+                  aria-label={t("storePages.decreaseQuantity")}
                 >
                   <FiMinus />
                 </button>
@@ -1599,7 +1595,7 @@ export default function ProductDetails() {
                   onClick={
                     increaseQuantity
                   }
-                  aria-label="زيادة الكمية"
+                  aria-label={t("storePages.increaseQuantity")}
                   disabled={
                     isVariantSelectionRequired ||
                     quantity >=
@@ -1624,9 +1620,9 @@ export default function ProductDetails() {
 
                 {isVariantSelectionRequired
                   ? isPerfume
-                    ? "اختر الحجم أولاً"
-                    : "اختر الخيارات أولاً"
-                  : "إضافة إلى السلة"}
+                    ? t("storePages.chooseVolumeFirst")
+                    : t("storePages.chooseOptionsFirst")
+                  : t("storePages.addToCart")}
               </button>
             </div>
           )}
@@ -1641,13 +1637,13 @@ export default function ProductDetails() {
 
               <div>
                 <strong>
-                  توصيل سريع
+                  {t("storePages.fastDelivery")}
                 </strong>
 
                 <span>
                   {product?.shipping
                     ?.estimatedDelivery ||
-                    "2-4 أيام"}
+                    t("storePages.deliveryDays")}
                 </span>
               </div>
             </div>
@@ -1657,11 +1653,11 @@ export default function ProductDetails() {
 
               <div>
                 <strong>
-                  دفع آمن
+                  {t("storePages.securePayment")}
                 </strong>
 
                 <span>
-                  معاملات آمنة وموثوقة
+                  {t("storePages.secureTransactions")}
                 </span>
               </div>
             </div>
@@ -1683,7 +1679,7 @@ export default function ProductDetails() {
             </span>
 
             <h2>
-              تفاصيل المنتج
+              {t("storePages.productDetails")}
             </h2>
 
             <p>
@@ -1696,7 +1692,7 @@ export default function ProductDetails() {
               0 && (
               <div className="features-block">
                 <h3>
-                  المميزات
+                  {t("storePages.features")}
                 </h3>
 
                 <div className="features-list">
@@ -1726,14 +1722,14 @@ export default function ProductDetails() {
 
           <div className="specifications">
             <h3>
-              المواصفات
+              {t("storePages.specifications")}
             </h3>
 
             {/* BRAND */}
 
             <div className="specification-row">
               <span>
-                العلامة التجارية
+                {t("storePages.brand")}
               </span>
 
               <strong>
@@ -1765,7 +1761,7 @@ export default function ProductDetails() {
                     ?.gender && (
                     <div className="specification-row">
                       <span>
-                        الجنس
+                        {t("storePages.gender")}
                       </span>
 
                       <strong>
@@ -1785,7 +1781,7 @@ export default function ProductDetails() {
                     ?.concentration && (
                     <div className="specification-row">
                       <span>
-                        التركيز
+                        {t("storePages.concentration")}
                       </span>
 
                       <strong>
@@ -1805,7 +1801,7 @@ export default function ProductDetails() {
                     ?.fragranceFamily && (
                     <div className="specification-row">
                       <span>
-                        العائلة العطرية
+                        {t("storePages.fragranceFamily")}
                       </span>
 
                       <strong>
@@ -1825,7 +1821,7 @@ export default function ProductDetails() {
                     ?.longevity && (
                     <div className="specification-row">
                       <span>
-                        مدة الثبات
+                        {t("storePages.longevity")}
                       </span>
 
                       <strong>
@@ -1842,7 +1838,7 @@ export default function ProductDetails() {
                     ?.sillage && (
                     <div className="specification-row">
                       <span>
-                        الفوحان
+                        {t("storePages.sillage")}
                       </span>
 
                       <strong>
@@ -1863,7 +1859,7 @@ export default function ProductDetails() {
                     0 && (
                     <div className="specification-row">
                       <span>
-                        الموسم
+                        {t("storePages.season")}
                       </span>
 
                       <strong>
@@ -1885,7 +1881,7 @@ export default function ProductDetails() {
                     0 && (
                     <div className="specification-row">
                       <span>
-                        المناسبة
+                        {t("storePages.occasion")}
                       </span>
 
                       <strong>
@@ -1901,7 +1897,7 @@ export default function ProductDetails() {
                     0 && (
                     <div className="specification-row">
                       <span>
-                        النوتات العليا
+                        {t("storePages.topNotes")}
                       </span>
 
                       <strong>
@@ -1917,7 +1913,7 @@ export default function ProductDetails() {
                     0 && (
                     <div className="specification-row">
                       <span>
-                        النوتات الوسطى
+                        {t("storePages.middleNotes")}
                       </span>
 
                       <strong>
@@ -1933,7 +1929,7 @@ export default function ProductDetails() {
                     0 && (
                     <div className="specification-row">
                       <span>
-                        النوتات الأساسية
+                        {t("storePages.baseNotes")}
                       </span>
 
                       <strong>
@@ -1954,7 +1950,7 @@ export default function ProductDetails() {
               ?.material && (
               <div className="specification-row">
                 <span>
-                  المادة
+                  {t("storePages.material")}
                 </span>
 
                 <strong>
@@ -1971,7 +1967,7 @@ export default function ProductDetails() {
                 ?.gender && (
                 <div className="specification-row">
                   <span>
-                    الجنس
+                    {t("storePages.gender")}
                   </span>
 
                   <strong>
@@ -1990,7 +1986,7 @@ export default function ProductDetails() {
                 ?.style && (
                 <div className="specification-row">
                   <span>
-                    النمط
+                    {t("storePages.style")}
                   </span>
 
                   <strong>
@@ -2009,7 +2005,7 @@ export default function ProductDetails() {
                 ?.season && (
                 <div className="specification-row">
                   <span>
-                    الموسم
+                    {t("storePages.season")}
                   </span>
 
                   <strong>
@@ -2027,7 +2023,7 @@ export default function ProductDetails() {
               ?.countryOfOrigin && (
               <div className="specification-row">
                 <span>
-                  بلد المنشأ
+                  {t("storePages.originCountry")}
                 </span>
 
                 <strong>
@@ -2043,7 +2039,7 @@ export default function ProductDetails() {
               ?.warranty && (
               <div className="specification-row">
                 <span>
-                  الضمان
+                  {t("storePages.warranty")}
                 </span>
 
                 <strong>
@@ -2060,7 +2056,7 @@ export default function ProductDetails() {
             {product?.dimensions && (
               <div className="specification-row">
                 <span>
-                  الأبعاد
+                  {t("storePages.dimensions")}
                 </span>
 
                 <strong>
@@ -2092,7 +2088,7 @@ export default function ProductDetails() {
             {product?.weight && (
               <div className="specification-row">
                 <span>
-                  الوزن
+                  {t("storePages.weight")}
                 </span>
 
                 <strong>
@@ -2125,7 +2121,7 @@ export default function ProductDetails() {
               </span>
 
               <h2>
-                تعليمات العناية
+                {t("storePages.careInstructions")}
               </h2>
             </div>
 
@@ -2162,7 +2158,7 @@ export default function ProductDetails() {
 
           <div>
             <strong>
-              معلومات الشحن
+              {t("storePages.shippingInfo")}
             </strong>
 
             <p>
@@ -2170,19 +2166,19 @@ export default function ProductDetails() {
                 ?.available
                 ? product.shipping
                     ?.freeShipping
-                  ? "الشحن مجاني لهذا المنتج."
-                  : `تكلفة الشحن ${Number(
+                  ? t("storePages.freeShippingProduct")
+                  : `${t("storePages.shippingCost")} ${Number(
                       product.shipping
                         ?.defaultPrice ||
                         0
                     ).toFixed(2)} ${currency}.`
-                : "الشحن غير متوفر لهذا المنتج حالياً."}
+                : t("storePages.shippingUnavailable")}
             </p>
 
             {product?.shipping
               ?.estimatedDelivery && (
               <span className="shipping-delivery">
-                مدة التوصيل المتوقعة:{" "}
+                {t("storePages.estimatedDelivery")}{" "}
                 {
                   product.shipping
                     .estimatedDelivery
@@ -2202,16 +2198,16 @@ export default function ProductDetails() {
           <div className="related-header">
             <div>
               <span>
-                AMAROC
+                SBOY
               </span>
 
               <h2>
-                قد يعجبك أيضاً
+                {t("storePages.youMayLike")}
               </h2>
             </div>
 
             <Link to="/products">
-              عرض جميع المنتجات
+              {t("storePages.viewAllProducts")}
             </Link>
           </div>
 
@@ -2247,7 +2243,7 @@ export default function ProductDetails() {
 
         .product-details-page {
           width: 100%;
-          direction: rtl;
+          direction: inherit;
           background: #fff;
           color: #171717;
         }

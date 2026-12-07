@@ -44,7 +44,7 @@ export default function AdminDashboard() {
       <aside className={`admin-sidebar ${open ? "open" : ""}`}>
         <div className="admin-logo">
           <span>A</span>
-          <div><strong>AMAROC</strong><small>لوحة الإدارة</small></div>
+          <div><strong>SBOY</strong><small>لوحة الإدارة</small></div>
           <button className="admin-close" onClick={() => setOpen(false)}><FiX /></button>
         </div>
 
@@ -83,7 +83,7 @@ export default function AdminDashboard() {
         <header className="admin-header">
           <div className="admin-heading">
             <button className="admin-menu" onClick={() => setOpen(true)}><FiMenu /></button>
-            <div><small>AMAROC / لوحة التحكم</small><h1>مرحباً بك، Admin 👋</h1></div>
+            <div><small>SBOY / لوحة التحكم</small><h1>مرحباً بك، Admin 👋</h1></div>
           </div>
           <div className="admin-header-actions">
             <button className="admin-bell"><FiBell /><i /></button>

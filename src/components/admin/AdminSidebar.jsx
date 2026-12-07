@@ -1,6 +1,8 @@
+import { useI18n } from "../../i18n/I18nProvider";
 import { NavLink, useNavigate } from "react-router-dom";
 import {
   FiGrid,
+  FiMail,
   FiPackage,
   FiShoppingBag,
   FiUsers,
@@ -9,7 +11,8 @@ import {
   FiShield,
   FiX,
   FiChevronRight,
-  FiTruck
+  FiTruck,
+  FiLayers
 } from "react-icons/fi";
 
 import { useAdminAuth } from "../../context/AdminAuthContext";
@@ -19,6 +22,7 @@ export default function AdminSidebar({
   onClose,
 }) {
   const navigate = useNavigate();
+  const { t, isRTL } = useI18n();
 
   const {
     admin,
@@ -41,38 +45,48 @@ export default function AdminSidebar({
 
   const menuItems = [
     {
-      label: "Dashboard",
+      label: t("admin.dashboard"),
       path: "/admin",
       icon: FiGrid,
       end: true,
     },
     {
-      label: "Products",
+      label: t("admin.products"),
       path: "/admin/products",
       icon: FiPackage,
     },
     {
-      label: "addProduct",
+      label: t("admin.addProduct"),
       path: "/admin/products/add",
       icon: FiPackage,
     },
     {
-      label: "shipping",
+      label: t("admin.categories"),
+      path: "/admin/categories",
+      icon: FiLayers,
+    },
+    {
+      label: t("admin.shipping"),
       path: "/admin/shipping",
       icon: FiTruck,
     },
     {
-      label: "Orders",
+      label: t("admin.orders"),
       path: "/admin/OrdersPage",
       icon: FiShoppingBag,
     },
     {
-      label: "Customers",
+      label: t("admin.newsletter"),
+      path: "/admin/newsletter",
+      icon: FiMail,
+    },
+    {
+      label: t("admin.customers"),
       path: "/admin/customers",
       icon: FiUsers,
     },
     {
-      label: "Settings",
+      label: t("admin.settings"),
       path: "/admin/settings",
       icon: FiSettings,
     },
@@ -112,6 +126,7 @@ export default function AdminSidebar({
       )}
 
       <aside
+        dir={isRTL ? "rtl" : "ltr"}
         className={`admin-sidebar ${
           isOpen
             ? "admin-sidebar--open"
@@ -133,11 +148,11 @@ export default function AdminSidebar({
 
             <div className="admin-sidebar__brand-info">
               <strong>
-                STORE ADMIN
+                {t("admin.storeAdmin")}
               </strong>
 
               <span>
-                Management Console
+                {t("admin.console")}
               </span>
             </div>
 
@@ -147,7 +162,7 @@ export default function AdminSidebar({
             type="button"
             className="admin-sidebar__close"
             onClick={onClose}
-            aria-label="Close navigation"
+            aria-label={t("admin.closeNavigation")}
           >
             <FiX />
           </button>
@@ -191,7 +206,7 @@ export default function AdminSidebar({
         ================================================= */}
 
         <div className="admin-sidebar__section-title">
-          MAIN MENU
+          {t("admin.mainMenu")}
         </div>
 
         <nav className="admin-sidebar__nav">

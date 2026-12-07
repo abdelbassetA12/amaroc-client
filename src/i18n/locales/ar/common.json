@@ -1,0 +1,29 @@
+{
+  "language": "اللغة",
+  "arabic": "العربية",
+  "english": "English",
+  "french": "Français",
+  "store": "المتجر",
+  "search": "بحث",
+  "catalog": "المنتجات",
+  "categories": "الفئات",
+  "newArrivals": "وصل حديثاً",
+  "offers": "العروض",
+  "trackOrder": "تتبع الطلب",
+  "close": "إغلاق",
+  "openMenu": "فتح القائمة",
+  "closeMenu": "إغلاق القائمة",
+  "loading": "جارٍ التحميل…",
+  "error": "حدث خطأ غير متوقع",
+  "save": "حفظ",
+  "cancel": "إلغاء",
+  "yes": "نعم",
+  "no": "لا",
+  "common": {
+    "pleaseWait": "يرجى الانتظار…"
+  },
+  "pleaseWait": "يرجى الانتظار…",
+  "hours": "ساعة",
+  "days": "أيام",
+  "weeks": "أسابيع"
+}

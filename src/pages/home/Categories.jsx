@@ -7,22 +7,17 @@ import {
   FiPackage,
 } from "react-icons/fi";
 import { useProducts } from "../../context/ProductContext";
+import { useI18n } from "../../i18n/I18nProvider";
 //import products from "../../components/landing/components/products";
 
 export default function Categories() {
-    const {
+    const { t, isRTL } = useI18n();
+  const {
     products,
     loading,
     error,
   } = useProducts();
-   if (loading) {
-    return <div>جاري تحميل المنتجات...</div>;
-  }
-
-  if (error) {
-    return <div>{error}</div>;
-  }
-  /*
+/*
   ============================================================
   استخراج الفئات من المنتجات
   ============================================================
@@ -109,10 +104,13 @@ export default function Categories() {
         saleProducts,
       };
     });
-  }, []);
+  }, [products]);
+
+  if (loading) return <div className="sboy-state">{t("storePages.loadingProducts")}</div>;
+  if (error) return <div className="sboy-state" role="alert">{error}</div>;
 
   return (
-    <main className="categories-page">
+    <main className="categories-page" dir={isRTL ? "rtl" : "ltr"}>
 
       {/* =====================================================
           HERO
@@ -125,16 +123,15 @@ export default function Categories() {
           <div className="categories-hero-content">
 
             <span className="categories-eyebrow">
-              AMAROC COLLECTION
+              SBOY COLLECTION
             </span>
 
             <h1>
-              اكتشف فئاتنا
+              {t("storePages.categoriesTitle")}
             </h1>
 
             <p>
-              استكشف مجموعتنا المختارة من المنتجات
-              واكتشف الفئة التي تناسب أسلوبك واحتياجاتك.
+              {t("storePages.categoriesDescription")}
             </p>
 
           </div>
@@ -163,18 +160,17 @@ export default function Categories() {
           <div className="intro-left">
 
             <span>
-              OUR CATEGORIES
+              {t("storePages.ourCategories")}
             </span>
 
             <h2>
-              تسوق حسب الفئة
+              {t("storePages.shopByCategory")}
             </h2>
 
           </div>
 
           <p>
-            اختر إحدى الفئات لاستكشاف المنتجات المتوفرة
-            لدينا.
+            {t("storePages.chooseCategory")}
           </p>
 
         </div>
@@ -196,7 +192,7 @@ export default function Categories() {
 
               <Link
                 key={category.slug}
-                to={`/product?category=${category.name}`}
+                to={`/products?category=${encodeURIComponent(category.slug)}`}
                 className="category-card"
               >
 
@@ -241,8 +237,8 @@ export default function Categories() {
                     <span className="category-count">
                       {category.productCount}{" "}
                       {category.productCount === 1
-                        ? "منتج"
-                        : "منتجات"}
+                        ? t("storePages.product")
+                        : t("storePages.products")}
                     </span>
 
                   </div>
@@ -251,7 +247,7 @@ export default function Categories() {
 
                     {category.saleProducts > 0 && (
                       <span>
-                        عروض متاحة
+                        {t("storePages.availableOffers")}
                       </span>
                     )}
 
@@ -272,15 +268,15 @@ export default function Categories() {
             <FiPackage />
 
             <h2>
-              لا توجد فئات حالياً
+              {t("storePages.noCategories")}
             </h2>
 
             <p>
-              لم يتم العثور على أي فئات متاحة في المتجر.
+              {t("storePages.noCategoriesDescription")}
             </p>
 
             <Link to="/products">
-              العودة إلى المنتجات
+              {t("storePages.backToProducts")}
             </Link>
 
           </div>
@@ -301,15 +297,15 @@ export default function Categories() {
           <div>
 
             <span>
-              AMAROC
+              SBOY
             </span>
 
             <h2>
-              لم تجد ما تبحث عنه؟
+              {t("storePages.notFoundWhat")}
             </h2>
 
             <p>
-              استكشف جميع المنتجات المتوفرة في متجرنا.
+              {t("storePages.allProductsDescription")}
             </p>
 
           </div>
@@ -319,7 +315,7 @@ export default function Categories() {
             className="categories-cta-button"
           >
             <span>
-              عرض جميع المنتجات
+              {t("storePages.viewAllProducts")}
             </span>
 
             <FiArrowLeft />
@@ -345,7 +341,7 @@ export default function Categories() {
           min-height: 100vh;
           background: #fff;
           color: #171717;
-          direction: rtl;
+          direction: inherit;
         }
 
 

@@ -1,0 +1,37 @@
+{
+  "welcome": "Welcome to SBOY, your online store bringing together simplicity, quality and modern style for a distinctive shopping experience.",
+  "values": [
+    {
+      "title": "Your experience matters",
+      "text": "Customer satisfaction is our priority. We aim to make every purchase easy and comfortable, from browsing to delivery."
+    },
+    {
+      "title": "Trust and security",
+      "text": "We provide clear information about products, prices, ordering, shipping and returns."
+    },
+    {
+      "title": "Selected quality",
+      "text": "We carefully select products to offer a practical and stylish range for everyday needs."
+    },
+    {
+      "title": "Reliable delivery",
+      "text": "We aim to provide suitable, timely shipping options and keep you updated until your order arrives."
+    }
+  ],
+  "story1": "SBOY was created to offer a simple, professional online shopping experience where customers can discover products, review their details and make purchase decisions with ease.",
+  "story2": "A good store is about more than products. It is also about every detail of the customer experience, from product presentation to delivery and after-sales support.",
+  "valuesIntro": "We build our experience around principles that help us provide better service to our customers.",
+  "valuesTitle": "The values we stand by",
+  "title": "About us",
+  "introTitle": "A shopping experience designed for you",
+  "intro": "We make online shopping clearer, easier and more enjoyable.",
+  "story": "Our story",
+  "storyTitle": "More than just an online store",
+  "why": "Why SBOY?",
+  "start": "Get started",
+  "collection": "Discover our collection",
+  "collectionText": "Explore SBOY products and find what suits you.",
+  "shop": "Shop now",
+  "browse": "Browse categories",
+  "discover": "Discover our products"
+}

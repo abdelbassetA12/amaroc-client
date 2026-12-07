@@ -10,12 +10,13 @@ import {
 
 const CartContext = createContext(null);
 
-const CART_STORAGE_KEY = "amaroc_cart";
+const CART_STORAGE_KEY = "sboy_cart";
+const LEGACY_CART_STORAGE_KEY = "amaroc_cart";
 
 export function CartProvider({ children }) {
   const [cartItems, setCartItems] = useState(() => {
     try {
-      const savedCart = localStorage.getItem(CART_STORAGE_KEY);
+      const savedCart = localStorage.getItem(CART_STORAGE_KEY) || localStorage.getItem(LEGACY_CART_STORAGE_KEY);
 
       if (!savedCart) {
         return [];
@@ -1150,7 +1151,8 @@ import {
 
 const CartContext = createContext(null);
 
-const CART_STORAGE_KEY = "amaroc_cart";
+const CART_STORAGE_KEY = "sboy_cart";
+const LEGACY_CART_STORAGE_KEY = "amaroc_cart";
 
 export function CartProvider({ children }) {
   const [cartItems, setCartItems] = useState(() => {
@@ -1891,7 +1893,8 @@ import {
 
 const CartContext = createContext(null);
 
-const CART_STORAGE_KEY = "amaroc_cart";
+const CART_STORAGE_KEY = "sboy_cart";
+const LEGACY_CART_STORAGE_KEY = "amaroc_cart";
 
 export function CartProvider({ children }) {
   const [cartItems, setCartItems] = useState(() => {

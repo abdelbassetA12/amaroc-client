@@ -5,21 +5,16 @@ import { useProducts } from "../../context/ProductContext";
  //import products from "../../components/landing/components/products";
  
 import ProductCard from "../../components/landing/components/ProductCard";
+import { useI18n } from "../../i18n/I18nProvider";
 
 export default function Product() {
+  const { t, isRTL } = useI18n();
     const {
     products,
     loading,
     error,
   } = useProducts();
-   if (loading) {
-    return <div>جاري تحميل المنتجات...</div>;
-  }
-
-  if (error) {
-    return <div>{error}</div>;
-  }
-  // =========================================================
+// =========================================================
   // URL PARAMS
   // =========================================================
  
@@ -54,13 +49,13 @@ export default function Product() {
   const categories = useMemo(() => {
     return [
       ...new Map(
-        products.map((product) => [
+        products.filter((product) => product?.category?.slug).map((product) => [
           product.category.slug,
           product.category,
         ])
       ).values(),
     ];
-  }, []);
+  }, [products]);
 
   // =========================================================
   // VISIBLE PRODUCTS
@@ -78,7 +73,7 @@ export default function Product() {
     if (category !== "all") {
       result = result.filter(
         (product) =>
-          product.category.slug === category
+          (product?.category?.slug === category || product?.category?.name === category)
       );
     }
 
@@ -177,22 +172,25 @@ export default function Product() {
 
   const currentCategoryName = useMemo(() => {
     if (category === "all") {
-      return "جميع المنتجات";
+      return t("storePages.allProductsTitle");
     }
 
     const foundCategory = categories.find(
       (item) => item.slug === category
     );
 
-    return foundCategory?.name || "جميع المنتجات";
-  }, [category, categories]);
+    return foundCategory?.name || t("storePages.allProductsTitle");
+  }, [category, categories, t]);
 
   // =========================================================
   // RENDER
   // =========================================================
 
+  if (loading) return <div className="sboy-state">{t("storePages.loadingProducts")}</div>;
+  if (error) return <div className="sboy-state" role="alert">{error}</div>;
+
   return (
-    <main className="products-page">
+    <main className="products-page" dir={isRTL ? "rtl" : "ltr"}>
 
       {/* =====================================================
           HEADER
@@ -201,7 +199,7 @@ export default function Product() {
       <section className="products-page-header">
         <div>
           <span className="products-eyebrow">
-            AMAROC
+            SBOY
           </span>
 
           <h1>
@@ -210,8 +208,8 @@ export default function Product() {
 
           <p>
             {category === "all"
-              ? "اكتشف مجموعتنا الكاملة من المنتجات المختارة بعناية."
-              : `اكتشف منتجات ${currentCategoryName} المختارة بعناية.`}
+              ? t("storePages.allProductsDescription")
+              : (isRTL ? `اكتشف منتجات ${currentCategoryName} المختارة بعناية.` : `Discover carefully selected ${currentCategoryName} products.`)}
           </p>
         </div>
       </section>
@@ -223,7 +221,7 @@ export default function Product() {
       <section className="products-toolbar">
 
         <div className="products-result-count">
-          {visibleProducts.length} منتجات
+          {visibleProducts.length} {t("storePages.productsCount")}
         </div>
 
         <div className="products-filters">
@@ -235,7 +233,7 @@ export default function Product() {
             onChange={handleCategoryChange}
           >
             <option value="all">
-              جميع الفئات
+              {t("storePages.allCategories")}
             </option>
 
             {categories.map((item) => (
@@ -255,27 +253,27 @@ export default function Product() {
             onChange={handleSortChange}
           >
             <option value="default">
-              الترتيب الافتراضي
+              {t("storePages.defaultSort")}
             </option>
 
             <option value="newest">
-              الأحدث
+              {t("storePages.newest")}
             </option>
 
             <option value="best-selling">
-              الأكثر مبيعاً
+              {t("storePages.bestSelling")}
             </option>
 
             <option value="price-low">
-              السعر: من الأقل للأعلى
+              {t("storePages.priceLowHigh")}
             </option>
 
             <option value="price-high">
-              السعر: من الأعلى للأعلى
+              {t("storePages.priceHighLow")}
             </option>
 
             <option value="rating">
-              الأعلى تقييماً
+              {t("storePages.topRated")}
             </option>
           </select>
 
@@ -311,11 +309,11 @@ export default function Product() {
           <div className="products-empty">
 
             <h2>
-              لا توجد منتجات
+              {t("storePages.noProducts")}
             </h2>
 
             <p>
-              لم نجد منتجات تطابق الاختيارات الحالية.
+              {t("storePages.noMatchingProducts")}
             </p>
 
           </div>
@@ -337,7 +335,7 @@ export default function Product() {
 
         .products-page {
           width: 100%;
-          direction: rtl;
+          direction: inherit;
           background: #fff;
           color: #171717;
         }

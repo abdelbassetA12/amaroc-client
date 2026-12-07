@@ -1,3 +1,4 @@
+import { useI18n } from "../../i18n/I18nProvider";
  
 import { useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
@@ -10,9 +11,12 @@ import {
   FiX,
 } from "react-icons/fi";
 import { useCart } from "../../context/CartContext";
+import { useProducts } from "../../context/ProductContext";
 
 export default function CartDrawer() {
+  const { t, isRTL } = useI18n();
   const navigate = useNavigate();
+  const { products = [] } = useProducts();
 
   const {
     cartItems,
@@ -96,8 +100,8 @@ export default function CartDrawer() {
 
       <aside
         className="cart-drawer"
-        dir="rtl"
-        aria-label="سلة التسوق"
+        dir={isRTL ? "rtl" : "ltr"}
+        aria-label={t("cart.title")}
       >
         {/* =====================================================
             HEADER
@@ -108,13 +112,13 @@ export default function CartDrawer() {
             <FiShoppingBag />
 
             <div>
-              <h2>سلة التسوق</h2>
+              <h2>{t("cart.title")}</h2>
 
               <span>
                 {cartCount}{" "}
                 {cartCount === 1
-                  ? "منتج"
-                  : "منتجات"}
+                  ? t("cart.item")
+                  : t("cart.items")}
               </span>
             </div>
           </div>
@@ -123,7 +127,7 @@ export default function CartDrawer() {
             type="button"
             className="cart-close"
             onClick={closeCart}
-            aria-label="إغلاق السلة"
+            aria-label={t("cart.close")}
           >
             <FiX />
           </button>
@@ -140,10 +144,10 @@ export default function CartDrawer() {
                 <FiShoppingBag />
               </div>
 
-              <h3>سلتك فارغة</h3>
+              <h3>{t("cart.emptyTitle")}</h3>
 
               <p>
-                لم تضف أي منتجات إلى السلة بعد.
+                {t("cart.emptyText")}
               </p>
 
               <button
@@ -151,7 +155,7 @@ export default function CartDrawer() {
                 className="cart-continue"
                 onClick={closeCart}
               >
-                ابدأ التسوق
+                {t("cart.start")}
                 <FiArrowLeft />
               </button>
             </div>
@@ -167,6 +171,10 @@ export default function CartDrawer() {
                   item?.volumeUnit ||
                   item?.variant?.volumeUnit ||
                   "ml";
+                const currentProduct = products.find((product) =>
+                  String(product?._id) === String(item?.productId) || product?.slug === item?.slug
+                );
+                const displayName = currentProduct?.name || item.name;
 
                 return (
                   <article
@@ -182,7 +190,7 @@ export default function CartDrawer() {
                     >
                       <img
                         src={item.thumbnail}
-                        alt={item.name}
+                        alt={displayName}
                       />
                     </Link>
 
@@ -195,7 +203,7 @@ export default function CartDrawer() {
                           className="cart-item-name"
                           onClick={closeCart}
                         >
-                          {item.name}
+                          {displayName}
                         </Link>
 
                         <button
@@ -206,7 +214,7 @@ export default function CartDrawer() {
                               item.itemKey
                             )
                           }
-                          aria-label={`حذف ${item.name}`}
+                          aria-label={`${t("cart.delete")} ${displayName}`}
                         >
                           <FiTrash2 />
                         </button>
@@ -260,7 +268,7 @@ export default function CartDrawer() {
                                 item.itemKey
                               )
                             }
-                            aria-label="تقليل الكمية"
+                            aria-label={t("cart.decrease")}
                           >
                             <FiMinus />
                           </button>
@@ -280,7 +288,7 @@ export default function CartDrawer() {
                               item.quantity >=
                               item.maxQuantity
                             }
-                            aria-label="زيادة الكمية"
+                            aria-label={t("cart.increase")}
                           >
                             <FiPlus />
                           </button>
@@ -309,7 +317,7 @@ export default function CartDrawer() {
         {!isEmpty && (
           <div className="cart-footer">
             <div className="cart-summary">
-              <span>المجموع الفرعي</span>
+              <span>{t("cart.subtotal")}</span>
 
               <strong>
                 {subtotal.toFixed(2)} MAD
@@ -317,8 +325,7 @@ export default function CartDrawer() {
             </div>
 
             <p className="cart-shipping-note">
-              سيتم احتساب تكلفة الشحن عند إتمام
-              الطلب.
+              {t("cart.shippingNote")}
             </p>
 
             <button
@@ -326,7 +333,7 @@ export default function CartDrawer() {
               className="cart-checkout"
               onClick={handleCheckout}
             >
-              إتمام الطلب
+              {t("cart.checkout")}
               <FiArrowLeft />
             </button>
 
@@ -335,7 +342,7 @@ export default function CartDrawer() {
               className="cart-shopping"
               onClick={closeCart}
             >
-              متابعة التسوق
+              {t("cart.continue")}
             </button>
           </div>
         )}

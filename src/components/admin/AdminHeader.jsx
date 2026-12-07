@@ -1,3 +1,7 @@
+import { useEffect, useState } from "react";
+import axios from "axios";
+import { API_ROOT } from "../../config/api";
+import { useI18n } from "../../i18n/I18nProvider";
  
 import {
   FiMenu,
@@ -6,16 +10,41 @@ import {
 } from "react-icons/fi";
 
 import { useAdminAuth } from "../../context/AdminAuthContext";
+import LanguageSwitcher from "../../i18n/LanguageSwitcher";
 
-export default function AdminHeader({ onMenuClick }) {
+export default function AdminHeader({ onMenuClick, title = "Dashboard", breadcrumb = "ADMIN / DASHBOARD" }) {
   const { admin } = useAdminAuth();
+  const { t, isRTL } = useI18n();
+  const [storeDefaultLanguage, setStoreDefaultLanguage] = useState("ar");
+  const [savingDefaultLanguage, setSavingDefaultLanguage] = useState(false);
+
+  useEffect(() => {
+    if (!API_ROOT) return;
+    axios.get(`${API_ROOT}/settings/store-language`, { withCredentials: true })
+      .then(({ data }) => setStoreDefaultLanguage(["ar", "en", "fr"].includes(data?.defaultLanguage) ? data.defaultLanguage : "ar"))
+      .catch(() => {});
+  }, []);
+
+  const updateStoreDefaultLanguage = async (nextLanguage) => {
+    const previousLanguage = storeDefaultLanguage;
+    setStoreDefaultLanguage(nextLanguage);
+    if (!API_ROOT) return;
+    setSavingDefaultLanguage(true);
+    try {
+      await axios.patch(`${API_ROOT}/settings/admin/default-language`, { defaultLanguage: nextLanguage }, { withCredentials: true });
+      window.dispatchEvent(new CustomEvent("sboy:default-store-language-change", { detail: { language: nextLanguage } }));
+    } catch (error) {
+      setStoreDefaultLanguage(previousLanguage);
+      console.error("Unable to update store default language:", error);
+    } finally { setSavingDefaultLanguage(false); }
+  };
 
   const adminName =
     admin?.name || "Administrator";
 
   return (
     <>
-      <header className="admin-dashboard__header">
+      <header className="admin-dashboard__header" dir={isRTL ? "rtl" : "ltr"}>
 
         <div className="admin-dashboard__header-left">
 
@@ -23,18 +52,18 @@ export default function AdminHeader({ onMenuClick }) {
             type="button"
             className="admin-dashboard__menu-button"
             onClick={onMenuClick}
-            aria-label="Open navigation"
+            aria-label={t("admin.openNavigation")}
           >
             <FiMenu />
           </button>
 
           <div>
             <div className="admin-dashboard__breadcrumb">
-              ADMIN / DASHBOARD
+              {breadcrumb}
             </div>
 
             <h1>
-              Dashboard
+              {title}
             </h1>
           </div>
 
@@ -43,14 +72,24 @@ export default function AdminHeader({ onMenuClick }) {
 
         <div className="admin-dashboard__header-right">
 
+          <div className="admin-store-language-setting" title={t("admin.defaultStoreLanguage")}>
+            <span>{t("admin.defaultStoreLanguage")}</span>
+            <select value={storeDefaultLanguage} disabled={savingDefaultLanguage} onChange={(event) => updateStoreDefaultLanguage(event.target.value)} aria-label={t("admin.defaultStoreLanguage")}>
+              <option value="ar">العربية</option>
+              <option value="en">English</option>
+              <option value="fr">Français</option>
+            </select>
+          </div>
+          <LanguageSwitcher compact scope="admin" />
+
           <div className="admin-dashboard__search">
 
             <FiSearch />
 
             <input
               type="search"
-              placeholder="Search..."
-              aria-label="Search"
+              placeholder={t("admin.searchPlaceholder")}
+              aria-label={t("search")}
             />
 
           </div>
@@ -59,7 +98,7 @@ export default function AdminHeader({ onMenuClick }) {
           <button
             type="button"
             className="admin-dashboard__icon-button"
-            aria-label="Notifications"
+            aria-label={t("admin.notifications")}
           >
             <FiBell />
 
@@ -82,7 +121,7 @@ export default function AdminHeader({ onMenuClick }) {
               </strong>
 
               <span>
-                Administrator
+                {t("admin.administrator")}
               </span>
 
             </div>
@@ -97,6 +136,8 @@ export default function AdminHeader({ onMenuClick }) {
       <style>
         {`
 
+.admin-store-language-setting{display:flex;align-items:center;gap:6px;font-size:10px;color:#64748b;white-space:nowrap}
+.admin-store-language-setting select{max-width:90px;padding:6px 7px;border:1px solid #e2e8f0;border-radius:8px;background:#fff;color:#334155;font:inherit}
 /* =========================================================
    ADMIN HEADER
 ========================================================= */

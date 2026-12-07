@@ -1,0 +1,29 @@
+{
+  "language": "Language",
+  "arabic": "العربية",
+  "english": "English",
+  "french": "Français",
+  "store": "Store",
+  "search": "Search",
+  "catalog": "Catalog",
+  "categories": "Categories",
+  "newArrivals": "New arrivals",
+  "offers": "Offers",
+  "trackOrder": "Track order",
+  "close": "Close",
+  "openMenu": "Open menu",
+  "closeMenu": "Close menu",
+  "loading": "Loading…",
+  "error": "Something went wrong",
+  "save": "Save",
+  "cancel": "Cancel",
+  "yes": "Yes",
+  "no": "No",
+  "common": {
+    "pleaseWait": "Please wait…"
+  },
+  "pleaseWait": "Please wait…",
+  "hours": "hours",
+  "days": "days",
+  "weeks": "weeks"
+}

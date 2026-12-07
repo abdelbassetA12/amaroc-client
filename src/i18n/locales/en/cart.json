@@ -1,0 +1,21 @@
+{
+  "title": "Shopping cart",
+  "emptyTitle": "Your cart is empty",
+  "emptyText": "You have not added any products to your cart yet.",
+  "start": "Start shopping",
+  "subtotal": "Subtotal",
+  "checkout": "Proceed to checkout",
+  "continue": "Continue shopping",
+  "remove": "Remove",
+  "quantity": "Quantity",
+  "item": "item",
+  "items": "items",
+  "close": "Close cart",
+  "delete": "Remove",
+  "volume": "Volume",
+  "color": "Color",
+  "size": "Size",
+  "decrease": "Decrease quantity",
+  "increase": "Increase quantity",
+  "shippingNote": "Shipping costs will be calculated at checkout."
+}

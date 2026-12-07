@@ -1,9 +1,4 @@
-import {
-  FiChevronLeft,
-  FiChevronRight,
-} from "react-icons/fi";
 import { Link } from "react-router-dom";
-import products from "./products";
 import ProductCard from "./ProductCard";
  import { useProducts } from "../../../context/ProductContext";
 
@@ -20,18 +15,14 @@ export default function BestSelling() {
       if (error) {
         return <div>{error}</div>;
       }
-  const bestSellingProducts = products
-    .filter(
-      (product) =>
-        product.status.active &&
-        product.status.published &&
-        product.status.bestseller
-    )
-    .sort(
-      (a, b) =>
-        b.sales.totalSold -
-        a.sales.totalSold
-    );
+  const publishedProducts = products.filter((product) =>
+    product?.status?.active && product?.status?.published &&
+    !product?.status?.archived && !product?.isDeleted
+  );
+  const bestSellingProducts = [...publishedProducts]
+    .filter((product) => product?.status?.bestseller || product?.status?.featured)
+    .sort((a, b) => (b?.sales?.totalSold || b?.sales?.unitsSold || 0) - (a?.sales?.totalSold || a?.sales?.unitsSold || 0));
+  const featuredProducts = (bestSellingProducts.length ? bestSellingProducts : publishedProducts).slice(0, 4);
 
   return (
     <section className="best-selling">
@@ -40,56 +31,23 @@ export default function BestSelling() {
 
         <div className="section-heading">
           <h2>
-            الأكثر مبيعاً
+            Featured Products
           </h2>
 
           <p>
-            منتجاتنا المفضلة لدى عملائنا
+            Handpicked styles just for you
           </p>
         </div>
 
-        <a
-          href="/products"
-          className="view-all"
-        >
-          عرض جميع المنتجات
-        </a>
+        <Link to="/products" className="view-all">
+          View All Products →
+        </Link>
       </div>
-
-
-      <div className="products-navigation">
-
-        <button
-          type="button"
-          aria-label="المنتجات السابقة"
-        >
-          <FiChevronRight />
-        </button>
-
-        <button
-          type="button"
-          aria-label="المنتجات التالية"
-        >
-          <FiChevronLeft />
-        </button>
-
-      </div>
-
-
       <div className="products-grid">
 
-        {bestSellingProducts.map(
+        {featuredProducts.map(
           (product) => (
-             <Link
-                key={product._id}
-                to={`/products/${product.slug}`}
-                className="product-link"
-              >
-            <ProductCard
-              key={product._id}
-              product={product}
-            />
-            </Link>
+            <ProductCard key={product._id} product={product} />
           )
         )}
 

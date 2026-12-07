@@ -1,0 +1,21 @@
+{
+  "title": "Panier",
+  "emptyTitle": "Votre panier est vide",
+  "emptyText": "Vous n’avez encore ajouté aucun produit au panier.",
+  "start": "Commencer vos achats",
+  "subtotal": "Sous-total",
+  "checkout": "Passer la commande",
+  "continue": "Continuer les achats",
+  "remove": "Supprimer",
+  "quantity": "Quantité",
+  "item": "article",
+  "items": "articles",
+  "close": "Fermer le panier",
+  "delete": "Supprimer",
+  "volume": "Volume",
+  "color": "Couleur",
+  "size": "Taille",
+  "decrease": "Diminuer la quantité",
+  "increase": "Augmenter la quantité",
+  "shippingNote": "Les frais de livraison seront calculés à la validation de la commande."
+}

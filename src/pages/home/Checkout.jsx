@@ -17,8 +17,10 @@ import {
 } from "react-icons/fi";
 import { toast } from "react-hot-toast";
 import { useCart } from "../../context/CartContext";
+import { useI18n } from "../../i18n/I18nProvider";
 
 export default function Checkout() {
+  const { t, isRTL, language } = useI18n();
   const navigate = useNavigate();
 
   const {
@@ -94,7 +96,7 @@ export default function Checkout() {
 
         if (mounted) {
           setShippingData(null);
-          setShippingError("تعذر تحميل طرق الشحن.");
+          setShippingError(t("storePages.shippingLoadError"));
         }
       } finally {
         if (mounted) {
@@ -168,23 +170,23 @@ export default function Checkout() {
     const requiredFields = [
       {
         field: "firstName",
-        message: "يرجى إدخال الاسم الأول.",
+        message: t("storePages.firstNameRequired"),
       },
       {
         field: "lastName",
-        message: "يرجى إدخال اسم العائلة.",
+        message: t("storePages.lastNameRequired"),
       },
       {
         field: "phone",
-        message: "يرجى إدخال رقم الهاتف.",
+        message: t("storePages.phoneRequired"),
       },
       {
         field: "city",
-        message: "يرجى اختيار المدينة.",
+        message: t("storePages.cityRequired"),
       },
       {
         field: "address",
-        message: "يرجى إدخال عنوان التوصيل.",
+        message: t("storePages.addressRequired"),
       },
     ];
 
@@ -198,7 +200,7 @@ export default function Checkout() {
     const phone = formData.phone.replace(/\s+/g, "");
 
     if (!/^(?:\+212|0)([5-7]\d{8})$/.test(phone)) {
-      toast.error("يرجى إدخال رقم هاتف مغربي صحيح.");
+      toast.error(t("storePages.invalidMoroccanPhone"));
       return false;
     }
 
@@ -207,7 +209,7 @@ export default function Checkout() {
         /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
       if (!emailRegex.test(formData.email.trim())) {
-        toast.error("يرجى إدخال بريد إلكتروني صحيح.");
+        toast.error(t("storePages.invalidEmail"));
         return false;
       }
     }
@@ -219,7 +221,7 @@ export default function Checkout() {
     event.preventDefault();
 
     if (isEmpty || cartItems.length === 0) {
-      toast.error("السلة فارغة.");
+      toast.error(t("storePages.emptyCart"));
       navigate("/products");
       return;
     }
@@ -233,12 +235,12 @@ export default function Checkout() {
       !shippingData?.enabled ||
       !selectedShipping
     ) {
-      toast.error("يرجى اختيار طريقة شحن متاحة.");
+      toast.error(t("storePages.chooseShipping"));
       return;
     }
 
     if (paymentMethod !== "cod") {
-      toast.error("طريقة الدفع المختارة غير متاحة.");
+      toast.error(t("storePages.paymentUnavailable"));
       return;
     }
 
@@ -334,7 +336,7 @@ export default function Checkout() {
 
       clearCart();
 
-      toast.success("تم تسجيل طلبك بنجاح.");
+      toast.success(t("storePages.orderSuccessToast"));
     } catch (error) {
       console.error("Checkout order creation error:", error);
 
@@ -344,30 +346,30 @@ export default function Checkout() {
       if (status === 409) {
         toast.error(
           serverMessage ||
-            "الكمية المطلوبة من أحد المنتجات غير متوفرة."
+            t("storePages.quantityUnavailable")
         );
       } else if (status === 400) {
         toast.error(
           serverMessage ||
-            "يرجى مراجعة بيانات الطلب وطريقة الشحن."
+            t("storePages.reviewOrder")
         );
       } else if (status === 404) {
         toast.error(
           serverMessage ||
-            "أحد المنتجات لم يعد متاحًا."
+            t("storePages.productUnavailable")
         );
       } else if (error.code === "ECONNABORTED") {
         toast.error(
-          "انتهت مهلة الاتصال بالخادم. حاول مرة أخرى."
+          t("storePages.requestTimeout")
         );
       } else if (!error.response) {
         toast.error(
-          "تعذر الاتصال بالخادم. تأكد من تشغيل Backend."
+          t("storePages.serverUnavailable")
         );
       } else {
         toast.error(
           serverMessage ||
-            "تعذر إنشاء الطلب حاليًا. حاول مرة أخرى."
+            t("storePages.createOrderError")
         );
       }
     } finally {
@@ -383,7 +385,7 @@ export default function Checkout() {
 
   if (orderSuccess) {
   return (
-    <main className="checkout-page">
+    <main className="checkout-page" dir={isRTL ? "rtl" : "ltr"}>
       <section className="checkout-success">
         {/* Success Icon */}
         <div className="success-icon" aria-hidden="true">
@@ -392,21 +394,20 @@ export default function Checkout() {
 
         {/* Brand */}
         <span className="success-eyebrow">
-          AMAROC
+          SBOY
         </span>
 
         {/* Title */}
-        <h1>تم تسجيل طلبك بنجاح</h1>
+        <h1>{t("storePages.orderSuccess")}</h1>
 
         {/* Description */}
         <p className="success-description">
-          شكرًا لك. تم تسجيل طلبك بنجاح،
-          وسنتواصل معك لتأكيد تفاصيل التوصيل.
+          {t("storePages.thankYouOrder")}
         </p>
 
         {/* Order Number */}
         <div className="success-order-number">
-          <span>رقم الطلب</span>
+          <span>{t("storePages.orderNumber")}</span>
 
           <strong dir="ltr">
             {orderNumber}
@@ -420,12 +421,10 @@ export default function Checkout() {
           </div>
 
           <div className="tracking-notice-content">
-            <h2>تابع حالة طلبك</h2>
+            <h2>{t("storePages.followOrder")}</h2>
 
             <p>
-              يمكنك تتبع حالة طلبك ومعرفة آخر
-              التحديثات باستخدام رقم الطلب ورقم
-              الهاتف الذي أدخلته أثناء الشراء.
+              {t("storePages.trackDescription")}
             </p>
           </div>
         </div>
@@ -439,7 +438,7 @@ export default function Checkout() {
           >
             <FiTruck aria-hidden="true" />
 
-            <span>تتبع الطلب</span>
+            <span>{t("storePages.trackOrder")}</span>
 
             <FiArrowLeft
               className="success-action-arrow"
@@ -452,7 +451,7 @@ export default function Checkout() {
             to="/products"
             className="success-primary"
           >
-            متابعة التسوق
+            {t("storePages.continueShopping")}
           </Link>
 
           {/* Home Action */}
@@ -460,7 +459,7 @@ export default function Checkout() {
             to="/"
             className="success-secondary"
           >
-            العودة إلى الرئيسية
+            {t("storePages.backHome")}
           </Link>
         </div>
 
@@ -469,7 +468,7 @@ export default function Checkout() {
           .checkout-page {
             width: 100%;
             min-height: 70vh;
-            direction: rtl;
+            direction: inherit;
             background: #fafafa;
             color: #171717;
             font-family:
@@ -844,30 +843,29 @@ export default function Checkout() {
 
   if (isEmpty) {
     return (
-      <main className="checkout-page">
+      <main className="checkout-page" dir={isRTL ? "rtl" : "ltr"}>
         <section className="checkout-empty">
           <div className="empty-icon">
             <FiShoppingBag />
           </div>
 
           <span>
-            AMAROC
+            SBOY
           </span>
 
           <h1>
-            سلتك فارغة
+            {t("storePages.cartEmptyTitle")}
           </h1>
 
           <p>
-            لا يمكنك إتمام عملية الشراء
-            قبل إضافة منتجات إلى السلة.
+            {t("storePages.cannotCheckout")}
           </p>
 
           <Link
             to="/products"
             className="empty-shopping-button"
           >
-            العودة إلى المنتجات
+            {t("storePages.backToProducts")}
           </Link>
         </section>
 
@@ -875,7 +873,7 @@ export default function Checkout() {
           .checkout-page {
             width: 100%;
             min-height: 70vh;
-            direction: rtl;
+            direction: inherit;
             background: #fafafa;
             color: #171717;
             font-family:
@@ -954,17 +952,17 @@ export default function Checkout() {
      ============================================================ */
 
   return (
-    <main className="checkout-page">
+    <main className="checkout-page" dir={isRTL ? "rtl" : "ltr"}>
       <div className="checkout-container">
 
         <div className="checkout-top">
           <div>
             <span>
-              AMAROC
+              SBOY
             </span>
 
             <h1>
-              إتمام الطلب
+              {t("storePages.checkout")}
             </h1>
           </div>
 
@@ -973,7 +971,7 @@ export default function Checkout() {
             className="continue-shopping"
           >
             <FiArrowRight />
-            متابعة التسوق
+            {t("storePages.continueShopping")}
           </Link>
         </div>
 
@@ -999,11 +997,11 @@ export default function Checkout() {
 
                 <div>
                   <h2>
-                    معلومات العميل
+                    {t("storePages.customerInfo")}
                   </h2>
 
                   <p>
-                    أدخل معلومات التواصل الخاصة بك
+                    {t("storePages.contactInfoHelp")}
                   </p>
                 </div>
               </div>
@@ -1012,7 +1010,7 @@ export default function Checkout() {
 
                 <label className="form-field">
                   <span>
-                    الاسم الأول
+                    {t("storePages.firstName")}
                     <b>*</b>
                   </span>
 
@@ -1024,7 +1022,7 @@ export default function Checkout() {
                       name="firstName"
                       value={formData.firstName}
                       onChange={handleChange}
-                      placeholder="مثال: محمد"
+                      placeholder={t("storePages.firstName")}
                       autoComplete="given-name"
                     />
                   </div>
@@ -1032,7 +1030,7 @@ export default function Checkout() {
 
                 <label className="form-field">
                   <span>
-                    اسم العائلة
+                    {t("storePages.lastName")}
                     <b>*</b>
                   </span>
 
@@ -1044,7 +1042,7 @@ export default function Checkout() {
                       name="lastName"
                       value={formData.lastName}
                       onChange={handleChange}
-                      placeholder="مثال: العلوي"
+                      placeholder={t("storePages.lastName")}
                       autoComplete="family-name"
                     />
                   </div>
@@ -1052,7 +1050,7 @@ export default function Checkout() {
 
                 <label className="form-field">
                   <span>
-                    رقم الهاتف
+                    {t("storePages.phone")}
                     <b>*</b>
                   </span>
 
@@ -1073,10 +1071,10 @@ export default function Checkout() {
 
                 <label className="form-field">
                   <span>
-                    البريد الإلكتروني
+                    {t("storePages.email")}
 
                     <small>
-                      اختياري
+                      {t("storePages.optional")}
                     </small>
                   </span>
 
@@ -1108,11 +1106,11 @@ export default function Checkout() {
 
                 <div>
                   <h2>
-                    عنوان التوصيل
+                    {t("storePages.deliveryAddress")}
                   </h2>
 
                   <p>
-                    أين نرسل طلبك؟
+                    {t("storePages.whereSend")}
                   </p>
                 </div>
               </div>
@@ -1121,7 +1119,7 @@ export default function Checkout() {
 
                 <label className="form-field">
                   <span>
-                    المدينة
+                    {t("storePages.city")}
                     <b>*</b>
                   </span>
 
@@ -1134,67 +1132,67 @@ export default function Checkout() {
                       onChange={handleChange}
                     >
                       <option value="">
-                        اختر المدينة
+                        {t("storePages.chooseCity")}
                       </option>
 
                       <option value="الدار البيضاء">
-                        الدار البيضاء
+                        {t("storePages.casablanca")}
                       </option>
 
                       <option value="الرباط">
-                        الرباط
+                        {t("storePages.rabat")}
                       </option>
 
                       <option value="مراكش">
-                        مراكش
+                        {t("storePages.marrakech")}
                       </option>
 
                       <option value="طنجة">
-                        طنجة
+                        {t("storePages.tangier")}
                       </option>
 
                       <option value="فاس">
-                        فاس
+                        {t("storePages.fes")}
                       </option>
 
                       <option value="أكادير">
-                        أكادير
+                        {t("storePages.agadir")}
                       </option>
 
                       <option value="مكناس">
-                        مكناس
+                        {t("storePages.meknes")}
                       </option>
 
                       <option value="وجدة">
-                        وجدة
+                        {t("storePages.oujda")}
                       </option>
 
                       <option value="تطوان">
-                        تطوان
+                        {t("storePages.tetouan")}
                       </option>
 
                       <option value="القنيطرة">
-                        القنيطرة
+                        {t("storePages.kenitra")}
                       </option>
 
                       <option value="الجديدة">
-                        الجديدة
+                        {t("storePages.elJadida")}
                       </option>
 
                       <option value="آسفي">
-                        آسفي
+                        {t("storePages.safi")}
                       </option>
 
                       <option value="بني ملال">
-                        بني ملال
+                        {t("storePages.beniMellal")}
                       </option>
 
                       <option value="خريبكة">
-                        خريبكة
+                        {t("storePages.khouribga")}
                       </option>
 
                       <option value="أخرى">
-                        مدينة أخرى
+                        {t("storePages.otherCity")}
                       </option>
                     </select>
                   </div>
@@ -1202,7 +1200,7 @@ export default function Checkout() {
 
                 <label className="form-field">
                   <span>
-                    العنوان بالتفصيل
+                    {t("storePages.detailedAddress")}
                     <b>*</b>
                   </span>
 
@@ -1213,7 +1211,7 @@ export default function Checkout() {
                       name="address"
                       value={formData.address}
                       onChange={handleChange}
-                      placeholder="الحي، الشارع، رقم المنزل أو الشقة..."
+                      placeholder={t("storePages.addressPlaceholder")}
                       rows="3"
                       autoComplete="street-address"
                     />
@@ -1222,10 +1220,10 @@ export default function Checkout() {
 
                 <label className="form-field">
                   <span>
-                    ملاحظات الطلب
+                    {t("storePages.orderNotes")}
 
                     <small>
-                      اختياري
+                      {t("storePages.optional")}
                     </small>
                   </span>
 
@@ -1236,7 +1234,7 @@ export default function Checkout() {
                       name="notes"
                       value={formData.notes}
                       onChange={handleChange}
-                      placeholder="أي ملاحظات خاصة بالتوصيل..."
+                      placeholder={t("storePages.notesPlaceholder")}
                       rows="3"
                     />
                   </div>
@@ -1255,18 +1253,18 @@ export default function Checkout() {
 
                 <div>
                   <h2>
-                    طريقة الشحن
+                    {t("storePages.shippingMethod")}
                   </h2>
 
                   <p>
-                    اختر الطريقة المناسبة لك
+                    {t("storePages.chooseShippingMethod")}
                   </p>
                 </div>
               </div>
 
               {shippingLoading ? (
                 <div className="shipping-state">
-                  جاري تحميل طرق الشحن...
+                  {t("storePages.loadingShipping")}
                 </div>
               ) : shippingError ? (
                 <div className="shipping-state error">
@@ -1274,11 +1272,11 @@ export default function Checkout() {
                 </div>
               ) : !shippingData?.enabled ? (
                 <div className="shipping-state">
-                  لا تتوفر خدمة الشحن حالياً.
+                  {t("storePages.shippingUnavailable")}
                 </div>
               ) : shippingOptions.length === 0 ? (
                 <div className="shipping-state">
-                  لا توجد طرق شحن متاحة حالياً.
+                  {t("storePages.noShippingMethods")}
                 </div>
               ) : (
                 <>
@@ -1294,11 +1292,14 @@ export default function Checkout() {
                         option.freeShippingEligible === true;
 
                       const delivery = option.delivery;
+                      const localizedName = option.translations?.name?.[language] || option.name;
+                      const localizedDescription = option.translations?.description?.[language] || option.description || "";
+                      const deliveryUnit = ["hours", "days", "weeks"].includes(delivery?.unit) ? t(`common.${delivery.unit}`) : delivery?.unit;
                       const deliveryText =
                         delivery?.min !== undefined &&
                         delivery?.max !== undefined
-                          ? `التوصيل خلال ${delivery.min} إلى ${delivery.max} ${delivery.unit || "days"}`
-                          : option.description || "";
+                          ? `${t("storePages.deliveryWithin")} ${delivery.min}–${delivery.max} ${deliveryUnit || t("common.days")}`
+                          : localizedDescription;
 
                       return (
                         <label
@@ -1327,7 +1328,7 @@ export default function Checkout() {
 
                           <div className="shipping-option-info">
                             <strong>
-                              {option.name}
+                              {localizedName}
                             </strong>
 
                             <span>
@@ -1337,7 +1338,7 @@ export default function Checkout() {
 
                           <div className="shipping-option-price">
                             {isFree
-                              ? "مجاني"
+                              ? t("storePages.free")
                               : `${Number(
                                   option.price || 0
                                 ).toFixed(2)} ${
@@ -1359,12 +1360,12 @@ export default function Checkout() {
                         <FiTruck />
 
                         <span>
-                          أضف{" "}
+                          {t("storePages.add")}{" "}
                           <strong>
                             {freeShippingRemaining.toFixed(2)}{" "}
                             {shippingData.currency || "MAD"}
                           </strong>{" "}
-                          للحصول على شحن مجاني.
+                          {t("storePages.forFreeShipping")}
                         </span>
                       </div>
                     )}
@@ -1374,10 +1375,10 @@ export default function Checkout() {
                       <FiCheck />
 
                       <span>
-                        مبروك! حصلت على
+                        {t("storePages.congratulations")}
                         <strong>
                           {" "}
-                          الشحن المجاني
+                          {t("storePages.freeShipping")}
                         </strong>
                         .
                       </span>
@@ -1397,11 +1398,11 @@ export default function Checkout() {
 
                 <div>
                   <h2>
-                    طريقة الدفع
+                    {t("storePages.paymentMethod")}
                   </h2>
 
                   <p>
-                    اختر طريقة الدفع عند استلام طلبك
+                    {t("storePages.choosePayment")}
                   </p>
                 </div>
               </div>
@@ -1435,11 +1436,11 @@ export default function Checkout() {
 
                   <div>
                     <strong>
-                      الدفع عند الاستلام
+                      {t("storePages.cashOnDelivery")}
                     </strong>
 
                     <span>
-                      ادفع نقداً عند استلام طلبك
+                      {t("storePages.payCashDelivery")}
                     </span>
                   </div>
                 </label>
@@ -1450,8 +1451,7 @@ export default function Checkout() {
                 <FiLock />
 
                 <span>
-                  معلوماتك محمية ويتم التعامل معها
-                  بشكل آمن.
+                  {t("storePages.secureData")}
                 </span>
               </div>
             </section>
@@ -1469,10 +1469,10 @@ export default function Checkout() {
               }
             >
               {shippingLoading
-                ? "جاري تحميل الشحن..."
+                ? t("storePages.loadingShippingShort")
                 : isSubmitting
-                  ? "جاري تأكيد الطلب..."
-                  : `تأكيد الطلب • ${total.toFixed(2)} ${
+                  ? t("storePages.confirmingOrder")
+                  : `${t("storePages.confirmOrder")} • ${total.toFixed(2)} ${
                       shippingData?.currency || "MAD"
                     }`}
             </button>
@@ -1489,19 +1489,19 @@ export default function Checkout() {
               <div className="summary-heading">
                 <div>
                   <span>
-                    طلبك
+                    {t("storePages.yourOrder")}
                   </span>
 
                   <h2>
-                    ملخص الطلب
+                    {t("storePages.orderSummary")}
                   </h2>
                 </div>
 
                 <span className="summary-count">
                   {cartCount}{" "}
                   {cartCount === 1
-                    ? "منتج"
-                    : "منتجات"}
+                    ? t("storePages.product")
+                    : t("storePages.products")}
                 </span>
               </div>
 
@@ -1538,10 +1538,10 @@ export default function Checkout() {
                       {/* =================================================
                           PRODUCT VARIANTS
 
-                          يدعم:
-                          - اللون
-                          - المقاس
-                          - حجم العطر
+                          {t("storePages.supports")}
+                          - {t("storePages.color")}
+                          - {t("storePages.size")}
+                          - {t("storePages.perfumeSize")}
                       ================================================= */}
 
                       {(item.color ||
@@ -1629,7 +1629,7 @@ export default function Checkout() {
 
               <div className="summary-row">
                 <span>
-                  المنتجات
+                  {t("storePages.productsLabel")}
                 </span>
 
                 <strong>
@@ -1642,13 +1642,13 @@ export default function Checkout() {
 
               <div className="summary-row">
                 <span>
-                  الشحن
+                  {t("storePages.shipping")}
                 </span>
 
                 <strong>
                   {shippingPrice === 0
                     ? selectedShipping
-                      ? "مجاني"
+                      ? t("storePages.free")
                       : "—"
                     : `${shippingPrice.toFixed(
                         2
@@ -1665,11 +1665,11 @@ export default function Checkout() {
               <div className="summary-total">
                 <div>
                   <span>
-                    الإجمالي
+                    {t("storePages.total")}
                   </span>
 
                   <small>
-                    شامل تكلفة الشحن
+                    {t("storePages.includesShipping")}
                   </small>
                 </div>
 
@@ -1691,10 +1691,10 @@ export default function Checkout() {
                 }
               >
                 {shippingLoading
-                  ? "جاري تحميل الشحن..."
+                  ? t("storePages.loadingShippingShort")
                   : isSubmitting
-                    ? "جاري تأكيد الطلب..."
-                    : "تأكيد الطلب"}
+                    ? t("storePages.confirmingOrder")
+                    : t("storePages.confirmOrder")}
 
                 {!isSubmitting && (
                   <FiChevronLeft />
@@ -1705,7 +1705,7 @@ export default function Checkout() {
                 <FiLock />
 
                 <span>
-                  عملية شراء آمنة وموثوقة
+                  {t("storePages.securePurchase")}
                 </span>
               </div>
 
@@ -1716,7 +1716,7 @@ export default function Checkout() {
               className="back-to-shopping"
             >
               <FiArrowRight />
-              العودة للتسوق
+              {t("storePages.backToShopping")}
             </Link>
           </aside>
 
@@ -1727,7 +1727,7 @@ export default function Checkout() {
         .checkout-page {
           width: 100%;
           min-height: 75vh;
-          direction: rtl;
+          direction: inherit;
           background: #fafafa;
           color: #171717;
           font-family:

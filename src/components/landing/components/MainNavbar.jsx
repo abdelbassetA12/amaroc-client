@@ -2,15 +2,19 @@
 import { useEffect, useState } from "react";
 import { NavLink } from "react-router-dom";
 import { useCart } from "../../../context/CartContext";
+import LanguageSwitcher from "../../../i18n/LanguageSwitcher";
+import { useI18n } from "../../../i18n/I18nProvider";
 import {
     FiShoppingBag,
     FiHeart,
     FiUser,
     FiMenu,
-    FiX
+    FiX,
+    FiSearch
 } from "react-icons/fi";
 
 export default function MainNavbar() {
+    const { t } = useI18n();
     const [showNavbar, setShowNavbar] = useState(true);
     const [menuOpen, setMenuOpen] = useState(false);
 
@@ -98,30 +102,30 @@ export default function MainNavbar() {
     const mobileLinks = [
         {
             path: "/",
-            label: "الرئيسية",
+            label: t("home", "navigation"),
             end: true
         },
         {
             path: "/products",
-            label: "المنتجات"
+            label: t("catalog", "navigation")
         },
         
         {
             path: "/categories",
-            label: "الفئات"
+            label: t("categories", "navigation")
         },
         {
             path: "/new-arrivals",
-            label: "وصل حديثاً"
+            label: t("newArrivals", "navigation")
         },
         {
             path: "/offers",
-            label: "العروض"
+            label: t("offers", "navigation")
         },
         
         {
             path: "/track-order",
-            label: "تتبع الطلب"
+            label: t("trackOrder", "navigation")
         }
     ];
 
@@ -157,8 +161,8 @@ export default function MainNavbar() {
                         onClick={closeMenu}
                     >
                         <img
-                            src="/amaroc-logo1.png"
-                            alt="AMAROC"
+                            src="/sboy-logo.svg"
+                            alt="SBOY"
                             className="brand-logo"
                         />
                     </NavLink>
@@ -194,6 +198,8 @@ export default function MainNavbar() {
 
                     <div className="navbar-actions">
 
+                        <LanguageSwitcher compact />
+
                         {/* CART */}
 
                         <button
@@ -214,26 +220,21 @@ export default function MainNavbar() {
                         </button>
 
 
-                        {/* FAVORITES */}
+                        <NavLink to="/search" className="nav-action desktop-action" aria-label={t("search")}>
+                            <FiSearch />
+                        </NavLink>
 
-                        <button
-                            type="button"
-                            className="nav-action desktop-action"
-                            aria-label="المفضلة"
-                        >
+                        {/* FAVORITES */}
+                        <NavLink to="/favorites" className="nav-action desktop-action" aria-label={t("favorites")}>
                             <FiHeart />
-                        </button>
+                        </NavLink>
 
 
                         {/* USER */}
 
-                        <button
-                            type="button"
-                            className="nav-action desktop-action"
-                            aria-label="الحساب"
-                        >
+                        <NavLink to="/account" className="nav-action desktop-action" aria-label={t("account")}>
                             <FiUser />
-                        </button>
+                        </NavLink>
 
 
                         {/* =================================================
@@ -299,8 +300,8 @@ export default function MainNavbar() {
                 <div className="mobile-menu-header">
 
                     <img
-                        src="/amaroc-logo1.png"
-                        alt="AMAROC"
+                        src="/sboy-logo.svg"
+                        alt="SBOY"
                         className="mobile-menu-logo"
                     />
 
@@ -560,33 +561,13 @@ export default function MainNavbar() {
 /* =========================================================
    ACTIVE
 ========================================================= */
-
-.nav-link::after {
-    content: "";
-
-    position: absolute;
-
-    right: 0;
-    left: 0;
-
-    bottom: 17px;
-
-    height: 2px;
-
-    border-radius: 10px;
-
-    background: #d6ad5c;
-
-    transform: scaleX(0);
-
-    transform-origin: center;
-
-    opacity: 0;
-
-    transition:
-        transform .3s cubic-bezier(.22,.61,.36,1),
-        opacity .25s ease;
+/* ACTIVE */
+.nav-link.active {
+    color: #5925dc;
+    font-weight: 700;
 }
+
+
 
 .nav-link.active {
     color: #111;

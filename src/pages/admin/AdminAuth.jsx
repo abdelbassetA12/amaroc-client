@@ -15,8 +15,10 @@ import {
 } from "react-icons/fi";
 
 import { useAdminAuth } from "../../context/AdminAuthContext";
+import { useI18n } from "../../i18n/I18nProvider";
 
 export default function AdminAuth() {
+  const { t, isRTL } = useI18n();
   const navigate = useNavigate();
 
   const {
@@ -105,7 +107,7 @@ export default function AdminAuth() {
       );
 
       setSuccess(
-        "Admin account created successfully. You can now log in."
+        t("admin.adminAccountCreated")
       );
 
       setMode("login");
@@ -119,7 +121,7 @@ export default function AdminAuth() {
     } catch (error) {
       setError(
         error?.message ||
-          "Something went wrong. Please try again."
+          t("admin.genericTryAgain")
       );
     } finally {
       setLoading(false);
@@ -127,7 +129,7 @@ export default function AdminAuth() {
   };
 
   return (
-    <main className="admin-auth">
+    <main className="admin-auth" dir={isRTL ? "rtl" : "ltr"}>
 
       {/* ==================================================
           BACKGROUND
@@ -159,8 +161,8 @@ export default function AdminAuth() {
             
 
             <div className="admin-auth__brand-text">
-              <strong>STORE ADMIN</strong>
-              <span>Management Console</span>
+              <strong>{t("admin.authBrand")}</strong>
+              <span>{t("admin.managementConsole")}</span>
             </div>
           </div>
 
@@ -169,20 +171,17 @@ export default function AdminAuth() {
 
             <div className="admin-auth__status">
               <span className="admin-auth__status-dot" />
-              SYSTEM SECURE
+              {t("admin.systemSecure")}
             </div>
 
             <h1>
-              Your store.
+              {t("admin.yourStore")}
               <br />
-              <span>Under control.</span>
+              <span>{t("admin.underControl")}</span>
             </h1>
 
             <p>
-              Manage your products, orders,
-              customers and store operations
-              from one secure administration
-              panel.
+              {t("admin.manageStoreDesc")}
             </p>
 
           </div>
@@ -197,11 +196,11 @@ export default function AdminAuth() {
 
               <div>
                 <strong>
-                  Real-time control
+                  {t("admin.realTimeControl")}
                 </strong>
 
                 <span>
-                  Monitor your store operations
+                  {t("admin.monitorOperations")}
                 </span>
               </div>
             </div>
@@ -214,11 +213,11 @@ export default function AdminAuth() {
 
               <div>
                 <strong>
-                  Business insights
+                  {t("admin.businessInsights")}
                 </strong>
 
                 <span>
-                  Track your store performance
+                  {t("admin.trackPerformance")}
                 </span>
               </div>
             </div>
@@ -231,11 +230,11 @@ export default function AdminAuth() {
 
               <div>
                 <strong>
-                  Secure management
+                  {t("admin.secureManagement")}
                 </strong>
 
                 <span>
-                  Your administration stays protected
+                  {t("admin.adminProtected")}
                 </span>
               </div>
             </div>
@@ -247,7 +246,7 @@ export default function AdminAuth() {
 
             <span>
               <FiLock />
-              Protected administration area
+              {t("admin.protectedArea")}
             </span>
 
             <span>
@@ -278,7 +277,7 @@ export default function AdminAuth() {
 
             <div className="admin-auth__mobile-brand-text">
               <strong>
-                STORE ADMIN
+                {t("admin.authBrand")}
               </strong>
 
               <span>
@@ -302,19 +301,19 @@ export default function AdminAuth() {
             <div className="admin-auth__header-content">
 
               <div className="admin-auth__eyebrow">
-                ADMINISTRATION
+                {t("admin.administration")}
               </div>
 
               <h2>
                 {isLogin
-                  ? "Welcome back"
-                  : "Create admin account"}
+                  ? t("admin.welcomeBack")
+                  : t("admin.createAdminAccount")}
               </h2>
 
               <p>
                 {isLogin
-                  ? "Sign in to access your store dashboard."
-                  : "Create a secure administrator account for your store."}
+                  ? t("admin.signInDashboardDesc")
+                  : t("admin.createSecureAccountDesc")}
               </p>
 
             </div>
@@ -386,7 +385,7 @@ export default function AdminAuth() {
                     type="text"
                     value={form.name}
                     onChange={handleChange}
-                    placeholder="Admin name"
+                    placeholder={t("admin.adminName")}
                     autoComplete="name"
                     required
                   />
@@ -443,7 +442,7 @@ export default function AdminAuth() {
                   type="password"
                   value={form.password}
                   onChange={handleChange}
-                  placeholder="Enter your password"
+                  placeholder={t("admin.enterPassword")}
                   autoComplete={
                     isLogin
                       ? "current-password"
@@ -477,7 +476,7 @@ export default function AdminAuth() {
                     type="password"
                     value={form.registerKey}
                     onChange={handleChange}
-                    placeholder="Enter admin registration key"
+                    placeholder={t("admin.enterRegistrationKey")}
                     autoComplete="off"
                     required
                   />
@@ -485,7 +484,7 @@ export default function AdminAuth() {
                 </div>
 
                 <small>
-                  Required to create an administrator account.
+                  {t("admin.registrationKeyRequired")}
                 </small>
 
               </div>
@@ -502,10 +501,10 @@ export default function AdminAuth() {
 
               <span>
                 {loading
-                  ? "Please wait..."
+                  ? t("admin.pleaseWait")
                   : isLogin
-                  ? "Sign in to dashboard"
-                  : "Create admin account"}
+                  ? t("admin.signInDashboard")
+                  : t("admin.createAdminAccount")}
               </span>
 
               {!loading && (
@@ -525,8 +524,8 @@ export default function AdminAuth() {
 
             <span>
               {isLogin
-                ? "Need to create an admin account?"
-                : "Already have an admin account?"}
+                ? t("admin.needAdminAccount")
+                : t("admin.alreadyAdminAccount")}
             </span>
 
             <button
@@ -535,8 +534,8 @@ export default function AdminAuth() {
               disabled={loading}
             >
               {isLogin
-                ? "Create account"
-                : "Sign in"}
+                ? t("admin.createAccount")
+                : t("admin.signIn")}
             </button>
 
           </div>
@@ -551,7 +550,7 @@ export default function AdminAuth() {
             <FiShield />
 
             <span>
-              Secure administrator authentication
+              {t("admin.secureAdminAuth")}
             </span>
 
           </div>

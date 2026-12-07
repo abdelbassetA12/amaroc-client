@@ -21,6 +21,7 @@ import {
 } from "react-icons/fi";
  
 import API_BASE from "../../config/api";
+import { useI18n } from "../../i18n/I18nProvider";
  
 import {
   useNavigate,
@@ -57,10 +58,29 @@ const initialForm = {
   _id: "",
   sku: "",
   name: "",
+  translations: {
+    name: { ar: "", en: "", fr: "" },
+    description: { ar: "", en: "", fr: "" },
+    shortDescription: { ar: "", en: "", fr: "" },
+    brand: { ar: "", en: "", fr: "" },
+    categoryName: { ar: "", en: "", fr: "" },
+    subcategoryName: { ar: "", en: "", fr: "" },
+    tags: { ar: [], en: [], fr: [] },
+    features: { ar: [], en: [], fr: [] },
+    colors: { ar: [], en: [], fr: [] },
+    sizes: { ar: [], en: [], fr: [] },
+    material: { ar: "", en: "", fr: "" },
+    careInstructions: { ar: [], en: [], fr: [] },
+    seo: {
+      title: { ar: "", en: "", fr: "" },
+      description: { ar: "", en: "", fr: "" },
+      keywords: { ar: [], en: [], fr: [] },
+    },
+  },
   slug: "",
   description: "",
   shortDescription: "",
-  brand: "AMAROC",
+  brand: "SBOY",
 
   category: {
     id: "",
@@ -230,6 +250,7 @@ function isPerfumeProduct(form) {
 }
 
 export default function AddProduct() {
+  const { t, isRTL } = useI18n();
   const navigate = useNavigate();
 
     const [searchParams] = useSearchParams();
@@ -632,6 +653,25 @@ export default function AddProduct() {
         ...initialForm,
         ...product,
 
+        translations: {
+          ...initialForm.translations,
+          ...(product.translations || {}),
+          name: { ...initialForm.translations.name, ...(product.translations?.name || {}) },
+          description: { ...initialForm.translations.description, ...(product.translations?.description || {}) },
+          shortDescription: { ...initialForm.translations.shortDescription, ...(product.translations?.shortDescription || {}) },
+          brand: { ...initialForm.translations.brand, ...(product.translations?.brand || {}) },
+          categoryName: { ...initialForm.translations.categoryName, ...(product.translations?.categoryName || {}) },
+          subcategoryName: { ...initialForm.translations.subcategoryName, ...(product.translations?.subcategoryName || {}) },
+          material: { ...initialForm.translations.material, ...(product.translations?.material || {}) },
+          seo: {
+            ...initialForm.translations.seo,
+            ...(product.translations?.seo || {}),
+            title: { ...initialForm.translations.seo.title, ...(product.translations?.seo?.title || {}) },
+            description: { ...initialForm.translations.seo.description, ...(product.translations?.seo?.description || {}) },
+            keywords: { ...initialForm.translations.seo.keywords, ...(product.translations?.seo?.keywords || {}) },
+          },
+        },
+
         category: {
           ...initialForm.category,
           ...(product.category || {}),
@@ -762,9 +802,17 @@ export default function AddProduct() {
     setSuccess("");
 
     const validationError = validateForm();
+    const missingTranslations = ["ar", "en", "fr"].filter((language) =>
+      !form.translations?.name?.[language]?.trim() ||
+      !form.translations?.description?.[language]?.trim() ||
+      !form.translations?.shortDescription?.[language]?.trim()
+    );
+    const translationError = publish && !isEditMode && missingTranslations.length
+      ? `لا يمكن نشر منتج جديد قبل استكمال الاسم والوصف والوصف المختصر باللغات التالية: ${missingTranslations.join(", ")}.`
+      : null;
 
-    if (validationError) {
-      setError(validationError);
+    if (validationError || translationError) {
+      setError(validationError || translationError);
 
       window.scrollTo({
         top: 0,
@@ -850,6 +898,11 @@ export default function AddProduct() {
       icon: FiPackage,
     },
     {
+      id: "translations",
+      label: "ترجمات المنتج (AR / EN / FR)",
+      icon: FiLayers,
+    },
+    {
       id: "pricing",
       label: "السعر والمخزون",
       icon: FiDollarSign,
@@ -882,7 +935,7 @@ export default function AddProduct() {
   ];
 
   return (
-    <div className="add-product-page" dir="rtl">
+    <div className="add-product-page" dir={isRTL ? "rtl" : "ltr"}>
       <div className="add-product-container">
 
         {/* HEADER */}
@@ -894,21 +947,21 @@ export default function AddProduct() {
               onClick={() => navigate(-1)}
             >
               <FiArrowLeft />
-              <span>رجوع</span>
+              <span>{t("admin.back")}</span>
             </button>
 
             <div>
               <div className="page-eyebrow">
-                إدارة المنتجات
+                {t("admin.productManagement")}
               </div>
               <h1>
-  {isEditMode ? "تعديل المنتج" : "إضافة منتج جديد"}
+  {isEditMode ? t("admin.editProduct") : t("admin.addNewProduct")}
 </h1>
 
 <p>
   {isEditMode
-    ? "عدّل بيانات المنتج واحفظ التغييرات مباشرة في قاعدة البيانات."
-    : "أنشئ منتجًا كاملًا واربطه مباشرة بقاعدة البيانات."}
+    ? t("admin.editProductDesc")
+    : t("admin.createProductDesc")}
 </p>
             {/*<h1>إضافة منتج جديد</h1>
 
@@ -978,7 +1031,7 @@ export default function AddProduct() {
                 <div className="card-header">
                   <div>
                     <span className="section-number">01</span>
-                    <h2>المعلومات الأساسية</h2>
+                    <h2>{t("admin.basicInformation")}</h2>
                     <p>
                       المعلومات الرئيسية التي ستظهر في المتجر.
                     </p>
@@ -989,7 +1042,7 @@ export default function AddProduct() {
 
                   <div className="field">
                     <label>
-                      اسم المنتج <span>*</span>
+                      {t("admin.productName")} <span>*</span>
                     </label>
 
                     <input
@@ -1047,7 +1100,7 @@ export default function AddProduct() {
                   </div>
 
                   <div className="field">
-                    <label>Brand</label>
+                    <label>{t("admin.brand")}</label>
 
                     <input
                       value={form.brand}
@@ -1057,12 +1110,12 @@ export default function AddProduct() {
                           e.target.value
                         )
                       }
-                      placeholder="AMAROC"
+                      placeholder="SBOY"
                     />
                   </div>
 
                   <div className="field">
-                    <label>معرّف التصنيف</label>
+                    <label>{t("admin.categoryId")}</label>
 
                     <input
                       value={form.category.id}
@@ -1077,7 +1130,7 @@ export default function AddProduct() {
                   </div>
 
                   <div className="field">
-                    <label>اسم التصنيف</label>
+                    <label>{t("admin.categoryName")}</label>
 
                     <input
                       value={form.category.name}
@@ -1092,7 +1145,7 @@ export default function AddProduct() {
                   </div>
 
                   <div className="field">
-                    <label>Slug التصنيف</label>
+                    <label>{t("admin.categorySlug")}</label>
 
                     <input
                       value={form.category.slug}
@@ -1108,7 +1161,7 @@ export default function AddProduct() {
                   </div>
 
                   <div className="field">
-                    <label>معرّف التصنيف الفرعي</label>
+                    <label>{t("admin.subcategoryId")}</label>
 
                     <input
                       value={form.subcategory.id}
@@ -1124,7 +1177,7 @@ export default function AddProduct() {
                   </div>
 
                   <div className="field">
-                    <label>اسم التصنيف الفرعي</label>
+                    <label>{t("admin.subcategoryName")}</label>
 
                     <input
                       value={form.subcategory.name}
@@ -1139,7 +1192,7 @@ export default function AddProduct() {
                   </div>
 
                   <div className="field">
-                    <label>Slug التصنيف الفرعي</label>
+                    <label>{t("admin.subcategorySlug")}</label>
 
                     <input
                       value={form.subcategory.slug}
@@ -1155,7 +1208,7 @@ export default function AddProduct() {
                   </div>
 
                   <div className="field field-full">
-                    <label>الوصف المختصر</label>
+                    <label>{t("admin.shortDescription")}</label>
 
                     <input
                       value={form.shortDescription}
@@ -1170,7 +1223,7 @@ export default function AddProduct() {
                   </div>
 
                   <div className="field field-full">
-                    <label>الوصف الكامل</label>
+                    <label>{t("admin.fullDescription")}</label>
 
                     <textarea
                       rows="6"
@@ -1186,7 +1239,7 @@ export default function AddProduct() {
                   </div>
 
                   <div className="field field-full">
-                    <label>Tags</label>
+                    <label>{t("admin.tags")}</label>
 
                     <input
                       value={joinList(form.tags)}
@@ -1205,7 +1258,7 @@ export default function AddProduct() {
                   </div>
 
                   <div className="field field-full">
-                    <label>Features</label>
+                    <label>{t("admin.features")}</label>
 
                     <textarea
                       rows="4"
@@ -1223,13 +1276,70 @@ export default function AddProduct() {
               </section>
             )}
 
+            {/* MULTILINGUAL CONTENT */}
+            {activeSection === "translations" && (
+              <section className="form-card">
+                <div className="card-header">
+                  <div>
+                    <span className="section-number">02</span>
+                    <h2>{t("admin.multilingualProductContent")}</h2>
+                    <p>{t("admin.realLanguageContentHint")}</p>
+                  </div>
+                </div>
+                {[
+                  { code: "ar", label: "العربية", dir: "rtl" },
+                  { code: "en", label: "English", dir: "ltr" },
+                  { code: "fr", label: "Français", dir: "ltr" },
+                ].map((language) => (
+                  <div className="translation-language-card" key={language.code} style={{ border: "1px solid #e5e7eb", borderRadius: 12, padding: 16, marginBottom: 16 }}>
+                    <h3 style={{ marginTop: 0 }}>{language.label}</h3>
+                    <div className="form-grid two-columns">
+                      <div className="field field-full">
+                        <label>اسم المنتج — {language.label}</label>
+                        <input dir={language.dir} value={form.translations?.name?.[language.code] || ""} onChange={(e) => updateField(["translations", "name", language.code], e.target.value)} />
+                      </div>
+                      <div className="field field-full">
+                        <label>الوصف المختصر — {language.label}</label>
+                        <textarea rows="2" dir={language.dir} value={form.translations?.shortDescription?.[language.code] || ""} onChange={(e) => updateField(["translations", "shortDescription", language.code], e.target.value)} />
+                      </div>
+                      <div className="field field-full">
+                        <label>الوصف الكامل — {language.label}</label>
+                        <textarea rows="5" dir={language.dir} value={form.translations?.description?.[language.code] || ""} onChange={(e) => updateField(["translations", "description", language.code], e.target.value)} />
+                      </div>
+                      <div className="field">
+                        <label>العلامة التجارية — {language.label}</label>
+                        <input dir={language.dir} value={form.translations?.brand?.[language.code] || ""} onChange={(e) => updateField(["translations", "brand", language.code], e.target.value)} />
+                      </div>
+                      <div className="field">
+                        <label>اسم التصنيف — {language.label}</label>
+                        <input dir={language.dir} value={form.translations?.categoryName?.[language.code] || ""} onChange={(e) => updateField(["translations", "categoryName", language.code], e.target.value)} />
+                      </div>
+                      <div className="field">
+                        <label>اسم التصنيف الفرعي — {language.label}</label>
+                        <input dir={language.dir} value={form.translations?.subcategoryName?.[language.code] || ""} onChange={(e) => updateField(["translations", "subcategoryName", language.code], e.target.value)} />
+                      </div>
+                      <div className="field">
+                        <label>عنوان SEO — {language.label}</label>
+                        <input dir={language.dir} value={form.translations?.seo?.title?.[language.code] || ""} onChange={(e) => updateField(["translations", "seo", "title", language.code], e.target.value)} />
+                      </div>
+                      <div className="field field-full">
+                        <label>وصف SEO — {language.label}</label>
+                        <textarea rows="2" dir={language.dir} value={form.translations?.seo?.description?.[language.code] || ""} onChange={(e) => updateField(["translations", "seo", "description", language.code], e.target.value)} />
+                      </div>
+                    </div>
+                    <small>حالة الترجمة: {form.translations?.name?.[language.code]?.trim() && form.translations?.description?.[language.code]?.trim() ? "الاسم والوصف مكتملان" : "توجد حقول أساسية ناقصة"}</small>
+                  </div>
+                ))}
+              </section>
+            )}
+
             {/* PRICING */}
             {activeSection === "pricing" && (
               <section className="form-card">
                 <div className="card-header">
                   <div>
                     <span className="section-number">02</span>
-                    <h2>السعر والمخزون</h2>
+                    <h2>{t("admin.priceInventory")}</h2>
                     <p>
                       حدد الأسعار والمخزون وسيتم حساب كمية
                       الـ variants تلقائيًا.
@@ -1265,7 +1375,7 @@ export default function AddProduct() {
                   </div>
 
                   <div className="field">
-                    <label>سعر التخفيض</label>
+                    <label>{t("admin.salePrice")}</label>
 
                     <div className="money-input">
                       <input
@@ -1285,7 +1395,7 @@ export default function AddProduct() {
                   </div>
 
                   <div className="field">
-                    <label>العملة</label>
+                    <label>{t("admin.currency")}</label>
 
                     <select
                       value={form.pricing.currency}
@@ -1329,7 +1439,7 @@ export default function AddProduct() {
                   {form.pricing.discount.enabled && (
                     <>
                       <div className="field">
-                        <label>نوع الخصم</label>
+                        <label>{t("admin.discountType")}</label>
 
                         <select
                           value={
@@ -1356,7 +1466,7 @@ export default function AddProduct() {
                       </div>
 
                       <div className="field">
-                        <label>قيمة الخصم</label>
+                        <label>{t("admin.discountValue")}</label>
 
                         <input
                           type="number"
@@ -1378,7 +1488,7 @@ export default function AddProduct() {
                       </div>
 
                       <div className="field">
-                        <label>تاريخ البداية</label>
+                        <label>{t("admin.startDate")}</label>
 
                         <input
                           type="datetime-local"
@@ -1399,7 +1509,7 @@ export default function AddProduct() {
                       </div>
 
                       <div className="field">
-                        <label>تاريخ النهاية</label>
+                        <label>{t("admin.endDate")}</label>
 
                         <input
                           type="datetime-local"
@@ -1422,7 +1532,7 @@ export default function AddProduct() {
                   )}
 
                   <div className="field">
-                    <label>المخزون اليدوي</label>
+                    <label>{t("admin.manualInventory")}</label>
 
                     <input
                       type="number"
@@ -1445,7 +1555,7 @@ export default function AddProduct() {
                   </div>
 
                   <div className="field">
-                    <label>حد المخزون المنخفض</label>
+                    <label>{t("admin.lowStockThreshold")}</label>
 
                     <input
                       type="number"
@@ -1466,7 +1576,7 @@ export default function AddProduct() {
                   </div>
 
                   <div className="field">
-                    <label>حالة المخزون</label>
+                    <label>{t("admin.inventoryStatus")}</label>
 
                     <div className="inventory-status-box">
                       <span
@@ -1487,7 +1597,7 @@ export default function AddProduct() {
 
                 <div className="inventory-summary">
                   <div>
-                    <span>إجمالي المخزون</span>
+                    <span>{t("admin.totalInventory")}</span>
                     <strong>
                       {form.variants.length > 0
                         ? totalVariantQuantity
@@ -1498,7 +1608,7 @@ export default function AddProduct() {
                   </div>
 
                   <div>
-                    <span>عدد الـ Variants</span>
+                    <span>{t("admin.variantCount")}</span>
                     <strong>
                       {form.variants.length}
                     </strong>
@@ -1513,7 +1623,7 @@ export default function AddProduct() {
                 <div className="card-header card-header-row">
                   <div>
                     <span className="section-number">03</span>
-                    <h2>خيارات المنتج</h2>
+                    <h2>{t("admin.productOptions")}</h2>
                     <p>
                       أضف الألوان والمقاسات أو أحجام العطر.
                     </p>
@@ -1533,7 +1643,7 @@ export default function AddProduct() {
                   <div className="info-banner">
                     <FiTag />
                     <div>
-                      <strong>وضع العطور مفعل</strong>
+                      <strong>{t("admin.perfumeModeEnabled")}</strong>
                       <span>
                         سيتم استخدام الحجم Volume بدل اللون
                         والمقاس.
@@ -1545,7 +1655,7 @@ export default function AddProduct() {
                 {form.variants.length === 0 ? (
                   <div className="empty-state">
                     <FiLayers />
-                    <h3>لا توجد Variants</h3>
+                    <h3>{t("admin.noVariants")}</h3>
                     <p>
                       يمكنك إضافة خيارات للمنتج أو تركه بدون
                       خيارات.
@@ -1598,7 +1708,7 @@ export default function AddProduct() {
                         {perfumeMode ? (
                           <div className="form-grid three-columns">
                             <div className="field">
-                              <label>الحجم</label>
+                              <label>{t("admin.size")}</label>
 
                               <input
                                 type="number"
@@ -1616,7 +1726,7 @@ export default function AddProduct() {
                             </div>
 
                             <div className="field">
-                              <label>الوحدة</label>
+                              <label>{t("admin.unit")}</label>
 
                               <select
                                 value={
@@ -1640,7 +1750,7 @@ export default function AddProduct() {
                             </div>
 
                             <div className="field">
-                              <label>SKU</label>
+                              <label>{t("admin.sku")}</label>
 
                               <input
                                 value={variant.sku}
@@ -1657,7 +1767,7 @@ export default function AddProduct() {
                             </div>
 
                             <div className="field">
-                              <label>السعر</label>
+                              <label>{t("admin.price")}</label>
 
                               <input
                                 type="number"
@@ -1674,7 +1784,7 @@ export default function AddProduct() {
                             </div>
 
                             <div className="field">
-                              <label>الكمية</label>
+                              <label>{t("admin.quantity")}</label>
 
                               <input
                                 type="number"
@@ -1712,7 +1822,7 @@ export default function AddProduct() {
                         ) : (
                           <div className="form-grid three-columns">
                             <div className="field">
-                              <label>اللون</label>
+                              <label>{t("admin.color")}</label>
 
                               <input
                                 value={variant.color}
@@ -1728,7 +1838,7 @@ export default function AddProduct() {
                             </div>
 
                             <div className="field">
-                              <label>قيمة اللون</label>
+                              <label>{t("admin.colorValue")}</label>
 
                               <div className="color-input">
                                 <input
@@ -1764,7 +1874,7 @@ export default function AddProduct() {
                             </div>
 
                             <div className="field">
-                              <label>المقاس</label>
+                              <label>{t("admin.size")}</label>
 
                               <input
                                 value={variant.size}
@@ -1780,7 +1890,7 @@ export default function AddProduct() {
                             </div>
 
                             <div className="field">
-                              <label>قيمة المقاس</label>
+                              <label>{t("admin.sizeValue")}</label>
 
                               <input
                                 value={variant.sizeValue}
@@ -1796,7 +1906,7 @@ export default function AddProduct() {
                             </div>
 
                             <div className="field">
-                              <label>SKU</label>
+                              <label>{t("admin.sku")}</label>
 
                               <input
                                 value={variant.sku}
@@ -1813,7 +1923,7 @@ export default function AddProduct() {
                             </div>
 
                             <div className="field">
-                              <label>السعر</label>
+                              <label>{t("admin.price")}</label>
 
                               <input
                                 type="number"
@@ -1830,7 +1940,7 @@ export default function AddProduct() {
                             </div>
 
                             <div className="field">
-                              <label>الكمية</label>
+                              <label>{t("admin.quantity")}</label>
 
                               <input
                                 type="number"
@@ -1882,7 +1992,7 @@ export default function AddProduct() {
 
                     <div className="form-grid three-columns">
                       <div className="field">
-                        <label>الجنس</label>
+                        <label>{t("admin.gender")}</label>
 
                         <select
                           value={form.perfume.gender}
@@ -1909,7 +2019,7 @@ export default function AddProduct() {
                       </div>
 
                       <div className="field">
-                        <label>التركيز</label>
+                        <label>{t("admin.concentration")}</label>
 
                         <select
                           value={
@@ -1941,7 +2051,7 @@ export default function AddProduct() {
                       </div>
 
                       <div className="field">
-                        <label>عائلة العطر</label>
+                        <label>{t("admin.fragranceFamily")}</label>
 
                         <input
                           value={
@@ -1962,7 +2072,7 @@ export default function AddProduct() {
                       </div>
 
                       <div className="field field-full">
-                        <label>Top Notes</label>
+                        <label>{t("admin.topNotes")}</label>
 
                         <input
                           value={joinList(
@@ -1982,7 +2092,7 @@ export default function AddProduct() {
                       </div>
 
                       <div className="field field-full">
-                        <label>Middle Notes</label>
+                        <label>{t("admin.middleNotes")}</label>
 
                         <input
                           value={joinList(
@@ -2002,7 +2112,7 @@ export default function AddProduct() {
                       </div>
 
                       <div className="field field-full">
-                        <label>Base Notes</label>
+                        <label>{t("admin.baseNotes")}</label>
 
                         <input
                           value={joinList(
@@ -2022,7 +2132,7 @@ export default function AddProduct() {
                       </div>
 
                       <div className="field">
-                        <label>مدة الثبات</label>
+                        <label>{t("admin.longevity")}</label>
 
                         <input
                           value={
@@ -2042,7 +2152,7 @@ export default function AddProduct() {
                       </div>
 
                       <div className="field">
-                        <label>الفوحان</label>
+                        <label>{t("admin.sillage")}</label>
 
                         <select
                           value={form.perfume.sillage}
@@ -2069,7 +2179,7 @@ export default function AddProduct() {
                       </div>
 
                       <div className="field">
-                        <label>المواسم</label>
+                        <label>{t("admin.seasons")}</label>
 
                         <input
                           value={joinList(
@@ -2089,7 +2199,7 @@ export default function AddProduct() {
                       </div>
 
                       <div className="field field-full">
-                        <label>المناسبات</label>
+                        <label>{t("admin.occasions")}</label>
 
                         <input
                           value={joinList(
@@ -2119,7 +2229,7 @@ export default function AddProduct() {
                 <div className="card-header card-header-row">
                   <div>
                     <span className="section-number">04</span>
-                    <h2>صور المنتج</h2>
+                    <h2>{t("admin.productImages")}</h2>
                     <p>
                       استخدم روابط الصور الموجودة في التخزين
                       أو CDN.
@@ -2159,7 +2269,7 @@ export default function AddProduct() {
 
                       <div className="image-fields">
                         <div className="field">
-                          <label>رابط الصورة</label>
+                          <label>{t("admin.imageUrl")}</label>
 
                           <input
                             value={image.url}
@@ -2225,7 +2335,7 @@ export default function AddProduct() {
                 </div>
 
                 <div className="field">
-                  <label>Thumbnail</label>
+                  <label>{t("admin.thumbnail")}</label>
 
                   <input
                     value={form.thumbnail}
@@ -2253,7 +2363,7 @@ export default function AddProduct() {
                 <div className="card-header">
                   <div>
                     <span className="section-number">05</span>
-                    <h2>تفاصيل المنتج</h2>
+                    <h2>{t("admin.productDetails")}</h2>
                     <p>
                       معلومات إضافية تستخدم في صفحة المنتج.
                     </p>
@@ -2261,7 +2371,7 @@ export default function AddProduct() {
                 </div>
 
                 <div className="subsection-title">
-                  <h3>الحالة والظهور</h3>
+                  <h3>{t("admin.statusVisibility")}</h3>
                 </div>
 
                 <div className="toggle-grid">
@@ -2387,7 +2497,7 @@ export default function AddProduct() {
                   </div>
 
                   <div className="field">
-                    <label>الجنس</label>
+                    <label>{t("admin.gender")}</label>
 
                     <input
                       value={form.details.gender}
@@ -2521,7 +2631,7 @@ export default function AddProduct() {
                   </div>
 
                   <div className="field">
-                    <label>الوحدة</label>
+                    <label>{t("admin.unit")}</label>
 
                     <select
                       value={form.dimensions.unit}
@@ -2835,7 +2945,7 @@ export default function AddProduct() {
                           e.target.value
                         )
                       }
-                      placeholder="حقيبة ظهر كلاسيك | AMAROC"
+                      placeholder="حقيبة ظهر كلاسيك | SBOY"
                     />
                   </div>
 

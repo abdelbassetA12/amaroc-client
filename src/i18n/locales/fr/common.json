@@ -1,0 +1,29 @@
+{
+  "language": "Langue",
+  "arabic": "العربية",
+  "english": "English",
+  "french": "Français",
+  "store": "Boutique",
+  "search": "Rechercher",
+  "catalog": "Catalogue",
+  "categories": "Catégories",
+  "newArrivals": "Nouveautés",
+  "offers": "Offres",
+  "trackOrder": "Suivre ma commande",
+  "close": "Fermer",
+  "openMenu": "Ouvrir le menu",
+  "closeMenu": "Fermer le menu",
+  "loading": "Chargement…",
+  "error": "Une erreur est survenue",
+  "save": "Enregistrer",
+  "cancel": "Annuler",
+  "yes": "Oui",
+  "no": "Non",
+  "common": {
+    "pleaseWait": "Veuillez patienter…"
+  },
+  "pleaseWait": "Veuillez patienter…",
+  "hours": "heures",
+  "days": "jours",
+  "weeks": "semaines"
+}

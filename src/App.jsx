@@ -8,9 +8,12 @@ import {
 import { Toaster } from "react-hot-toast";
 import { ProductProvider } from "./context/ProductContext";
 import "./app.css";
+import "./i18n.css";
+import { I18nProvider } from "./i18n/I18nProvider";
 
 // Providers
 import { CartProvider } from "./context/CartContext";
+import { WishlistProvider } from "./context/WishlistContext";
 import { AdminAuthProvider } from "./context/AdminAuthContext";
 
 // Store components
@@ -35,6 +38,8 @@ import TrackOrder from "./pages/home/TrackOrder";
 import Returns from "./pages/home/Returns";
 import Privacy from "./pages/home/Privacy";
 import NotFound from "./pages/NotFound";
+import Favorites from "./pages/home/Favorites";
+import Account from "./pages/home/Account";
 
 // Admin
 import AdminAuth from "./pages/admin/AdminAuth";
@@ -45,6 +50,9 @@ import ProductsAdmin from "./pages/admin/Products";
 import ShippingSiteng from "./pages/admin/Shipping";
 import DashboardAdmin from "./pages/home/AdminDashboard";
 import OrdersPage from "./pages/admin/OrdersPage";
+import NewsletterAdmin from "./pages/admin/NewsletterAdmin";
+import AdminProductPreview from "./pages/admin/AdminProductPreview";
+import CategoriesManagement from "./pages/admin/CategoriesManagement";
 
 
 
@@ -52,18 +60,22 @@ import OrdersPage from "./pages/admin/OrdersPage";
 export default function App() {
   return (
     <CartProvider>
+      <WishlistProvider>
       <AdminAuthProvider>
         <ProductProvider>
         <BrowserRouter>
+          <I18nProvider>
           <AppContent />
 
           <Toaster
             position="top-right"
             reverseOrder={false}
           />
+          </I18nProvider>
         </BrowserRouter>
         </ProductProvider>
       </AdminAuthProvider>
+      </WishlistProvider>
     </CartProvider>
   );
 }
@@ -75,7 +87,7 @@ function AppContent() {
     location.pathname.startsWith("/admin");
 
   return (
-    <>
+    <div className={isAdminRoute ? "app-shell admin-shell" : "app-shell store-shell"}>
       {/* ================================
           STORE HEADER
           يظهر فقط خارج Admin
@@ -102,6 +114,7 @@ function AppContent() {
           path="/admin/auth"
           element={<AdminAuth />}
         />
+        
 
         
         <Route element={<AdminProtectedRoute />}>
@@ -125,6 +138,12 @@ function AppContent() {
         </Route>
         <Route element={<AdminProtectedRoute />}>
           <Route
+            path="/admin/categories"
+            element={<CategoriesManagement />}
+          />
+        </Route>
+        <Route element={<AdminProtectedRoute />}>
+          <Route
             path="/admin/shipping"
             element={<ShippingSiteng />}
           />
@@ -143,6 +162,19 @@ function AppContent() {
         </Route>
  
 
+        <Route element={<AdminProtectedRoute />}>
+          <Route
+            path="/admin/newsletter"
+            element={<NewsletterAdmin />}
+          />
+        </Route>
+        <Route element={<AdminProtectedRoute />}>
+          <Route
+            path="/product-preview/:id"
+            element={<AdminProductPreview />}
+          />
+        </Route>
+
         {/* ================================
             STORE ROUTES
         ================================= */}
@@ -156,6 +188,8 @@ function AppContent() {
           path="/products"
           element={<Products />}
         />
+        <Route path="/favorites" element={<Favorites />} />
+        <Route path="/account" element={<Account />} />
 
         <Route
           path="/categories"
@@ -232,6 +266,6 @@ function AppContent() {
           <CartDrawer />
         </>
       )}
-    </>
+    </div>
   );
 }

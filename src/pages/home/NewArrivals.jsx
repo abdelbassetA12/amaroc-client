@@ -9,23 +9,17 @@ import {
   FiStar,
 } from "react-icons/fi";
  import { useProducts } from "../../context/ProductContext";
-import products from "../../components/landing/components/products";
+import { useI18n } from "../../i18n/I18nProvider";
 import ProductCard from "../../components/landing/components/ProductCard";
 
 export default function NewArrivals() {
+   const { t, isRTL } = useI18n();
    const {
     products,
     loading,
     error,
   } = useProducts();
-   if (loading) {
-    return <div>جاري تحميل المنتجات...</div>;
-  }
-
-  if (error) {
-    return <div>{error}</div>;
-  }
-  const [sort, setSort] = useState("newest");
+const [sort, setSort] = useState("newest");
 
   // =========================================================
   // NEW ARRIVALS
@@ -39,7 +33,7 @@ export default function NewArrivals() {
         !product?.status?.archived &&
         product?.status?.newProduct === true
     );
-  }, []);
+  }, [products]);
 
   // =========================================================
   // SORTED PRODUCTS
@@ -100,8 +94,11 @@ export default function NewArrivals() {
   // RENDER
   // =========================================================
 
+  if (loading) return <div className="sboy-state">{t("storePages.loadingProducts")}</div>;
+  if (error) return <div className="sboy-state" role="alert">{error}</div>;
+
   return (
-    <main className="new-arrivals-page">
+    <main className="new-arrivals-page" dir={isRTL ? "rtl" : "ltr"}>
 
       {/* =====================================================
           HERO
@@ -113,24 +110,22 @@ export default function NewArrivals() {
 
           <div className="new-arrivals-eyebrow">
             <FiClock size={14} />
-            <span>NEW ARRIVALS</span>
+            <span>{t("storePages.newArrivals")}</span>
           </div>
 
           <h1>
-            وصل حديثًا
+            {t("storePages.newArrivals")}
           </h1>
 
           <p>
-            اكتشف أحدث المنتجات التي أضفناها إلى
-            مجموعتنا. تصاميم جديدة مختارة بعناية
-            لتناسب أسلوبك.
+            {t("storePages.newArrivalsDescription")}
           </p>
 
           <Link
             to="/products"
             className="new-arrivals-hero-button"
           >
-            اكتشف جميع المنتجات
+            {t("storePages.discoverAllProducts")}
             <FiArrowLeft size={17} />
           </Link>
 
@@ -148,16 +143,15 @@ export default function NewArrivals() {
         <div className="new-arrivals-intro-text">
 
           <span>
-            AMAROC / LATEST
+            SBOY / LATEST
           </span>
 
           <h2>
-            أحدث اختياراتنا
+            {t("storePages.latestPicks")}
           </h2>
 
           <p>
-            كن أول من يكتشف القطع الجديدة في
-            AMAROC.
+            {t("storePages.beFirst")}
           </p>
 
         </div>
@@ -170,7 +164,7 @@ export default function NewArrivals() {
             </strong>
 
             <span>
-              منتجات جديدة
+              {t("storePages.newProducts")}
             </span>
           </div>
 
@@ -178,7 +172,7 @@ export default function NewArrivals() {
             <FiShoppingBag size={20} />
 
             <span>
-              تشكيلة مختارة
+              {t("storePages.curatedSelection")}
             </span>
           </div>
 
@@ -200,7 +194,7 @@ export default function NewArrivals() {
           </strong>
 
           <span>
-            منتج جديد
+            {t("storePages.newProduct")}
           </span>
 
         </div>
@@ -208,7 +202,7 @@ export default function NewArrivals() {
         <div className="new-arrivals-sort">
 
           <label htmlFor="new-arrivals-sort">
-            ترتيب حسب
+            {t("storePages.sortBy")}
           </label>
 
           <div className="new-arrivals-select-wrapper">
@@ -221,23 +215,23 @@ export default function NewArrivals() {
               }
             >
               <option value="newest">
-                الأحدث
+                {t("storePages.newest")}
               </option>
 
               <option value="best-selling">
-                الأكثر مبيعًا
+                {t("storePages.bestSelling")}
               </option>
 
               <option value="rating">
-                الأعلى تقييمًا
+                {t("storePages.topRated")}
               </option>
 
               <option value="price-low">
-                السعر: من الأقل للأعلى
+                {t("storePages.priceLowHigh")}
               </option>
 
               <option value="price-high">
-                السعر: من الأعلى للأعلى
+                {t("storePages.priceHighLow")}
               </option>
             </select>
 
@@ -286,19 +280,18 @@ export default function NewArrivals() {
             </div>
 
             <h3>
-              لا توجد منتجات جديدة حاليًا
+              {t("storePages.noNewProducts")}
             </h3>
 
             <p>
-              سنضيف منتجات جديدة قريبًا.
-              يمكنك استكشاف مجموعتنا الحالية.
+              {t("storePages.newProductsSoon")}
             </p>
 
             <Link
               to="/products"
               className="new-arrivals-empty-button"
             >
-              عرض جميع المنتجات
+              {t("storePages.viewAllProducts")}
               <FiArrowLeft size={16} />
             </Link>
 
@@ -318,16 +311,15 @@ export default function NewArrivals() {
         <div>
 
           <span>
-            AMAROC
+            SBOY
           </span>
 
           <h2>
-            لا تفوّت الجديد
+            {t("storePages.dontMissNew")}
           </h2>
 
           <p>
-            تابع أحدث الإضافات إلى مجموعتنا
-            واكتشف المنتجات قبل الجميع.
+            {t("storePages.followLatest")}
           </p>
 
         </div>
@@ -336,7 +328,7 @@ export default function NewArrivals() {
           to="/products"
           className="new-arrivals-cta-button"
         >
-          تسوق الآن
+          {t("storePages.shopNow")}
           <FiArrowLeft size={17} />
         </Link>
 
@@ -356,7 +348,7 @@ export default function NewArrivals() {
 
         .new-arrivals-page {
           width: 100%;
-          direction: rtl;
+          direction: inherit;
           background: #fff;
           color: #171717;
         }

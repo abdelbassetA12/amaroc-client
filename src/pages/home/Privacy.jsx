@@ -1,3 +1,4 @@
+import { useI18n } from "../../i18n/I18nProvider";
 import { Link } from "react-router-dom";
 import {
 FiArrowLeft,
@@ -8,14 +9,14 @@ FiUser,
 } from "react-icons/fi";
 
 export default function Privacy() {
-return ( <main className="privacy-page"> <section className="privacy-hero"> <div className="privacy-container"> <span>AMAROC / الخصوصية</span>
+const { t, isRTL } = useI18n();
+return ( <main className="privacy-page" dir={isRTL ? "rtl" : "ltr"}> <section className="privacy-hero"> <div className="privacy-container"> <span>{t("privacy.breadcrumb")}</span>
 
  
-      <h1>سياسة الخصوصية</h1>
+      <h1>{t("privacy.title")}</h1>
 
       <p>
-        نحرص على التعامل مع معلوماتك بطريقة مسؤولة وواضحة أثناء استخدامك
-        لمتجر AMAROC وخدماته.
+        {t("privacy.introText")}
       </p>
     </div>
   </section>
@@ -28,12 +29,10 @@ return ( <main className="privacy-page"> <section className="privacy-hero"> <div
         </div>
 
         <div>
-          <h2>خصوصيتك مهمة بالنسبة لنا</h2>
+          <h2>{t("privacy.intro")}</h2>
 
           <p>
-            توضح هذه السياسة نوع المعلومات التي قد يتم جمعها أثناء
-            استخدام المتجر، وكيف يتم استخدامها لحسن تنفيذ الطلبات وتحسين
-            تجربة التسوق.
+            {t("privacy.summary")}
           </p>
         </div>
       </div>
@@ -44,12 +43,10 @@ return ( <main className="privacy-page"> <section className="privacy-hero"> <div
         </div>
 
         <div>
-          <h2>المعلومات التي قد نجمعها</h2>
+          <h2>{t("privacy.collect")}</h2>
 
           <p>
-            عند إتمام عملية الشراء، قد نحتاج إلى بعض المعلومات الضرورية
-            مثل الاسم، رقم الهاتف، البريد الإلكتروني عند تقديمه، والمدينة
-            وعنوان التوصيل.
+            {t("privacy.collectText")}
           </p>
         </div>
       </article>
@@ -60,27 +57,27 @@ return ( <main className="privacy-page"> <section className="privacy-hero"> <div
         </div>
 
         <div>
-          <h2>كيف نستخدم معلوماتك؟</h2>
+          <h2>{t("privacy.use")}</h2>
 
           <ul>
             <li>
               <FiCheck />
-              <span>معالجة وتنفيذ طلبات الشراء.</span>
+              <span>{t("privacy.use1")}</span>
             </li>
 
             <li>
               <FiCheck />
-              <span>التواصل معك بخصوص طلبك عند الحاجة.</span>
+              <span>{t("privacy.use2")}</span>
             </li>
 
             <li>
               <FiCheck />
-              <span>تنسيق عملية الشحن والتوصيل.</span>
+              <span>{t("privacy.use3")}</span>
             </li>
 
             <li>
               <FiCheck />
-              <span>تحسين أداء وتجربة المتجر.</span>
+              <span>{t("privacy.use4")}</span>
             </li>
           </ul>
         </div>
@@ -88,10 +85,10 @@ return ( <main className="privacy-page"> <section className="privacy-hero"> <div
 
       <article className="privacy-section">
         <div>
-          <h2>حماية المعلومات</h2>
+          <h2>{t("privacy.protection")}</h2>
 
           <p>
-            نعمل على اتخاذ إجراءات مناسبة للمساعدة في حماية المعلومات
+            نعمل على اتخاذ إجراءات مناسبة للمساعدة في {t("privacy.protection")}
             المقدمة من العملاء ومنع استخدامها بطريقة غير مصرح بها.
           </p>
         </div>
@@ -99,10 +96,10 @@ return ( <main className="privacy-page"> <section className="privacy-hero"> <div
 
       <article className="privacy-section">
         <div>
-          <h2>مشاركة المعلومات</h2>
+          <h2>{t("privacy.sharing")}</h2>
 
           <p>
-            قد تتم مشاركة المعلومات الضرورية مع الجهات التي تساعد في
+            قد تتم {t("privacy.sharing")} الضرورية مع الجهات التي تساعد في
             تنفيذ الطلب، مثل خدمات الشحن والتوصيل، وذلك بالقدر اللازم
             لإتمام الخدمة.
           </p>
@@ -111,34 +108,32 @@ return ( <main className="privacy-page"> <section className="privacy-hero"> <div
 
       <article className="privacy-section">
         <div>
-          <h2>ملفات تعريف الارتباط</h2>
+          <h2>{t("privacy.cookies")}</h2>
 
           <p>
-            قد يستخدم المتجر تقنيات مثل التخزين المحلي للمتصفح للمساعدة
-            في حفظ بعض بيانات تجربة التسوق، مثل محتويات سلة المشتريات.
+            {t("privacy.cookiesText")}
           </p>
         </div>
       </article>
 
       <article className="privacy-section">
         <div>
-          <h2>حقوقك</h2>
+          <h2>{t("privacy.rights")}</h2>
 
           <p>
-            يمكنك التواصل معنا للاستفسار عن المعلومات المرتبطة بطلباتك أو
-            للحصول على توضيحات حول طريقة استخدامها.
+            {t("privacy.rightsText")}
           </p>
         </div>
       </article>
 
       <div className="privacy-bottom">
         <div>
-          <strong>هل لديك سؤال؟</strong>
-          <p>يمكنك العودة إلى المتجر ومتابعة تجربة التسوق.</p>
+          <strong>{t("privacy.question")}</strong>
+          <p>{t("privacy.backText")}</p>
         </div>
 
         <Link to="/">
-          العودة للرئيسية
+          {t("privacy.home")}
           <FiArrowLeft />
         </Link>
       </div>
@@ -147,7 +142,7 @@ return ( <main className="privacy-page"> <section className="privacy-hero"> <div
 
   <style>{`
     .privacy-page {
-      direction: rtl;
+      direction: inherit;
       background: #ffffff;
       color: #171717;
       font-family: inherit;

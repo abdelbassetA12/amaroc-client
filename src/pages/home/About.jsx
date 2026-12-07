@@ -1,3 +1,4 @@
+import { useI18n } from "../../i18n/I18nProvider";
 import { Link } from "react-router-dom";
 import {
 FiArrowLeft,
@@ -9,47 +10,27 @@ FiUsers,
 } from "react-icons/fi";
 
 export default function About() {
-const values = [
-{
-icon: FiHeart,
-title: "نهتم بتجربتك",
-text: "نضع رضا عملائنا في مقدمة أولوياتنا، ونسعى لتقديم تجربة شراء سهلة ومريحة من البداية حتى استلام الطلب.",
-},
-{
-icon: FiShield,
-title: "ثقة وأمان",
-text: "نحرص على تقديم معلومات واضحة حول المنتجات والأسعار وسياسات الطلب والشحن والإرجاع.",
-},
-{
-icon: FiAward,
-title: "جودة مختارة",
-text: "نختار منتجاتنا بعناية لنقدم لك تشكيلة عملية وأنيقة تناسب احتياجاتك اليومية.",
-},
-{
-icon: FiTruck,
-title: "توصيل موثوق",
-text: "نسعى لتوفير خيارات شحن مناسبة وسريعة مع متابعة طلبك حتى يصل إليك.",
-},
-];
+const { t, isRTL } = useI18n();
+const valueIcons = [FiHeart, FiShield, FiAward, FiTruck];
+const values = t("about.values").map((value, index) => ({ ...value, icon: valueIcons[index] }));
 
-return ( <main className="about-page"> <section className="about-hero"> <div className="about-container"> <div className="about-hero-content"> <span className="about-eyebrow">AMAROC</span>
+return ( <main className="about-page" dir={isRTL ? "rtl" : "ltr"}> <section className="about-hero"> <div className="about-container"> <div className="about-hero-content"> <span className="about-eyebrow">SBOY</span>
 
  
-        <h1>من نحن</h1>
+        <h1>{t("about.title")}</h1>
 
         <p>
-          مرحباً بك في AMAROC، متجرك الإلكتروني الذي يجمع بين البساطة،
-          الجودة، والأسلوب العصري لتقديم تجربة تسوق مميزة.
+          {t("about.welcome")}
         </p>
 
         <div className="about-actions">
           <Link to="/products" className="about-primary-btn">
-            اكتشف منتجاتنا
+            {t("about.discover")}
             <FiArrowLeft />
           </Link>
 
           <Link to="/categories" className="about-secondary-btn">
-            تصفح التصنيفات
+            {t("about.browse")}
           </Link>
         </div>
       </div>
@@ -59,10 +40,10 @@ return ( <main className="about-page"> <section className="about-hero"> <div cla
           <FiUsers />
         </div>
 
-        <strong>تجربة تسوق مصممة لك</strong>
+        <strong>{t("about.introTitle")}</strong>
 
         <p>
-          نعمل على جعل التسوق عبر الإنترنت أكثر وضوحاً وسهولة ومتعة.
+          {t("about.intro")}
         </p>
       </div>
     </div>
@@ -71,22 +52,18 @@ return ( <main className="about-page"> <section className="about-hero"> <div cla
   <section className="about-story">
     <div className="about-container about-story-grid">
       <div>
-        <span className="about-section-label">قصتنا</span>
+        <span className="about-section-label">{t("about.story")}</span>
 
-        <h2>أكثر من مجرد متجر إلكتروني</h2>
+        <h2>{t("about.storyTitle")}</h2>
       </div>
 
       <div className="about-story-text">
         <p>
-          تأسس AMAROC بهدف إنشاء تجربة تسوق إلكترونية بسيطة واحترافية،
-          تمنح العميل إمكانية اكتشاف المنتجات والاطلاع على تفاصيلها
-          واتخاذ قرار الشراء بسهولة.
+          {t("about.story1")}
         </p>
 
         <p>
-          نؤمن أن المتجر الجيد لا يعتمد فقط على المنتجات، بل على كل
-          التفاصيل المحيطة بتجربة العميل، بداية من عرض المنتج ووصولاً إلى
-          الشحن وخدمة ما بعد البيع.
+          {t("about.story2")}
         </p>
       </div>
     </div>
@@ -95,11 +72,10 @@ return ( <main className="about-page"> <section className="about-hero"> <div cla
   <section className="about-values">
     <div className="about-container">
       <div className="about-section-heading">
-        <span className="about-section-label">لماذا AMAROC؟</span>
-        <h2>قيم نحرص عليها</h2>
+        <span className="about-section-label">{t("about.why")}</span>
+        <h2>{t("about.valuesTitle")}</h2>
         <p>
-          نبني تجربتنا حول مجموعة من المبادئ التي تساعدنا على تقديم خدمة
-          أفضل لعملائنا.
+          {t("about.valuesIntro")}
         </p>
       </div>
 
@@ -125,15 +101,15 @@ return ( <main className="about-page"> <section className="about-hero"> <div cla
   <section className="about-cta">
     <div className="about-container">
       <div>
-        <span className="about-section-label">ابدأ الآن</span>
-        <h2>اكتشف تشكيلتنا</h2>
+        <span className="about-section-label">{t("about.start")}</span>
+        <h2>{t("about.collection")}</h2>
         <p>
-          تصفح منتجات AMAROC واختر ما يناسبك.
+          {t("about.collectionText")}
         </p>
       </div>
 
       <Link to="/products" className="about-primary-btn">
-        تسوق الآن
+        {t("about.shop")}
         <FiArrowLeft />
       </Link>
     </div>
@@ -141,7 +117,7 @@ return ( <main className="about-page"> <section className="about-hero"> <div cla
 
   <style>{`
     .about-page {
-      direction: rtl;
+      direction: inherit;
       background: #ffffff;
       color: #171717;
       font-family: inherit;

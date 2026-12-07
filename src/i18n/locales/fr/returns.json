@@ -1,0 +1,51 @@
+{
+  "intro": "Nous souhaitons rendre vos achats clairs et agréables. C’est pourquoi nous avons établi une politique de retour simple et organisée.",
+  "periodText": "Vous pouvez demander un retour dans les 7 jours suivant la réception du produit, sous réserve du respect des conditions ci-dessous.",
+  "step1": "Nous contacter",
+  "step1Text": "Envoyez votre demande de retour avec votre numéro de commande et le motif du retour.",
+  "step2": "Examen de la demande",
+  "step2Text": "Nous examinons la demande et vérifions que le produit respecte les conditions de retour.",
+  "step3": "Retourner le produit",
+  "step3Text": "Après approbation, nous vous guiderons dans les étapes de retour du produit.",
+  "step4": "Traitement du retour",
+  "step4Text": "Après réception et inspection du produit, nous traitons le retour conformément à la politique.",
+  "damagedText": "Si votre produit arrive endommagé ou ne correspond pas à votre commande, contactez-nous dès que possible en expliquant le problème.",
+  "footerQuestion": "Une question ?",
+  "footerText": "Vous pouvez retourner à la boutique et poursuivre vos achats.",
+  "home": "Retour à l’accueil",
+  "steps": [
+    {
+      "title": "Nous contacter",
+      "text": "Envoyez votre demande de retour avec votre numéro de commande et le motif du retour."
+    },
+    {
+      "title": "Examen de la demande",
+      "text": "Nous examinons la demande et vérifions que le produit respecte les conditions de retour."
+    },
+    {
+      "title": "Retourner le produit",
+      "text": "Après approbation, nous vous guiderons dans les étapes de retour du produit."
+    },
+    {
+      "title": "Traitement du retour",
+      "text": "Après réception et inspection du produit, nous traitons le retour conformément à la politique."
+    }
+  ],
+  "breadcrumb": "SBOY / Retours",
+  "title": "Politique de retour",
+  "period": "Retours sous 7 jours",
+  "process": "Comment ça marche ?",
+  "stepsTitle": "Étapes de retour",
+  "conditions": "Conditions",
+  "when": "Quand un produit peut-il être retourné ?",
+  "condition1": "Le produit doit être inutilisé et dans son état d’origine.",
+  "condition2": "Conservez l’emballage et les accessoires d’origine, le cas échéant.",
+  "condition3": "Veuillez indiquer votre numéro de commande lorsque vous nous contactez.",
+  "condition4": "Certains produits peuvent être exclus des retours en raison de leur nature.",
+  "damaged": "Produits endommagés",
+  "processing": "Délai de traitement",
+  "processingText": "Les demandes de retour sont examinées après réception et inspection du produit.",
+  "cta": "Envie de découvrir nos produits ?",
+  "ctaText": "Retournez à la boutique et découvrez notre collection.",
+  "back": "Retour à la boutique"
+}
