@@ -17,7 +17,7 @@ a{color:inherit}
 .nav-action{border:1px solid rgba(91,57,189,.12)!important;background:rgba(255,255,255,.65)!important;border-radius:14px!important;color:#171827!important}
 .cart-count{background:var(--sboy-purple)!important}
 .sboy-hero{position:relative;isolation:isolate;min-height:420px;height:min(44vw,570px);margin:0 auto 24px;overflow:hidden;background:#dcd7ec}
-.sboy-hero-photo{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(250,248,255,.95) 0%,rgba(250,248,255,.78) 36%,rgba(250,248,255,.06) 68%),url('sboy.png') center 38%/cover}
+.sboy-hero-photo{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(250,248,255,.95) 0%,rgba(250,248,255,.78) 36%,rgba(250,248,255,.06) 68%),url('/sboy13.png') center 38%/cover}
 .sboy-hero:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 2% 100%,rgba(100,54,226,.3),transparent 35%),linear-gradient(0deg,rgba(79,42,171,.12),transparent 50%);pointer-events:none}
 .sboy-hero-glass{position:absolute;left:5%;top:18%;width:min(42%,560px);padding:30px 36px;border:1px solid rgba(255,255,255,.8);border-radius:24px;background:rgba(255,255,255,.55);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 20px 60px rgba(41,24,91,.13)}
 .sboy-eyebrow{display:inline-block;padding:5px 13px;border-radius:30px;background:linear-gradient(90deg,#6736ec,#8a61ff);color:#fff;font-size:11px;font-weight:800;letter-spacing:.04em}
